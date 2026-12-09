@@ -84,26 +84,26 @@
   --header-action-icon-color: var(--color-icon-base-default); /* nefolosit */
   --header-action-hover-background: var(--color-background-base-default-hover); /* nefolosit */
   --header-action-buttons-gap: var(--spacing-12); /* nefolosit */
-  --header-mega-menu-background: var(--color-background-base-default); /* nefolosit */
-  --header-mega-menu-padding: var(--spacing-40); /* nefolosit */
-  --header-mega-menu-columns-gap: var(--spacing-24); /* nefolosit */
-  --header-mega-menu-column-gap: var(--spacing-16); /* nefolosit */
+  --header-mega-menu-background: var(--color-background-base-default);
+  --header-mega-menu-padding: var(--spacing-40);
+  --header-mega-menu-columns-gap: var(--spacing-24);
+  --header-mega-menu-column-gap: var(--spacing-16);
   --header-mega-menu-max-inline-size: 1168px; /* nefolosit */
   --header-mega-menu-shadow: var(--drop-shadow-200); /* nefolosit */
-  --header-mega-menu-heading-font-family: var(--font-family-primary); /* nefolosit */
-  --header-mega-menu-heading-font-size: var(--font-size-18); /* nefolosit */
-  --header-mega-menu-heading-line-height: var(--line-height-26); /* nefolosit */
-  --header-mega-menu-heading-font-weight: var(--font-weight-semibold); /* nefolosit */
+  --header-mega-menu-heading-font-family: var(--font-family-primary);
+  --header-mega-menu-heading-font-size: var(--font-size-18);
+  --header-mega-menu-heading-line-height: var(--line-height-26);
+  --header-mega-menu-heading-font-weight: var(--font-weight-semibold);
   --header-mega-menu-heading-letter-spacing: -0.18px; /* nefolosit */
-  --header-mega-menu-heading-color: var(--color-text-base-default); /* nefolosit */
-  --header-mega-menu-option-padding: var(--spacing-4); /* nefolosit */
+  --header-mega-menu-heading-color: var(--color-text-base-default);
+  --header-mega-menu-option-padding: var(--spacing-4);
   --header-mega-menu-option-gap: var(--spacing-12); /* nefolosit */
   --header-mega-menu-option-font-family: var(--font-family-primary); /* nefolosit */
   --header-mega-menu-option-font-size: var(--font-size-14); /* nefolosit */
-  --header-mega-menu-option-line-height: var(--line-height-20); /* nefolosit */
+  --header-mega-menu-option-line-height: var(--line-height-20);
   --header-mega-menu-option-font-weight: var(--font-weight-regular); /* nefolosit */
-  --header-mega-menu-option-color: var(--color-text-base-secondary); /* nefolosit */
-  --header-mega-menu-option-hover-color: var(--color-text-base-default); /* nefolosit */
+  --header-mega-menu-option-color: var(--color-text-base-secondary);
+  --header-mega-menu-option-hover-color: var(--color-text-base-default);
   --header-services-background: var(--color-background-base-default); /* nefolosit */
   --header-services-border-radius: var(--border-radius-16); /* nefolosit */
   --header-services-padding-block-start: var(--spacing-20); /* nefolosit */

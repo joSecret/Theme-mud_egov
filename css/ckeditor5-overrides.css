@@ -182,14 +182,6 @@
     --btn-color_c: var(--btn-info_color);
   }
 
-  .button-light {
-    --btn-color_c: var(--btn-light_color);
-  }
-
-  .button-dark {
-    --btn-color_c: var(--btn-dark_color);
-  }
-
   /* === Size === */
   .button-sm {
     --_btn_p-b: var(--btn_sm_p-b, 6px);

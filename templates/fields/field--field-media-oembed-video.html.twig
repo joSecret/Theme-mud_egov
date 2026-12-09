@@ -1,0 +1,28 @@
+{#
+/**
+ * @file
+ * mud_egov override for field_media_oembed_video — wraps the oEmbed iframe
+ * rendered by Drupal's formatter into the mud_egov:video-embed component so
+ * it keeps a 16/9 aspect ratio across viewports.
+ */
+#}
+
+{% set classes = [
+  field_name|clean_class,
+  'has-type_' ~ field_type|clean_class,
+  'has-label_' ~ label_display|clean_class,
+] %}
+
+{% for item in items %}
+  {% set video_markup = item.content %}
+  {% embed 'mud_egov:video-embed' with {
+    videoEmbed_ratio: '16-9',
+    videoEmbed_uc: classes,
+    videoEmbed_att: attributes,
+    video_markup: video_markup,
+  } %}
+    {% block slot_content %}
+      {{ video_markup }}
+    {% endblock %}
+  {% endembed %}
+{% endfor %}

@@ -159,7 +159,6 @@
     "props-prefix": 2,
     "prop-uc": 1,
     "prop-att": 1,
-    "unused": 1,
     "mud/defaults-use-tokens": 1
   },
   "mud_egov:node-meta": {
@@ -322,7 +321,6 @@
     "props-camelcase": 3,
     "prop-uc": 1,
     "prop-att": 1,
-    "unused": 1,
     "mud/no-raw-color": 1
   }
 }

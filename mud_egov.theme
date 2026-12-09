@@ -205,6 +205,28 @@ function mud_egov_form_search_form_alter(array &$form, $form_state, string $form
 }
 
 /**
+ * Implements hook_preprocess_HOOK() for node.html.twig.
+ *
+ * Numărul de vizualizări (node_views) vine din modulul statistics, doar dacă
+ * e activ pe site; altfel variabila e NULL și contorul nu se afișează.
+ * Tema nu depinde de statistics, token sau twig_tweak.
+ */
+function mud_egov_preprocess_node(array &$variables): void {
+  $variables['node_views'] = NULL;
+  if (!\Drupal::moduleHandler()->moduleExists('statistics')) {
+    return;
+  }
+  $node = $variables['node'] ?? NULL;
+  if (!$node || !$node->id()) {
+    return;
+  }
+  $result = \Drupal::service('statistics.storage.node')->fetchView($node->id());
+  if ($result) {
+    $variables['node_views'] = $result->getTotalCount();
+  }
+}
+
+/**
  * Implements hook_preprocess_block().
  */
 function mud_egov_preprocess_block(&$variables) {

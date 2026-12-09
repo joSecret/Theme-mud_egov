@@ -1,0 +1,19 @@
+{#
+/**
+ * @file
+ * mud_egov override for the body field — wraps the rendered items in a
+ * single container (c--body) without extra per-item divs.
+ */
+#}
+
+{%
+  set classes = [
+    'c--field-body'
+  ]
+%}
+
+<div{{ attributes.addClass(classes) }}>
+  {%- for item in items -%}
+    {{- item.content -}}
+  {%- endfor -%}
+</div>

@@ -81,6 +81,22 @@
   {% endif %}
   {{ title_suffix }}
 
+  {#- Data și vizualizările (node_views vine din mud_egov_preprocess_node). -#}
+  {% block node_header %}
+    <header>
+      {% include 'mud_egov:node-meta' with {
+        meta_date: date,
+        meta_views: node_views,
+      } only %}
+    </header>
+  {% endblock %}
+
+  {% block node_content %}
+    <div{{ content_attributes.addClass('flow') }}>
+      {{- content -}}
+    </div>
+  {% endblock %}
+
   {% if display_submitted %}
     <footer>
       {{ author_picture }}
@@ -89,10 +105,4 @@
       </div>
     </footer>
   {% endif %}
-
-  {% block node_content %}
-    <div{{ content_attributes }}>
-      {{- content -}}
-    </div>
-  {% endblock %}
 </article>

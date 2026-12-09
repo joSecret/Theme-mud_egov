@@ -1,0 +1,33 @@
+{#
+/**
+ * @file
+ * mud_egov's theme implementation for publication teaser (featured view mode).
+ *
+ * Maps to SDC: mud_egov:teaser-featured
+ */
+#}
+
+{%
+  set classes = [
+    'node',
+    'node_type_' ~ node.bundle|clean_class,
+    view_mode ? 'node_' ~ node.bundle|clean_class ~ '_' ~ view_mode|clean_class,
+    view_mode ? 'node_view-mode_' ~ view_mode|clean_class,
+    node.isPromoted() ? 'node--promoted',
+    node.isSticky() ? 'node--sticky',
+    not node.isPublished() ? 'node--unpublished',
+  ]
+%}
+
+{% set views_count = node_views %}
+
+{%- include 'mud_egov:teaser-featured' with {
+  teaser_att: attributes.addClass(classes),
+  teaser_title: label,
+  teaser_link: url,
+  teaser_image: content.field_cover_image,
+  teaser_date: node.getCreatedTime|format_date('medium'),
+  teaser_views: views_count,
+  teaser_description: content.body,
+  teaser_categories: content.field_categories,
+} -%}

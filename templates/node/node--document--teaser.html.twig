@@ -37,6 +37,9 @@
 {% set card_type = doc_count > 0 ? 'document' : 'link' %}
 {% set card_url = null %}
 {% set card_meta = null %}
+{#- Data ca text: un timestamp ca șir e citit corect de filtrul date din componentă. -#}
+{% set created = node.created.value ~ '' %}
+{% set card_date = created %}
 {% set card_items = [] %}
 
 {# ── Links ───────────────────────────────────────────────────────── #}
@@ -49,6 +52,7 @@
       url: item.uri,
       title: item.title ?: item.uri,
       meta: null,
+      date: created,
       type: 'link',
     }]) %}
   {% endfor %}
@@ -59,6 +63,7 @@
   {% if file %}
     {% set card_url = file_url(file.uri.value) %}
     {% set card_meta = doc.file_meta(file)|trim %}
+    {% set card_date = node.field_documents.entity.field_publication_date.value ?: created %}
   {% endif %}
 
 {% elseif doc_count > 1 %}
@@ -69,21 +74,20 @@
         url: file_url(file.uri.value),
         title: item.entity.label,
         meta: doc.file_meta(file)|trim,
+        date: item.entity.field_publication_date.value ?: created,
         type: 'document',
       }]) %}
     {% endif %}
   {% endfor %}
 {% endif %}
 
-<article{{ attributes }}>
-  {{ title_prefix }}
-  {{ title_suffix }}
-
-  {{ include('mud_egov:card-document', {
-    card_document_title: label,
-    card_document_url: card_url,
-    card_document_meta: card_meta,
-    card_document_type: card_type,
-    card_document_items: card_items,
-  }) }}
-</article>
+{#- Cardul e el însuși <article>, cu atributele nodului (title_prefix/suffix vin din context). -#}
+{{ include('mud_egov:card-document', {
+  card_document_title: label,
+  card_document_url: card_url,
+  card_document_meta: card_meta,
+  card_document_date: card_date,
+  card_document_type: card_type,
+  card_document_items: card_items,
+  card_document_att: attributes,
+}) }}

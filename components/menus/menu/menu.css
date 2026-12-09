@@ -66,7 +66,9 @@
   }
 
   a {
+    /* stylelint-disable-next-line mud/private-vars -- linkul din meniu primește culoarea meniului */
     --link_c: var(--_menu_link_c);
+
     display: var(--_menu_link_d);
     background: var(--_menu_link_bg);
     text-decoration: var(--_menu_link_t-d);

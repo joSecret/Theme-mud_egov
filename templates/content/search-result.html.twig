@@ -1,0 +1,28 @@
+{#
+/**
+ * @file
+ * mud_egov theme implementation for a single search result.
+ *
+ * Delegates rendering to the mud_egov:search-result SDC.
+ *
+ * @see \Drupal\search\Hook\SearchThemeHooks::preprocessSearchResult()
+ */
+#}
+{% embed 'mud_egov:search-result' with {
+  searchResult_url: url,
+  searchResult_title: title,
+  searchResult_snippet: snippet,
+  searchResult_info: info,
+  searchResult_plugin_id: plugin_id,
+  searchResult_icon_type: icon_type|default(null),
+  searchResult_title_att: title_attributes,
+  searchResult_content_att: content_attributes,
+} %}
+  {%- block title_prefix -%}
+    {{- title_prefix -}}
+  {%- endblock -%}
+
+  {%- block title_suffix -%}
+    {{- title_suffix -}}
+  {%- endblock -%}
+{% endembed %}

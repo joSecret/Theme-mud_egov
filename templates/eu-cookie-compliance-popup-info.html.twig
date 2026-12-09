@@ -1,0 +1,49 @@
+{#
+/**
+ * @file
+ * Override — eu_cookie_compliance info popup.
+ *
+ * Thin adapter: normalizes module data, then renders the mud_egov:cookie-banner SDC.
+ * Module JS classes required for consent handling:
+ *   .agree-button (primary)                — attached via cookie_banner_accept_uc
+ *   .eu-cookie-compliance-save-preferences-button (save)   — attached via cookie_banner_confirm_uc
+ *   .eu-cookie-compliance-category-checkbox (per category) — attached via cookie_banner_switch_input_uc
+ *   .eu-cookie-compliance-banner (root)    — attached via cookie_banner_uc
+ */
+#}
+
+{# Normalize module categories into the shape cookie-banner SDC expects #}
+{% set sdc_categories = [] %}
+{% if cookie_categories %}
+  {% for key, cat in cookie_categories %}
+    {% set sdc_categories = sdc_categories|merge([{
+      id: key,
+      label: cat.label,
+      description: cat.description,
+      checked: cat.checkbox_default_state in ['checked', 'required'],
+      required: cat.checkbox_default_state == 'required',
+    }]) %}
+  {% endfor %}
+{% endif %}
+
+{% include 'mud_egov:cookie-banner' with {
+  cookie_banner_position: 'bottom',
+  cookie_banner_state: 'default',
+  cookie_banner_description: message,
+  cookie_banner_extended_description: message,
+  cookie_banner_allow_all_label: agree_button,
+  cookie_banner_confirm_label: save_preferences_button_label,
+  cookie_banner_categories: sdc_categories,
+  cookie_banner_category_input_name: 'cookie-categories',
+
+  cookie_banner_uc: [
+    'eu-cookie-compliance-banner',
+    'eu-cookie-compliance-banner-info',
+    'eu-cookie-compliance-banner--' ~ method|clean_class,
+    'cookie-banner--embedded',
+  ],
+
+  cookie_banner_accept_uc: ['agree-button', primary_button_class],
+  cookie_banner_confirm_uc: ['eu-cookie-compliance-save-preferences-button'],
+  cookie_banner_switch_input_uc: ['eu-cookie-compliance-category-checkbox'],
+} %}

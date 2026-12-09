@@ -1,0 +1,29 @@
+{#
+/**
+ * @file
+ * mud_egov override — renders local tasks as the segmented-control component
+ * in navigation mode (pill tabs). Falls back to default <ul> when no options
+ * are available.
+ *
+ * Available variables:
+ * - primary / secondary: Raw tab render arrays (handled by preprocess).
+ * - primary_options / secondary_options: Flat, sorted, access-filtered
+ *   `[{url, label, active}]` lists prepared in mud_egov.theme.
+ */
+#}
+{% if primary_options %}
+  {% include 'mud_egov:segmented-control' with {
+    segmented_control_as_nav: true,
+    segmented_control_options: primary_options,
+    segmented_control_label: 'Primary tabs'|t,
+  } only %}
+{% endif %}
+
+{% if secondary_options %}
+  {% include 'mud_egov:segmented-control' with {
+    segmented_control_as_nav: true,
+    segmented_control_options: secondary_options,
+    segmented_control_label: 'Secondary tabs'|t,
+    segmented_control_size: 'sm',
+  } only %}
+{% endif %}

@@ -159,15 +159,15 @@
 }
 
 .button-info {
-  --btn-color_c: var(--btn-info_color);
+  --btn-color_c: var(--btn-info_color, var(--color-background-brand-default));
 }
 
 .button-light {
-  --btn-color_c: var(--btn-light_color);
+  --btn-color_c: var(--btn-light_color, var(--color-background-base-default));
 }
 
 .button-dark {
-  --btn-color_c: var(--btn-dark_color);
+  --btn-color_c: var(--btn-dark_color, var(--color-background-base-inverse-default));
 }
 
 /* === Size === */

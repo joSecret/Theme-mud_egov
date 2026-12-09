@@ -6,8 +6,13 @@
  */
 #}
 
+{#- Peste 4 itemi: varianta has-many-items (titlul deasupra, itemii pe 3 coloane). -#}
+{% set has_many = paragraph.field_paragraphs|length > 4 %}
+
 {% include 'mud_egov:statistics' with {
   statistics_title: paragraph.field_label.value,
+  statistics_logos: content.field_logo,
   statistics_link: content.field_cta_primary,
   statistics_items: content.field_paragraphs,
+  statistics_uc: has_many ? ['has-many-items'] : [],
 } only %}

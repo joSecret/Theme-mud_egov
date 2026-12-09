@@ -1,0 +1,16 @@
+{#
+/**
+ * @file
+ * Paragraph template for Field Image/SVG.
+ * Wraps the rendered media field in the mud_egov:image-zoom SDC component
+ * so the user can click to view it fullscreen.
+ */
+#}
+{#- Clasele paragrafului rămân pe container: footer.css le folosește pentru logo-uri. -#}
+{% embed 'mud_egov:image-zoom' with {
+  image_zoom_uc: ['paragraph', 'paragraph--t--field-image-svg'],
+} %}
+  {% block slot_image %}
+    {{ content.field_media }}
+  {% endblock %}
+{% endembed %}

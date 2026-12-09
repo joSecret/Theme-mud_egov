@@ -10,4 +10,5 @@
   card_icon: content.field_illustration_or_icon,
   card_icon_title: paragraph.field_title.value,
   card_icon_description: paragraph.field_description.processed,
+  card_icon_url: paragraph.hasField('field_link') and paragraph.field_link.0.url ? paragraph.field_link.0.url.toString() : null,
 } only %}

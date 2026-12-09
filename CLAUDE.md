@@ -78,6 +78,31 @@ Severitatea depinde de componentă: o componentă e aliniată când își declar
 }
 ```
 
+### Unde se declară variabilele
+- Clasa principală declară numai variabilele stilului ei de bază, pe care le folosește direct.
+- O stare (`:hover`, `:active`, `:focus-visible`, `:disabled`) își declară valorile în blocul ei, cu valoarea de bază ca fallback.
+- O clasă care modifică (variantă, aspect, mărime) rescrie în blocul ei doar variabilele interne pe care le schimbă. Proprietățile rămân în clasa principală.
+
+```css
+.badge {
+  --_badge_bg: var(--badge_bg, var(--badge-background-default));
+  --_badge_c: var(--badge_c, var(--badge-text-default));
+
+  background-color: var(--_badge_bg);
+  color: var(--_badge_c);
+
+  &:hover {
+    --_badge_c_h: var(--badge_c_h, var(--_badge_c));
+
+    color: var(--_badge_c_h);
+  }
+
+  &.badge--brand {
+    --_badge_bg: var(--badge_brand_bg, var(--badge-background-brand));
+  }
+}
+```
+
 Cele trei reguli (nume complete, format, fără `!important`) sunt erori Stylelint în toate fișierele: `mud/internal-name`, `mud/css-format`, `declaration-no-important`.
 
 ### Numele variabilelor

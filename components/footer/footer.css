@@ -9,7 +9,8 @@
   --_footer_p-b: var(--footer_p-b, var(--footer-container-padding-block));
   --_footer_bg: var(--footer_bg, var(--footer-container-background));
 
-  /* menu changes */
+  /* Context override: footer colours the links of the menus inside it. */
+  /* stylelint-disable-next-line mud/private-vars -- override de context pentru meniul din footer */
   --menu_link_c: var(--footer-gray-container-link-color);
 
   background: var(--_footer_bg);
@@ -21,6 +22,7 @@
   .grid-footer {
     --_footer_grid_p-b: var(--footer_grid_p-b, var(--spacing-32));
     --_footer_grid_gap: var(--footer_grid_gap, var(--spacing-48) var(--spacing-24));
+    --_footer_grid_lg_g-t-c: var(--footer_grid_lg_g-t-c, minmax(282px, 1fr) 3fr);
 
     padding-block-end: var(--_footer_grid_p-b);
     display: grid;
@@ -28,7 +30,7 @@
     grid-template-columns: 1fr;
 
     &:has(.footer--region-right) {
-      --footer_grid_lg_g-t-c: minmax(282px, 1fr) 3fr minmax(282px, 1fr);
+      --_footer_grid_lg_g-t-c: var(--footer_grid_lg_g-t-c, minmax(282px, 1fr) 3fr minmax(282px, 1fr));
     }
 
     @container body (576px < width <= 1248px) {
@@ -49,7 +51,7 @@
     }
 
     @container body (1248px < width) {
-      grid-template-columns: var(--footer_grid_lg_g-t-c, minmax(282px, 1fr) 3fr);
+      grid-template-columns: var(--_footer_grid_lg_g-t-c);
     }
   }
 }
@@ -96,6 +98,8 @@
 .footer--region-bottom {
   --_footer_bottom_gap: var(--footer_bottom_gap, var(--spacing-20));
   --_footer_bottom_p-b: var(--footer_bottom_p-b, var(--spacing-12));
+
+  /* stylelint-disable-next-line mud/private-vars -- override de context pentru meniul din footer */
   --menu_link_c: var(--footer-dark-container-link-color);
 
   > .wrapper {

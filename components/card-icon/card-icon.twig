@@ -6,6 +6,7 @@
  * Props:
  * - card_icon_title (string|null)
  * - card_icon_description (string|null)
+ * - card_icon_url (string|null) — face tot cardul link; linkurile externe (http…) se deschid în filă nouă
  *
  * Slots:
  * - card_icon — rendered icon field
@@ -13,12 +14,26 @@
 -#}
 
 {% set card_icon_att = card_icon_att ?: create_attribute() %}
+{% set card_icon_tag = card_icon_url ? 'a' : 'div' %}
+{% set card_icon_external = card_icon_url and card_icon_url starts with 'http' %}
 {% set card_icon_classes = ['c--card-icon']|merge(card_icon_uc ?: []) %}
 
-<div{{ card_icon_att.addClass(card_icon_classes) }}>
+{%- if card_icon_url -%}
+  {% set card_icon_att = card_icon_att.setAttribute('href', card_icon_url) %}
+  {%- if card_icon_external -%}
+    {% set card_icon_att = card_icon_att
+      .setAttribute('target', '_blank')
+      .setAttribute('rel', 'noopener noreferrer') %}
+    {%- if card_icon_title -%}
+      {% set card_icon_att = card_icon_att.setAttribute('aria-label', card_icon_title ~ ' (' ~ 'se deschide într-o filă nouă'|t ~ ')') %}
+    {%- endif -%}
+  {%- endif -%}
+{%- endif -%}
+
+<{{ card_icon_tag }}{{ card_icon_att.addClass(card_icon_classes) }}>
   <div class="card-icon-header">
     {%- if card_icon -%}
-      <div class="card-icon-icon">
+      <div class="card-icon-icon"{% if card_icon_url %} aria-hidden="true"{% endif %}>
         {{- card_icon -}}
       </div>
     {%- endif -%}
@@ -35,4 +50,4 @@
       {{- card_icon_description -}}
     </div>
   {%- endif -%}
-</div>
+</{{ card_icon_tag }}>

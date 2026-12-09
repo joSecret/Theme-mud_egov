@@ -1,7 +1,7 @@
 $schema: https://git.drupalcode.org/project/drupal/-/raw/10.1.x/core/modules/sdc/src/metadata.schema.json
 name: Statistics
 status: stable
-version: 1.1.0
+version: 1.2.0
 group: Content
 description: 'Statistics section with a heading, optional link and a grid of statistic items.'
 
@@ -36,6 +36,10 @@ props:
       default: null
 
 slots:
+  statistics_logos:
+    title: Logos
+    description: 'Logos shown above the title (rendered field_logos).'
+
   statistics_link:
     title: Link
     description: 'Rendered field_link output.'

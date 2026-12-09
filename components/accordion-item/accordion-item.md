@@ -1,7 +1,7 @@
 ---
 title: Accordion Item
 group: Content
-version: 1.1.1
+version: 1.1.2
 css_prefix: accordion-item
 ---
 

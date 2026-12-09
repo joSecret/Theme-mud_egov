@@ -1,0 +1,152 @@
+.c--profil {
+  display: block;
+  width: 100%;
+}
+
+.c--profil__trigger {
+  all: unset;
+  box-sizing: border-box;
+  cursor: pointer;
+  display: grid;
+  gap: var(--spacing-16);
+  width: 100%;
+  text-align: start;
+}
+
+.c--profil__image {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  aspect-ratio: 1 / 1;
+  align-content: center;
+}
+
+.c--profil__image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--color-overlay, rgba(0, 0, 0, 0.4));
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.c--profil__image::before {
+  content: "View more";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  padding: 10px 20px;
+  border-radius: 999px;
+  background: var(--color-surface-base, #fff);
+  color: var(--color-text-base-primary, #000);
+  font-size: var(--font-size-14, 14px);
+  font-weight: var(--font-weight-semibold, 600);
+  line-height: 1;
+  white-space: nowrap;
+  transform: translate(-50%, -50%) scale(0.6);
+  opacity: 0;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.c--profil__trigger:hover .c--profil__image::after,
+.c--profil__trigger:focus-visible .c--profil__image::after {
+  opacity: 1;
+}
+
+.c--profil__trigger:hover .c--profil__image::before,
+.c--profil__trigger:focus-visible .c--profil__image::before {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.c--profil__trigger:hover .c--profil__name,
+.c--profil__trigger:focus-visible .c--profil__name {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.c--profil__trigger:focus-visible {
+  outline: 2px solid var(--color-border-focus, currentColor);
+  outline-offset: 4px;
+}
+
+.c--profil__image img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.c--profil__meta {
+  display: grid;
+  gap: 0px;
+}
+
+.c--profil__name {
+  margin: 0;
+}
+
+.c--profil__position {
+  font-size: var(--font-size-14);
+  color: var(--color-text-base-secondary, inherit);
+  margin: 0;
+}
+
+.c--profil__card {
+  container-type: inline-size;
+  display: grid;
+  gap: var(--spacing-24);
+  grid-template-columns: var(--profil-card_g-t-c, 1fr);
+  border-radius: var(--radius-16, 12px);
+  overflow: hidden;
+}
+
+@container (560px < width) {
+  .c--profil__card {
+    --profil-card_g-t-c: minmax(220px, 1fr) 2fr;
+  }
+}
+
+.c--profil__card-aside {
+  display: grid;
+  gap: var(--spacing-16, 16px);
+  align-content: start;
+}
+
+.c--profil__card-image {
+  width: 100%;
+  overflow: hidden;
+  border-radius: var(--radius-8, 8px);
+}
+
+.c--profil__card-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.c--profil__card-identity {
+  display: grid;
+  gap: var(--spacing-4, 4px);
+}
+
+.c--profil__card-name {
+  font-size: var(--font-size-20, 20px);
+  font-weight: var(--font-weight-semibold, 600);
+  color: var(--color-text-base-primary, inherit);
+  margin: 0;
+}
+
+.c--profil__card-position {
+  font-size: var(--font-size-14, 14px);
+  color: var(--color-text-base-secondary, inherit);
+  margin: 0;
+}
+
+.c--profil__card-bio {
+  font-size: var(--font-size-16, 16px);
+  line-height: var(--line-height-150, 1.5);
+  color: var(--color-text-base-primary, inherit);
+}

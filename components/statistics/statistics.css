@@ -1,14 +1,18 @@
 .c--statistics {
-  --_statistics_gap: var(--statistics_gap, var(--spacing-80));
+  --_statistics_gap: var(--statistics_gap, clamp(var(--spacing-32), calc(14.545px + 5.455vw), var(--spacing-80)));
   --_statistics_g-t-c: var(--statistics_g-t-c, 1fr);
   --_statistics_lg_g-t-c: var(--statistics_lg_g-t-c, repeat(2, 1fr));
-  --_statistics_p-b: var(--statistics_p-b, var(--spacing-64));
+  --_statistics_p-b: var(--statistics_p-b, clamp(var(--spacing-32), calc(20.364px + 3.636vw), var(--spacing-64)));
   --_statistics_p-i: var(--statistics_p-i, 0px);
   --_statistics_heading_mx-w: var(--statistics_heading_mx-w, 510px);
   --_statistics_intro_gap: var(--statistics_intro_gap, var(--spacing-24));
-  --_statistics_grid_g-t-c: var(--statistics_grid_g-t-c, 1fr);
-  --_statistics_grid_sm_g-t-c: var(--statistics_grid_sm_g-t-c, repeat(2, 1fr));
-  --_statistics_grid_gap: var(--statistics_grid_gap, var(--spacing-48));
+  --_statistics_grid_g-t-c: var(--statistics_grid_g-t-c, repeat(2, 1fr));
+  --_statistics_grid_gap: var(--statistics_grid_gap, clamp(var(--spacing-24), calc(15.273px + 2.727vw), var(--spacing-48)));
+
+  /* Varianta cu mulți itemi (> 4): clasa has-many-items o pune șablonul paragrafului. */
+  --_statistics_many_p-b: var(--statistics_many_p-b, clamp(var(--spacing-40), calc(31.429px + 2.381vw), 60px));
+  --_statistics_many_xl_g-t-c: var(--statistics_many_xl_g-t-c, 1fr 2fr);
+  --_statistics_many_grid_g-t-c: var(--statistics_many_grid_g-t-c, repeat(3, 1fr));
 
   container-type: inline-size;
   display: grid;
@@ -27,6 +31,12 @@
   flex: 0 0 50%;
   display: grid;
   gap: var(--_statistics_intro_gap);
+
+  /* Logourile (slotul statistics_logos) stau lipite de titlu. */
+  .c--media {
+    /* stylelint-disable-next-line mud/private-vars -- override de context pentru media din intro */
+    --media_img_p-b: 0px;
+  }
 }
 
 .statistics-grid {
@@ -42,8 +52,30 @@
   }
 }
 
-@container (528px < width) {
-  .c--statistics {
-    --_statistics_grid_g-t-c: var(--_statistics_grid_sm_g-t-c);
+/* ── Mulți itemi: titlul deasupra, itemii pe 3 coloane ── */
+.c--statistics.has-many-items {
+  --_statistics_p-b: var(--statistics_p-b, var(--_statistics_many_p-b));
+  --_statistics_heading_mx-w: var(--statistics_heading_mx-w, none);
+
+  .statistics-grid {
+    flex: initial;
+  }
+}
+
+@container body (992px < width) {
+  .c--statistics.has-many-items {
+    --_statistics_g-t-c: var(--statistics_g-t-c, 1fr);
+  }
+}
+
+@container body (1200px < width) {
+  .c--statistics.has-many-items {
+    --_statistics_g-t-c: var(--statistics_g-t-c, var(--_statistics_many_xl_g-t-c));
+  }
+}
+
+@container (768px < width) {
+  .c--statistics.has-many-items {
+    --_statistics_grid_g-t-c: var(--statistics_grid_g-t-c, var(--_statistics_many_grid_g-t-c));
   }
 }

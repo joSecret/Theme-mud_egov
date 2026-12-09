@@ -1,5 +1,5 @@
 .c--carousel {
-  --_carousel_bg: var(--carousel_bg, var(--color-background-brand-secondary));
+  --_carousel_bg: var(--carousel_bg, transparent);
   --_carousel_b-r: var(--carousel_b-r, var(--border-radius-0));
   --_carousel_m-h: var(--carousel_m-h, 420px);
   --_carousel_p-b: var(--carousel_p-b, var(--spacing-0));
@@ -63,6 +63,11 @@
     scroll-snap-stop: always;
     padding-block: var(--_carousel_p-b);
     min-height: var(--_carousel_m-h);
+  }
+
+  /* Slide-urile „doar imagine” își dau singure înălțimea. */
+  &:has(.c--carousel-slide--image-only) {
+    --_carousel_m-h: var(--carousel_m-h, auto);
   }
 
   /* ── Arrow buttons ── */

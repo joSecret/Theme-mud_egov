@@ -1,0 +1,46 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/10.1.x/core/modules/sdc/src/metadata.schema.json
+name: Profil
+status: experimental
+version: 1.0.0
+group: Content
+description: 'Cartelă profil cu imagine, nume și poziție. Întregul card e trigger pentru un modal cu bio-ul.'
+
+props:
+  type: object
+  properties:
+    profil_name:
+      type: ['string', 'null']
+      title: Name
+      default: null
+
+    profil_position:
+      type: ['string', 'null']
+      title: Position
+      default: null
+
+    profil_id:
+      type: ['string', 'null']
+      title: Modal ID
+      description: 'ID unic pentru dialog. Auto-generat dacă lipsește.'
+      default: null
+
+    profil_uc:
+      type: array
+      items:
+        type: string
+      title: Utility Classes
+      default: []
+
+    profil_att:
+      type: Drupal\Core\Template\Attribute
+      title: Attributes
+      default: null
+
+slots:
+  profil_image:
+    title: Image
+    description: 'Media (imagine) randat — raport original.'
+
+  profil_bio:
+    title: Bio
+    description: 'Conținut field_body afișat în modal.'

@@ -1,7 +1,7 @@
 ---
 title: Statistics
 group: Content
-version: 1.1.0
+version: 1.2.0
 css_prefix: statistics
 ---
 
@@ -17,6 +17,7 @@ Section with a heading, an optional link and a grid of `statistics-item` element
 | `statistics_title_level` | prop | integer 1-6  | `2`     | Heading level (the template falls back to 3 when empty). |
 | `statistics_uc`          | prop | array        | `[]`    | Extra utility classes on the wrapper.    |
 | `statistics_att`         | prop | Attribute    | `null`  | HTML attributes on the wrapper.          |
+| `statistics_logos`       | slot | render       |         | Logos above the title (`field_logos`).   |
 | `statistics_link`        | slot | render       |         | Rendered link field (`field_cta_primary`).|
 | `statistics_items`       | slot | render       |         | Rendered `statistics-item` paragraphs.   |
 
@@ -24,13 +25,14 @@ Section with a heading, an optional link and a grid of `statistics-item` element
 
 | Variable                                         | Default (level 2)              |
 |--------------------------------------------------|--------------------------------|
-| `--statistics_gap`                               | `--spacing-80`                 |
+| `--statistics_gap`                               | fluid 32→80px                  |
 | `--statistics_g-t-c`, `--statistics_lg_g-t-c`    | `1fr`, `repeat(2, 1fr)` (above 992px) |
-| `--statistics_p-b`, `--statistics_p-i`           | `--spacing-64`, `0px`          |
+| `--statistics_p-b`, `--statistics_p-i`           | fluid 32→64px, `0px`           |
 | `--statistics_heading_mx-w`                      | `510px`                        |
 | `--statistics_intro_gap`                         | `--spacing-24`                 |
-| `--statistics_grid_g-t-c`, `--statistics_grid_sm_g-t-c` | `1fr`, `repeat(2, 1fr)` (above 528px) |
-| `--statistics_grid_gap`                          | `--spacing-48`                 |
+| `--statistics_grid_g-t-c`                        | `repeat(2, 1fr)`               |
+| `--statistics_grid_gap`                          | fluid 24→48px                  |
+| `--statistics_many_p-b`, `--statistics_many_xl_g-t-c`, `--statistics_many_grid_g-t-c` | `has-many-items` (> 4 items): fluid 40→60px, `1fr 2fr` above 1200px, 3 columns above 768px |
 
 ## Usage
 

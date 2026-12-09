@@ -1,7 +1,7 @@
 $schema: https://git.drupalcode.org/project/drupal/-/raw/10.1.x/core/modules/sdc/src/metadata.schema.json
 name: Card Link
 status: stable
-version: 1.1.0
+version: 1.2.0
 group: Content
 description: 'A clickable card with an icon and a title. The entire card acts as a link.'
 
@@ -19,6 +19,12 @@ props:
       title: Icon (SVG)
       description: Raw SVG string or rendered icon markup. A default bolt icon is used when empty.
       default: null
+
+    card_link_is_external:
+      type: boolean
+      title: Is External
+      description: Marks the link as external; an indicator icon appears in the corner on hover.
+      default: false
 
     card_link_uc:
       type: array

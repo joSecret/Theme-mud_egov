@@ -1,7 +1,7 @@
 ---
 title: Carousel
 group: Content
-version: 1.1.0
+version: 1.1.1
 css_prefix: carousel
 ---
 
@@ -43,7 +43,7 @@ Valorile implicite vin din tokenuri. Pentru un caz excepțional, variabilele pub
 
 | Variabilă | Ce schimbă |
 |-----------|------------|
-| `--carousel_bg`, `--carousel_b-r` | Fundalul și raza colțurilor. |
+| `--carousel_bg`, `--carousel_b-r` | Fundalul (implicit transparent) și raza colțurilor. |
 | `--carousel_m-h`, `--carousel_p-b` | Înălțimea minimă și padding-ul vertical al unui slide. |
 | `--carousel_btns_d`, `--carousel_btns_p-i` | Afișarea și padding-ul orizontal al zonei de săgeți. |
 | `--carousel_btn_w`, `--carousel_btn_bg`, `--carousel_btn_bg_h`, `--carousel_btn_c`, `--carousel_btn_bs` | Săgeata: lățime, fundal (normal și hover), culoare, umbră. |

@@ -1,7 +1,7 @@
 ---
 title: Card Document
 group: Content
-version: 1.1.0
+version: 1.2.0
 css_prefix: card-document
 ---
 
@@ -16,8 +16,9 @@ Card for a document node. With a single document (or just a link) the title is a
 | `card_document_title` | `string\|null` | `null` | Title shown on the card |
 | `card_document_url` | `string\|null` | `null` | Link of the whole card (only when there is at most one item) |
 | `card_document_meta` | `string\|null` | `null` | Muted line under the title, e.g. `PDF · 1.3 MB` (single mode) |
+| `card_document_date` | `string\|null` | `null` | Publication date, shown as `d.m.Y` with a calendar icon (single mode) |
 | `card_document_type` | `string` | `link` | Icon in the top circle: `link` or `document` |
-| `card_document_items` | `array` | `[]` | List of `{ url, title, meta?, type }`; more than one item switches to list mode |
+| `card_document_items` | `array` | `[]` | List of `{ url, title, meta?, date?, type }`; more than one item switches to list mode |
 | `card_document_uc` | `array` | `[]` | Utility classes |
 | `card_document_att` | `Attribute` | `null` | Extra attributes |
 

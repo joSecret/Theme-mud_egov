@@ -8,6 +8,7 @@
  * - statistics_item_label (string|null)
  * - statistics_item_digital_badge (string|null)
  * - statistics_item_is_digital (bool) default: false
+ * - statistics_item_illustration (string|null) — iconiță sau ilustrație (SVG/img) înaintea textului
  */
 -#}
 
@@ -41,8 +42,9 @@
   </div>
 
   {%- if statistics_item_label -%}
-    <span class="item-label">
+    <div class="item-label">
+      {{- statistics_item_illustration -}}
       {{- statistics_item_label -}}
-    </span>
+    </div>
   {%- endif -%}
 </div>

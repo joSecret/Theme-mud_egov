@@ -1,7 +1,7 @@
 $schema: https://git.drupalcode.org/project/drupal/-/raw/10.1.x/core/modules/sdc/src/metadata.schema.json
 name: Card Document
 status: stable
-version: 1.1.0
+version: 1.2.0
 group: Content
 description: 'Card for a document node — single link/document makes the whole card clickable; multiple items are listed below the title.'
 
@@ -26,6 +26,12 @@ props:
       description: 'Gray subtitle under the title (e.g. "PDF · 1.3 MB"). Only used in single-item mode.'
       default: null
 
+    card_document_date:
+      type: ['string', 'null']
+      title: Date
+      description: 'Publication date (any format the Twig date filter accepts), shown as d.m.Y with a calendar icon. Single-item mode only.'
+      default: null
+
     card_document_type:
       type: string
       title: Type
@@ -48,6 +54,8 @@ props:
           title:
             type: string
           meta:
+            type: ['string', 'null']
+          date:
             type: ['string', 'null']
           type:
             type: string

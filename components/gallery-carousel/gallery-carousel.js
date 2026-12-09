@@ -30,7 +30,10 @@
             const active = i === index;
             t.setAttribute('aria-selected', active ? 'true' : 'false');
             if (active && thumbsStrip) {
-              t.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+              // Derulează doar banda de miniaturi; scrollIntoView ar mișca și pagina.
+              const offset = t.getBoundingClientRect().left - thumbsStrip.getBoundingClientRect().left;
+              const left = thumbsStrip.scrollLeft + offset - (thumbsStrip.clientWidth - t.clientWidth) / 2;
+              thumbsStrip.scrollTo({ left, behavior: 'smooth' });
             }
           });
           if (counterCurrent) counterCurrent.textContent = index + 1;

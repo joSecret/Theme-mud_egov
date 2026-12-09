@@ -9,7 +9,7 @@
   --_card-document_b-c: var(--card-document_b-c, var(--color-border-base-default));
   --_card-document_b-c_h: var(--card-document_b-c_h, var(--color-border-base-strong));
   --_card-document_p: var(--card-document_p, var(--spacing-24));
-  --_card-document_gap: var(--card-document_gap, var(--spacing-12));
+  --_card-document_gap: var(--card-document_gap, var(--spacing-4) var(--spacing-12));
   --_card-document_c: var(--card-document_c, var(--color-text-base-default));
   --_card-document_trn: var(--card-document_trn, 0.2s ease);
 
@@ -18,6 +18,7 @@
 
   --_card-document_icon_size: var(--card-document_icon_size, 2.75rem);
   --_card-document_icon_bg: var(--card-document_icon_bg, var(--color-background-base-secondary));
+  --_card-document_icon_b-r: var(--card-document_icon_b-r, var(--border-radius-full));
 
   --_card-document_title_f-w: var(--card-document_title_f-w, var(--font-weight-semibold));
   --_card-document_title_f-s: var(--card-document_title_f-s, var(--font-size-20));
@@ -25,10 +26,19 @@
 
   --_card-document_item_f-s: var(--card-document_item_f-s, var(--font-size-16));
 
+  --_card-document_meta_gap: var(--card-document_meta_gap, var(--spacing-16));
+  --_card-document_date_gap: var(--card-document_date_gap, var(--spacing-4));
+
+  --_card-document_ext_c: var(--card-document_ext_c, var(--color-icon-base-tertiary));
+  --_card-document_ext_inset: var(--card-document_ext_inset, var(--spacing-16));
+
   position: relative;
-  display: flex;
-  flex-direction: column;
+
+  /* Iconița în stânga (pe două rânduri), restul în coloana a doua. */
+  display: grid;
+  grid-template-columns: auto 1fr;
   gap: var(--_card-document_gap);
+  align-content: start;
   padding: var(--_card-document_p);
   background-color: var(--_card-document_bg);
   border: var(--_card-document_b-w) solid var(--_card-document_b-c);
@@ -36,15 +46,20 @@
   color: var(--_card-document_c);
   transition: border-color var(--_card-document_trn);
 
+  & > :not(.card-document-icon) {
+    grid-column: 2;
+  }
+
   .card-document-icon {
+    grid-column: 1;
+    grid-row: 1 / 3;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     width: var(--_card-document_icon_size);
     height: var(--_card-document_icon_size);
-    margin-block-end: 0.5rem;
     background-color: var(--_card-document_icon_bg);
-    border-radius: 50%;
+    border-radius: var(--_card-document_icon_b-r);
     color: var(--_card-document_c);
   }
 
@@ -60,10 +75,37 @@
     text-decoration: none;
   }
 
-  .card-document-meta {
+  .card-document-meta,
+  .card-document-item-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--_card-document_meta_gap);
     margin: 0;
     color: var(--_card-document_meta_c);
     font-size: var(--_card-document_meta_f-s);
+  }
+
+  .card-document-date {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--_card-document_date_gap);
+  }
+
+  /* Iconița de link extern: apare în colț la hover. */
+  .card-document-ext-icon {
+    position: absolute;
+    inset-block-start: var(--_card-document_ext_inset);
+    inset-inline-end: var(--_card-document_ext_inset);
+    color: var(--_card-document_ext_c);
+    opacity: 0;
+    transform: translateY(-6px);
+    transition: opacity 0.25s ease, transform 0.25s ease;
+  }
+
+  &.c--card-document__is-external:is(:hover, :focus-within) .card-document-ext-icon {
+    opacity: 1;
+    transform: translateY(0);
   }
 
   .card-document-items {
@@ -95,11 +137,6 @@
     text-underline-offset: 0.25em;
   }
 
-  .card-document-item-meta {
-    color: var(--_card-document_meta_c);
-    font-size: var(--_card-document_meta_f-s);
-  }
-
   &.c--card-document__is-link {
     .card-document-link::after {
       position: absolute;
@@ -116,7 +153,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .c--card-document {
+  .c--card-document,
+  .c--card-document .card-document-ext-icon {
     transition: none;
   }
 }

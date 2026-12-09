@@ -1,7 +1,7 @@
 ---
 title: Card Activity
 group: Content
-version: 1.1.0
+version: 1.2.0
 css_prefix: card-activity
 ---
 
@@ -16,6 +16,7 @@ Card for an activity node: logo or cover image at the top and the title below. W
 | `card_activity_title` | `string\|null` | `null` | Title (rendered with `heading`, level 3) |
 | `card_activity_image` | `string\|array\|null` | `null` | Rendered image or media |
 | `card_activity_url` | `string\|null` | `null` | Makes the whole card a link |
+| `card_activity_variant` | `string\|null` | `null` | `null` = small logo; `cover` = image across the full width (160px high), centered title |
 | `card_activity_uc` | `array` | `[]` | Utility classes |
 | `card_activity_att` | `Attribute` | `null` | Extra attributes |
 

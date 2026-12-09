@@ -1,0 +1,28 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/10.1.x/core/modules/sdc/src/metadata.schema.json
+name: Conducerea
+status: experimental
+version: 1.0.0
+group: Content
+description: 'Grid de profiluri pentru secțiunea Conducerea. Items centrate, max 330px.'
+
+props:
+  type: object
+  properties:
+    # uc -> utility_classes
+    conducerea_uc:
+      type: array
+      items:
+        type: string
+      title: Utility Classes
+      default: []
+
+    # att -> attributes
+    conducerea_att:
+      type: Drupal\Core\Template\Attribute
+      title: Attributes
+      default: null
+
+slots:
+  conducerea_content:
+    title: Content
+    description: 'Conținut randat din field_paragraphs (profil items).'

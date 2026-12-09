@@ -1,7 +1,7 @@
 $schema: https://git.drupalcode.org/project/drupal/-/raw/10.1.x/core/modules/sdc/src/metadata.schema.json
 name: Card Icon
 status: stable
-version: 1.1.0
+version: 1.2.0
 group: Content
 description: 'Card with an icon, title and description.'
 
@@ -16,6 +16,12 @@ props:
     card_icon_description:
       type: ['string', 'null']
       title: Description
+      default: null
+
+    card_icon_url:
+      type: ['string', 'null']
+      title: URL
+      description: 'If set, the whole card becomes a link. External links (http…) open in a new tab.'
       default: null
 
     # uc -> utility_classes

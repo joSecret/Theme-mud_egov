@@ -8,16 +8,23 @@
   --_card-link_p: var(--card-link_p, var(--spacing-24));
   --_card-link_gap: var(--card-link_gap, var(--spacing-16));
   --_card-link_c: var(--card-link_c, inherit);
-  --_card-link_m-h: var(--card-link_m-h, 156px);
+  --_card-link_m-h: var(--card-link_m-h, auto);
+  --_card-link_lg_m-h: var(--card-link_lg_m-h, 156px);
+  --_card-link_f-d: var(--card-link_f-d, column);
   --_card-link_link_c: var(--card-link_link_c, var(--color-text-base-default));
   --_card-link_link_c_h: var(--card-link_link_c_h, var(--color-text-base-default));
   --_card-link_link_c_a: var(--card-link_link_c_a, var(--link-primary-label-active));
-  --_card-link_f-s: var(--card-link_f-s, var(--font-size-18));
-  --_card-link_icon_size: var(--card-link_icon_size, 40px);
+  --_card-link_f-s: var(--card-link_f-s, var(--font-size-16));
+  --_card-link_sm_f-s: var(--card-link_sm_f-s, var(--font-size-18));
+  --_card-link_icon_size: var(--card-link_icon_size, clamp(24px, calc(16.585px + 1.951vw), 40px));
+  --_card-link_bs_h: var(--card-link_bs_h, var(--drop-shadow-200));
+  --_card-link_trn: var(--card-link_trn, 0.2s ease);
+  --_card-link_ext_c: var(--card-link_ext_c, var(--color-icon-base-tertiary));
+  --_card-link_ext_inset: var(--card-link_ext_inset, var(--spacing-16));
 
   position: relative;
   display: flex;
-  flex-direction: column;
+  flex-direction: var(--_card-link_f-d);
   gap: var(--_card-link_gap);
   padding: var(--_card-link_p);
   background-color: var(--_card-link_bg);
@@ -25,6 +32,7 @@
   color: var(--_card-link_c);
   text-decoration: none;
   min-height: var(--_card-link_m-h);
+  transition: transform var(--_card-link_trn), box-shadow var(--_card-link_trn);
 
   a {
     font-size: var(--_card-link_f-s);
@@ -49,9 +57,54 @@
     }
   }
 
-  img {
-    width: var(--_card-link_icon_size);
-    height: 100%;
-    max-height: var(--_card-link_icon_size);
+  .card-link__header {
+    :is(img, svg) {
+      width: var(--_card-link_icon_size);
+      height: auto;
+      max-height: var(--_card-link_icon_size);
+    }
+  }
+
+  /* Iconița de link extern: apare în colț la hover. */
+  .card-link__ext-icon {
+    position: absolute;
+    inset-block-start: var(--_card-link_ext_inset);
+    inset-inline-end: var(--_card-link_ext_inset);
+    color: var(--_card-link_ext_c);
+    opacity: 0;
+    transform: translateY(-6px);
+    transition: opacity 0.25s ease, transform 0.25s ease;
+  }
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--_card-link_bs_h);
+
+    .card-link__ext-icon {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @container main (576px < width) {
+    --_card-link_f-s: var(--card-link_f-s, var(--_card-link_sm_f-s));
+  }
+
+  @container main (992px < width) {
+    --_card-link_m-h: var(--card-link_m-h, var(--_card-link_lg_m-h));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .c--card-link {
+    transition: none;
+
+    &:hover {
+      transform: none;
+    }
+
+    .card-link__ext-icon {
+      transition: none;
+    }
   }
 }

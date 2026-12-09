@@ -53,6 +53,17 @@ Citește întâi [css-variabile.md](css-variabile.md). Regulile marcate „(Styl
 
 Greșit: toate variabilele (hover, variante, mărimi) declarate dinainte în `.badge`.
 
+**Starea într-o variantă.** Fallback-ul stării e valoarea de bază sau un default de nivel 2 propriu stării (`--…-hover`). O variantă care schimbă și culoarea de hover rescrie variabila stării în blocul ei:
+
+```css
+.badge-brand {
+  --_badge_bg: var(--badge_brand_bg, var(--badge-background-brand));
+  --_badge_bg_h: var(--badge_brand_bg_h, var(--badge-background-brand-hover));
+}
+```
+
+**Ordinea regulilor.** Regulile simple ale elementelor (`.x__label`) vin înaintea celor cu stări sau variante care le țintesc (`.x:disabled .x__label`), altfel Stylelint dă `no-descending-specificity`.
+
 **Elementele copil.** Variabilele unui element intern (`__track`, `__fill`) se declară tot pe clasa principală, ca o variantă pusă pe rădăcină să le poată rescrie prin moștenire. Elementul doar le citește:
 
 ```css

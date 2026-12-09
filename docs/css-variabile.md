@@ -22,7 +22,7 @@ Tema are trei niveluri de variabile. Fiecare nivel citește doar din cel de dede
 - Numele vin din MUD și nu se schimbă: `--<componentă>-<parte>-<proprietate>-<variantă/mărime>`, de ex. `--badge-background-brand`, `--badge-size-lg`.
 - Valorile vin din tokenuri. Când există un token cu aceeași valoare, se folosește tokenul (`mud/defaults-use-tokens` verifică).
 - Stau pe `:root`, grupate pe categorii (`actions`, `links`, `navigation`, `forms`, `feedback`, `content`, `data`).
-- **Componentă nouă:** dacă are nevoie de default-uri, le adaugi în fișierul de categorie potrivit din `css/defaults/`, cu aceeași logică de nume ca cele din MUD (cuvinte întregi, despărțite cu `-`): `--progress-bar-track-height-sm`, `--progress-bar-fill-background-brand`. La nivelul 2 mărimea implicită se scrie `-md` (`--badge-size-md`), iar varianta de bază `-default` (`--badge-background-default`). Doar în numele interne (nivelul 3) `md` nu se scrie.
+- **Componentă nouă:** dacă are nevoie de default-uri, le adaugi în fișierul de categorie potrivit din `css/defaults/`, cu aceeași logică de nume ca cele din MUD (cuvinte întregi, despărțite cu `-`): `--progress-bar-track-height-sm`, `--progress-bar-fill-background-brand`. Starea se adaugă la final, ca la tokenuri: `-hover`, `-active`, `-disabled` (`--star-rating-fill-color-brand-hover`). La nivelul 2 mărimea implicită se scrie `-md` (`--badge-size-md`), iar varianta de bază `-default` (`--badge-background-default`). Doar în numele interne (nivelul 3) `md` nu se scrie.
 - Variabilele pe care nu le folosește nicio componentă sunt marcate `/* nefolosit */` (`npm run audit -- --mark`).
 
 ## Nivelul 3: variabilele componentei (`<nume>.css`)
@@ -62,7 +62,7 @@ Override dintr-un site, fără să atingi fișierele temei:
 
 - Segmentele se despart cu `_`; `-` apare doar în interiorul unui segment.
 - Numele intern e mereu complet: prefix + proprietate. Greșit: `--_bg`, `--_derived_c`, `--_h-fs`. Un nume scurt se moștenește în copii și se amestecă cu variabilele altei componente (`mud/internal-name` verifică).
-- Numele public e același, fără `_` la început: `--_badge_lg_f-s` ↔ `--badge_lg_f-s`.
+- Numele public e același, fără `_` la început: `--_badge_lg_f-s` ↔ `--badge_lg_f-s`. Într-o clasă de variantă sau mărime, variabila internă rămâne cea de bază, iar numele public primește segmentul variantei: în `.badge-brand`, `--_badge_bg: var(--badge_brand_bg, …)`.
 - O prescurtare nouă se adaugă întâi în `abbreviations.json`.
 
 Exemple: `--_badge_bg`, `--_badge_lg_f-s`, `--_btn_brand_bg_h`, `--_svc-btn_badge_o`, `--_progress-bar_fill_brand_bg`.

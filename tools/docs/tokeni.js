@@ -23,9 +23,9 @@ for (const file of TOKEN_FILES) {
   const name = path.basename(file, '.css');
   const css = fs.readFileSync(file, 'utf8').replace(/\/\*\*[\s\S]*?\*\//, '');
   out += `## ${titles[name] ?? name} (\`css/tokens/${name}.css\`)\n\n| Token | Valoare |\n|---|---|\n`;
-  for (const line of css.split('\n')) {
-    const m = line.match(/^\s*(--[\w-]+)\s*:\s*([^;]+);/);
-    if (m) out += `| \`${m[1]}\` | \`${m[2].trim().replace(/\|/g, '\\|')}\` |\n`;
+  const plain = css.replace(/\/\*[\s\S]*?\*\//g, '');
+  for (const m of plain.matchAll(/(--[\w-]+)\s*:\s*([^;]+);/g)) {
+    out += `| \`${m[1]}\` | \`${m[2].replace(/\s+/g, ' ').trim().replace(/\|/g, '\\|')}\` |\n`;
   }
   out += '\n';
 }

@@ -311,6 +311,7 @@ Folosește numai tokenuri din această listă. Dacă îți lipsește unul, nu-l 
 | `--focus-ring-color-outer` | `var(--palette-blue-sky-500)` |
 | `--focus-ring-width-inner` | `2px` |
 | `--focus-ring-width-outer` | `3px` |
+| `--focus-ring` | `0 0 0 var(--focus-ring-width-inner) var(--focus-ring-color-inner), 0 0 0 calc(var(--focus-ring-width-inner) + var(--focus-ring-width-outer)) var(--focus-ring-color-outer)` |
 | `--drop-shadow-100` | `0px 2px 8px 0px rgb(19 22 29 / 6%), 0px 4px 8px 1px rgb(19 22 29 / 4%)` |
 | `--drop-shadow-200` | `0px 4px 8px 2px rgb(40 46 55 / 6%), 0px 2px 4px 0px rgb(40 46 55 / 4%)` |
 | `--drop-shadow-300` | `0px 8px 12px 4px rgb(40 46 55 / 6%), 0px 2px 4px 0px rgb(40 46 55 / 6%)` |

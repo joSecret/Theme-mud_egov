@@ -8,7 +8,7 @@
   font-style: var(--h_f-st, normal);
   font-weight: var(--h_f-w);
   line-height: var(--h_l-h, 1.444);
-  color: var(--h_c, inherit);
+  color: var(--h_c, var(--color-text-base-default));
 
   &:first-child {
     margin-block-start: 0;
@@ -79,12 +79,12 @@ p {
 }
 
 :where(small, .small) {
-  font-size: var(--small_f-s, inherit);
+  font-size: var(--small_f-s, var(--font-size-14));
 }
 
 :where(mark, .mark) {
   padding: var(--mark-padding, 0.1875em);
-  background-color: var(--highlight-bg, transparent);
+  background-color: var(--highlight-bg, var(--color-background-base-tertiary));
 }
 
 :where(sub, sup) {
@@ -124,8 +124,8 @@ sup {
 }
 
 .blockquote-footer {
-  --blockquote-footer_f-s: 1em;
-  --blockquote-footer_c: currentcolor;
+  --blockquote-footer_f-s: var(--font-size-14);
+  --blockquote-footer_c: var(--color-text-base-secondary);
 
   margin-top: calc(var(--blockquote_m-b-e) * -1);
   margin-bottom: var(--blockquote_m-b-e);

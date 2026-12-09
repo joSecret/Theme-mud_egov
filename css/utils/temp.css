@@ -1,6 +1,7 @@
 .region--top-region {
   min-height: 32px;
   align-content: center;
+  font-size: var(--font-size-14);
 
   & > .wrapper {
     display: flex;
@@ -51,5 +52,19 @@
 
   & > * {
     grid-column: 1;
+  }
+}
+
+.paragraph--t--views {
+  --_p-t-views_m-b-e: var(--p-t-views_m-b-e, var(--spacing-16));
+
+  padding-block: var(--spacing-32);
+
+  .heading {
+    margin-block-end: var(--_p-t-views_m-b-e);
+  }
+
+  @container main (558px < width) {
+    --_p-t-views_m-b-e: var(--p-t-views_m-b-e, var(--spacing-32));
   }
 }

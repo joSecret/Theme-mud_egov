@@ -31,6 +31,19 @@
   }
 }
 
+/* Activități: imaginile din conținut, centrate, cu înălțimea limitată. */
+.node_activitati_full {
+  .flow {
+    display: grid;
+
+    & > img {
+      max-height: var(--node-activitati_img_m-h, 300px);
+      width: auto;
+      margin-inline: auto;
+    }
+  }
+}
+
 .node_page_full {
   .accordion + figure {
     margin-block-start: var(--spacing-40);

@@ -140,6 +140,6 @@ Tema se editează doar în acest repo. Site-urile o primesc prin Composer:
 }
 ```
 
-Unelte (Node 20+): `npm install` o dată (activează hook-ul de pre-commit), apoi `npm run lint:css`, `npm run audit` și `npm run audit:check`. Regulile sunt în `CLAUDE.md`.
+Unelte (Node 20+): `npm install` o dată (activează hook-ul de pre-commit), apoi `npm run lint:css`, `npm run audit` și `npm run audit:check`. Documentația temei (structură, variabile CSS, reguli, Twig, JS, accesibilitate) e în [`docs/`](docs/README.md).
 
 O versiune nouă e un tag `vX.Y.Z` pe `main`.

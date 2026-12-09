@@ -1,5 +1,7 @@
 # Tema mud_egov: reguli pentru lucrul în repo
 
+> Documentația completă e în [`docs/`](docs/README.md): citește întâi `docs/README.md`. Fișierul acesta e rezumatul pentru lucrul în repo.
+
 Tema de bază Drupal 11 a platformei MUD pentru site-urile Guvernului Republicii Moldova. Acest repo e singura sursă a temei: se editează aici, iar site-urile (mud-egov, age, mud-docs) o primesc prin Composer ca `mud/mud_egov`. Modulul `mud_core` e în repo-ul separat [mud-modules](https://github.com/joSecret/mud-modules).
 
 Fișierul acesta, `tools/`, `.github/`, `.githooks/`, `.vscode/` și `package.json` sunt unelte de dezvoltare și nu ajung în pachetul Composer (`export-ignore` în `.gitattributes`).

@@ -73,16 +73,16 @@
 
   <textarea
     class="textarea-field"
-    {%- if textarea_id -%} id="{{ textarea_id }}"{%- endif -%}
-    {%- if textarea_name -%} name="{{ textarea_name }}"{%- endif -%}
+    {%- if textarea_id %} id="{{ textarea_id }}"{% endif %}
+    {%- if textarea_name %} name="{{ textarea_name }}"{% endif %}
     rows="{{ textarea_rows }}"
-    {%- if textarea_placeholder -%} placeholder="{{ textarea_placeholder }}"{%- endif -%}
-    {%- if textarea_required -%} required aria-required="true"{%- endif -%}
+    {%- if textarea_placeholder %} placeholder="{{ textarea_placeholder }}"{% endif %}
+    {%- if textarea_required %} required aria-required="true"{% endif %}
     {%- if textarea_disabled -%} disabled{%- endif -%}
     {%- if textarea_readonly -%} readonly{%- endif -%}
-    {%- if textarea_error -%} aria-invalid="true"{%- endif -%}
-    {%- if described_by is not empty -%} aria-describedby="{{ described_by|join(' ') }}"{%- endif -%}
-    {%- if resize_style -%} style="{{ resize_style }}"{%- endif -%}
+    {%- if textarea_error %} aria-invalid="true"{% endif %}
+    {%- if described_by is not empty %} aria-describedby="{{ described_by|join(' ') }}"{% endif %}
+    {%- if resize_style %} style="{{ resize_style }}"{% endif %}
   >{{ textarea_value }}</textarea>
 
   {%- if textarea_error and textarea_error_message -%}

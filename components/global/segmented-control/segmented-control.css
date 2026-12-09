@@ -91,6 +91,56 @@
   flex: 1;
 }
 
+/* === Navigare (segmented_control_as_nav) === */
+.c--segmented-control--nav {
+  --_segmented-control_b-r: var(--segmented-control_nav_b-r, var(--border-radius-full));
+  --_segmented-control_seg_b-r: var(--segmented-control_nav_seg_b-r, var(--border-radius-full));
+  --_segmented-control_seg_p-i: var(--segmented-control_nav_seg_p-i, var(--spacing-20));
+  --_segmented-control_nav_divider_bg: var(--segmented-control_nav_divider_bg, var(--color-border-base-default));
+  --_segmented-control_nav_divider_d: var(--segmented-control_nav_divider_d, block);
+  --_segmented-control_nav_seg_bg_h: var(--segmented-control_nav_seg_bg_h, var(--color-background-base-secondary));
+  --_segmented-control_nav_seg_c_h: var(--segmented-control_nav_seg_c_h, var(--color-text-base-default));
+  --_segmented-control_nav_seg_bg_s: var(--segmented-control_nav_seg_bg_s, var(--color-background-base-inverse-default));
+  --_segmented-control_nav_seg_c_s: var(--segmented-control_nav_seg_c_s, var(--color-text-base-inverse-default));
+  --_segmented-control_nav_seg_f-w_s: var(--segmented-control_nav_seg_f-w_s, var(--font-weight-semibold));
+  --_segmented-control_nav_seg_bs_s: var(--segmented-control_nav_seg_bs_s, none);
+
+  .segmented-control-segment {
+    position: relative;
+    text-decoration: none;
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset-inline-start: 0;
+      inset-block: 25%;
+      width: 1px;
+      background: var(--_segmented-control_nav_divider_bg);
+      display: var(--_segmented-control_nav_divider_d);
+    }
+
+    &:first-child::before,
+    &.is-selected::before,
+    &.is-selected + .segmented-control-segment::before,
+    &:hover::before,
+    &:hover + .segmented-control-segment::before {
+      --_segmented-control_nav_divider_d: var(--segmented-control_nav_divider_d, none);
+    }
+
+    &:hover:not(.is-selected, .is-disabled) {
+      --_segmented-control_seg_bg: var(--_segmented-control_nav_seg_bg_h);
+      --_segmented-control_seg_c: var(--_segmented-control_nav_seg_c_h);
+    }
+
+    &.is-selected {
+      --_segmented-control_seg_bg: var(--_segmented-control_nav_seg_bg_s);
+      --_segmented-control_seg_c: var(--_segmented-control_nav_seg_c_s);
+      --_segmented-control_seg_f-w: var(--_segmented-control_nav_seg_f-w_s);
+      --_segmented-control_seg_bs_s: var(--_segmented-control_nav_seg_bs_s);
+    }
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .segmented-control-segment {
     transition: none;

@@ -1,7 +1,7 @@
 ---
 title: Button Group
 group: Globals
-version: 1.1.0
+version: 1.1.1
 css_prefix: btn-group
 ---
 

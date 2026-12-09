@@ -4,10 +4,17 @@
  * Template for the Segmented Control component (MUD-aligned).
  *
  * Props:
- * - segmented_control_options (array) default: [] — [{value, label, disabled?}]
+ * Modes:
+ * - Form (default): radiogroup with button radios, single selection.
+ * - Navigation (segmented_control_as_nav: true): <nav> with <a> links, uses url + active per option.
+ *
+ * - segmented_control_options (array) default: []
+ *     Form: [{value, label, disabled?}]
+ *     Nav:  [{url, label, active?, disabled?}]
  * - segmented_control_value (string|null) default: null — selected segment value
  * - segmented_control_name (string|null) default: null
- * - segmented_control_label (string|null) default: null — aria-label for the group
+ * - segmented_control_label (string|null) default: null — aria-label for the group / nav
+ * - segmented_control_as_nav (boolean) default: false
  *
  * Variations:
  * - segmented_control_size (string|null) default: null — md | sm
@@ -24,6 +31,7 @@
 {% set segmented_control_value = segmented_control_value|default(null) %}
 {% set segmented_control_disabled = segmented_control_disabled|default(false) %}
 {% set segmented_control_fluid = segmented_control_fluid|default(false) %}
+{% set segmented_control_as_nav = segmented_control_as_nav|default(false) %}
 
 {#- Create attributes -#}
 {% set segmented_control_att = segmented_control_att ?: create_attribute() %}
@@ -34,18 +42,38 @@
     'c--segmented-control',
     segmented_control_size ? 'c--segmented-control--' ~ segmented_control_size,
     segmented_control_fluid ? 'c--segmented-control--fluid',
+    segmented_control_as_nav ? 'c--segmented-control--nav',
     segmented_control_disabled ? 'is-disabled',
   ]|merge(segmented_control_uc ?: [])
 %}
 
 {#- Render -#}
+{%- if segmented_control_as_nav -%}
+  <nav
+    {{ segmented_control_att.addClass(classes) }}
+    {%- if segmented_control_label %} aria-label="{{ segmented_control_label }}"{% endif %}
+  >
+    {%- for option in segmented_control_options -%}
+      {% set is_selected = option.active|default(false) %}
+      {% set is_disabled = segmented_control_disabled or option.disabled|default(false) %}
+      <a
+        href="{{ option.url }}"
+        class="segmented-control-segment{{ is_selected ? ' is-selected' }}{{ is_disabled ? ' is-disabled' }}"
+        {%- if is_selected %} aria-current="page"{% endif %}
+        {%- if is_disabled %} aria-disabled="true" tabindex="-1"{% endif %}
+      >
+        {{- option.label -}}
+      </a>
+    {%- endfor -%}
+  </nav>
+{%- else -%}
 <div
   {{ segmented_control_att.addClass(classes) }}
   data-segmented-control
   role="radiogroup"
-  {%- if segmented_control_label -%} aria-label="{{ segmented_control_label }}"{%- endif -%}
-  {%- if segmented_control_disabled -%} aria-disabled="true"{%- endif -%}
-  {%- if segmented_control_name -%} data-name="{{ segmented_control_name }}"{%- endif -%}
+  {%- if segmented_control_label %} aria-label="{{ segmented_control_label }}"{% endif %}
+  {%- if segmented_control_disabled %} aria-disabled="true"{% endif %}
+  {%- if segmented_control_name %} data-name="{{ segmented_control_name }}"{% endif %}
 >
   {%- for option in segmented_control_options -%}
     {% set is_selected = segmented_control_value == option.value -%}
@@ -56,10 +84,11 @@
       aria-checked="{{ is_selected ? 'true' : 'false' }}"
       data-value="{{ option.value }}"
       tabindex="{{ is_selected ? '0' : '-1' }}"
-      {%- if is_disabled -%} disabled aria-disabled="true"{%- endif -%}
+      {%- if is_disabled %} disabled aria-disabled="true"{% endif %}
       type="button"
     >
       {{- option.label -}}
     </button>
   {%- endfor -%}
 </div>
+{%- endif -%}

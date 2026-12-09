@@ -1,7 +1,7 @@
 ---
 title: Form
 group: Forms
-version: 1.1.0
+version: 1.2.0
 css_prefix: form
 ---
 
@@ -17,6 +17,7 @@ css_prefix: form
 | `form_action` | string | `null` | URL-ul la care se trimit datele |
 | `form_max_width` | boolean | `true` | Rezervat; nu are efect în șablon. Pentru lățime limitată se adaugă clasa `is-limited` în `form_uc` |
 | `form_uc` | array | `[]` | Clase utilitare adăugate pe `<form>` |
+| `form_title_level` | integer | `2` | Nivelul titlului din `slot_title` (1–6); pe pagini unde formularul e conținutul principal se pune 1 |
 | `form_att` | Attribute | `null` | Atribute HTML pe `<form>` |
 
 ## Sloturi

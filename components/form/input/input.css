@@ -37,7 +37,8 @@
   --_input_b-c: var(--input_b-c, var(--input-default-border-default));
   --_input_b-c_h: var(--input_b-c_h, var(--input-default-border-hover));
   --_input_b-c_f: var(--input_b-c_f, var(--input-default-border-focus));
-  --_input_bs_f: var(--input_bs_f, 0 0 0 var(--input-container-focus-ring-width) var(--input-default-focus-ring));
+  --_input_ol_f: var(--input_ol_f, var(--_input_b-w) solid var(--input-default-border-focus));
+  --_input_bs_f: var(--input_bs_f, 0 0 0 var(--spacing-4) var(--input-default-focus-ring));
 
   /* dezactivat */
   --_input_bg_d: var(--input_bg_d, var(--input-default-background-disabled));
@@ -60,7 +61,8 @@
   --_input_error_b-c: var(--input_error_b-c, var(--input-destructive-border-default));
   --_input_error_b-c_h: var(--input_error_b-c_h, var(--input-destructive-border-hover));
   --_input_error_b-c_f: var(--input_error_b-c_f, var(--input-destructive-border-focus));
-  --_input_error_bs_f: var(--input_error_bs_f, 0 0 0 var(--input-container-focus-ring-width) var(--input-destructive-focus-ring));
+  --_input_error_ol_f: var(--input_error_ol_f, var(--_input_b-w) solid var(--input-destructive-border-focus));
+  --_input_error_bs_f: var(--input_error_bs_f, 0 0 0 var(--spacing-4) var(--input-destructive-focus-ring));
 
   /* pictograme */
   --_input_icon_size: var(--input_icon_size, var(--input-icon-size-md));
@@ -121,7 +123,7 @@
 
     &:focus-visible {
       border-color: var(--_input_b-c_f);
-      outline-color: transparent;
+      outline: var(--_input_ol_f);
       box-shadow: var(--_input_bs_f);
     }
 
@@ -192,6 +194,7 @@
 
     &:focus-visible {
       border-color: var(--_input_error_b-c_f);
+      outline: var(--_input_error_ol_f);
       box-shadow: var(--_input_error_bs_f);
     }
   }

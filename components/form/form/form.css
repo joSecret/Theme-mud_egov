@@ -34,11 +34,26 @@
     --_form_mx-w: var(--form_mx-w, 610px);
   }
 
-  @container body (576px < width) {
-    --_form_w: var(--form_desktop_w, auto);
+  /* Formularul cu căutare rotundă (în header): se lărgește la focus. Pe pagina de căutare rămâne lat. */
+  &:not(.is-search-page):has(.search-circular-field) {
+    --_form_search_trn: var(--form_search_trn, width var(--search-input-circular-container-transition-duration) linear);
 
-    &:has(.c--search-input-circular) {
-      --_form_w: var(--form_desktop_w, 112px);
-    }
+    align-self: flex-end;
+    transform-origin: right;
+    transition: var(--_form_search_trn);
+  }
+
+  &:not(.is-search-page):has(.search-circular-field:focus-visible) {
+    --_form_w: var(--form_w, 100%);
+  }
+
+  @container body (768px < width) {
+    --_form_w: var(--form_desktop_w, auto);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .c--form {
+    transition: none;
   }
 }

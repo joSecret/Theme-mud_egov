@@ -1,7 +1,7 @@
 ---
 title: Input Chip
 group: Globals
-version: 1.1.0
+version: 1.1.1
 css_prefix: input-chip
 ---
 

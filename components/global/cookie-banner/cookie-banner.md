@@ -1,64 +1,85 @@
 ---
 title: Cookie Banner
 group: Globals
-version: 1.1.0
+version: 2.0.0
 css_prefix: cookie-banner
 ---
 
 # Cookie Banner
 
-GDPR cookie consent banner anchored to the top or bottom of the viewport. Persists the citizen's decision in `localStorage` under `mud_egov_cookie_consent` and hides the banner on acceptance, decline, or settings choice. Emits a `cookie-banner:consent` custom event with `detail.action`.
+Card de consimțământ pentru cookie-uri, cu două stări:
 
-## Usage
+- **implicită**: titlu, text, link spre politica de confidențialitate și butoanele „Permite toate”, „Doar necesare”, „Gestionează”;
+- **extinsă**: lista de categorii, fiecare cu switch și, la cele obligatorii, badge-ul „Required”, plus butonul „Confirmă”.
 
-```twig
-{% include 'mud_egov:cookie-banner' with {
-  cookie_banner_title: 'Folosim cookie-uri',
-  cookie_banner_description: 'Acest site folosește cookie-uri pentru a funcționa.',
-  cookie_banner_accept_label: 'Accept toate',
-  cookie_banner_decline_label: 'Refuză toate',
-  cookie_banner_settings_label: 'Personalizează',
-  cookie_banner_policy_url: '/politica-cookie',
-  cookie_banner_position: 'bottom',
-} %}
-```
+Trecerea între stări o face butonul „Gestionează” și chevron-ul din antet. Componenta nu salvează singură alegerea: e făcută să lucreze cu modulul **EU Cookie Compliance**, ale cărui clase (`agree-button`, `eu-cookie-compliance-category-checkbox`, `eu-cookie-compliance-save-preferences-button`) se pun prin props-urile `*_uc`. Șablonul care o leagă de modul este `eu-cookie-compliance-popup-info.html.twig`.
+
+Versiunea 2.0 înlocuiește versiunea 1.1 (accept, decline, settings): props-urile `cookie_banner_accept_label`, `cookie_banner_decline_label` și `cookie_banner_settings_label` nu mai există.
 
 ## Props
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| `cookie_banner_title` | string\|null | null | Heading text (defaults to "Folosim cookie-uri") |
-| `cookie_banner_description` | string\|null | null | Body copy |
-| `cookie_banner_accept_label` | string\|null | null | Accept button label |
-| `cookie_banner_decline_label` | string\|null | null | Decline button label |
-| `cookie_banner_settings_label` | string\|null | null | Settings button label |
-| `cookie_banner_policy_url` | string\|null | null | Privacy policy link href |
-| `cookie_banner_policy_label` | string\|null | null | Privacy policy link label |
-| `cookie_banner_position` | string\|null | null | `bottom` (default) \| `top` |
-| `cookie_banner_uc` | array | [] | Additional CSS classes |
-| `cookie_banner_att` | Attribute | null | HTML attributes |
+| Prop | Tip | Implicit | Descriere |
+|---|---|---|---|
+| `cookie_banner_title` | `string\|null` | `null` | Titlul în starea implicită |
+| `cookie_banner_description` | `string\|null` | `null` | Textul în starea implicită |
+| `cookie_banner_extended_title` | `string\|null` | `null` | Titlul în starea extinsă |
+| `cookie_banner_extended_description` | `string\|null` | `null` | Textul în starea extinsă |
+| `cookie_banner_allow_all_label` | `string\|null` | `null` | Butonul principal: acceptă toate cookie-urile |
+| `cookie_banner_allow_necessary_label` | `string\|null` | `null` | Butonul secundar: doar cookie-urile necesare |
+| `cookie_banner_manage_label` | `string\|null` | `null` | Butonul care deschide starea extinsă |
+| `cookie_banner_confirm_label` | `string\|null` | `null` | Butonul principal în starea extinsă |
+| `cookie_banner_required_label` | `string\|null` | `null` | Textul badge-ului de lângă categoriile obligatorii |
+| `cookie_banner_policy_url` | `string\|null` | `null` | Adresa politicii de confidențialitate |
+| `cookie_banner_policy_label` | `string\|null` | `null` | Textul linkului spre politică |
+| `cookie_banner_categories` | `array` | `[]` | Categoriile din starea extinsă: `id`, `label`, `description`, `checked`, `required` |
+| `cookie_banner_accept_uc` | `array` | `[]` | Clase pe butonul „Permite toate” (integrarea cu modulul) |
+| `cookie_banner_necessary_uc` | `array` | `[]` | Clase pe butonul „Doar necesare” |
+| `cookie_banner_manage_uc` | `array` | `[]` | Clase pe butonul „Gestionează” |
+| `cookie_banner_confirm_uc` | `array` | `[]` | Clase pe butonul „Confirmă” |
+| `cookie_banner_switch_input_uc` | `array` | `[]` | Clase pe câmpul input al fiecărei categorii |
+| `cookie_banner_category_input_name` | `string\|null` | `null` | Atributul `name` al câmpurilor; implicit `cookie-category-{id}` |
+| `cookie_banner_position` | `string\|null` | `null` | `bottom` (implicit) sau `top` |
+| `cookie_banner_state` | `string\|null` | `null` | Starea de început: `default` (implicit) sau `extended` |
+| `cookie_banner_uc` | `array` | `[]` | Clase utilitare pe container |
+| `cookie_banner_att` | `Attribute` | `null` | Atribute HTML pe container |
 
-## CSS variables
+## Sloturi
 
-Valorile implicite vin din `--cookie-banner-*` (MUD, `css/defaults/feedback.css`) și din tokenuri. Variabilele publice sunt goale implicit; se setează într-un context anume.
+Niciunul.
 
-| Variable | Description |
-|----------|-------------|
-| `--cookie-banner_mx-w`, `--cookie-banner_bg`, `--cookie-banner_bs`, `--cookie-banner_z` | Lățimea maximă, fundalul, umbra și z-index-ul cardului |
-| `--cookie-banner_b` | Chenarul cardului (implicit `none`; MUD definește 1,5px solid) |
-| `--cookie-banner_b-r`, `--cookie-banner_bottom_sm_b-r`, `--cookie-banner_top_sm_b-r` | Rotunjirea cardului și varianta sub 540px, după poziție |
-| `--cookie-banner_p`, `--cookie-banner_p-i`, `--cookie-banner_sm_p-i` | Marginea față de ecran și padding-ul inline (desktop, mobil) |
-| `--cookie-banner_header_p-b`, `--cookie-banner_body_p-b`, `--cookie-banner_footer_p-b`, `--cookie-banner_footer_sm_p-b`, `--cookie-banner_footer_gap` | Spațierea secțiunilor (valorile pe bloc primesc două numere: sus și jos) |
-| `--cookie-banner_title_f-f`, `_f-s`, `_sm_f-s`, `_l-h`, `_f-w`, `_l-s`, `_c` | Titlul (prefix `--cookie-banner_title`) |
-| `--cookie-banner_body_f-f`, `_f-s`, `_sm_f-s`, `_l-h`, `_f-w`, `_c` | Descrierea (prefix `--cookie-banner_body`) |
-| `--cookie-banner_link_c` | Culoarea linkului către politică |
-| `--cookie-banner_btn_p-b`, `_p-i`, `_b-w`, `_b-r`, `_f-s`, `_f-w`, `_l-h`, `_trn` | Butoanele (prefix `--cookie-banner_btn`) |
-| `--cookie-banner_settings_*`, `--cookie-banner_decline_*`, `--cookie-banner_accept_*` | Culorile fiecărui buton: `c`, `b-c`, `bg_h` (setări, refuz) și `c`, `bg`, `b-c`, `bg_h`, `b-c_h` (acceptă) |
+## Exemplu
 
-## Accessibility
+```twig
+{% include 'mud_egov:cookie-banner' with {
+  cookie_banner_title: 'Folosim cookie-uri'|t,
+  cookie_banner_description: 'Site-ul folosește cookie-uri ca să funcționeze și ca să înțelegem cum este folosit.'|t,
+  cookie_banner_extended_title: 'Setări cookie-uri'|t,
+  cookie_banner_allow_all_label: 'Permite toate'|t,
+  cookie_banner_allow_necessary_label: 'Doar necesare'|t,
+  cookie_banner_manage_label: 'Gestionează'|t,
+  cookie_banner_confirm_label: 'Confirmă'|t,
+  cookie_banner_required_label: 'Obligatoriu'|t,
+  cookie_banner_policy_url: '/politica-de-confidentialitate',
+  cookie_banner_policy_label: 'Politica de confidențialitate'|t,
+  cookie_banner_categories: [
+    { id: 'necessary', label: 'Necesare'|t, description: 'Fără ele site-ul nu funcționează.'|t, checked: true, required: true },
+    { id: 'analytics', label: 'Statistici'|t, description: 'Ne ajută să înțelegem cum e folosit site-ul.'|t },
+  ],
+  cookie_banner_accept_uc: ['agree-button'],
+  cookie_banner_switch_input_uc: ['eu-cookie-compliance-category-checkbox'],
+} %}
+```
 
-- Containerul are `role="dialog"`, `aria-modal="false"` și `aria-labelledby` către titlu; nu blochează restul paginii.
-- Toate acțiunile sunt `<button type="button">`, accesibile din tastatură, cu inelul de focus implicit al temei.
-- Linkul către politică este subliniat (nu se bazează doar pe culoare); se deschide în fereastră nouă cu `rel="noopener noreferrer"`.
-- Tranziția butoanelor este oprită la `prefers-reduced-motion: reduce`.
-- JavaScript: `Drupal.behaviors.cookieBanner` cu `once()`; ascunde bannerul dacă există deja un consimțământ.
+## Variabile CSS
+
+Publice (goale implicit), câteva exemple: `--cookie-banner_card_bg`, `--cookie-banner_card_b-r`, `--cookie-banner_card_p-i`, `--cookie-banner_title_f-s`, `--cookie-banner_body_c`, `--cookie-banner_categories_bg`, `--cookie-banner_actions_gap`, `--cookie-banner_btn_m-w`. Pe ecrane mici (≤ 540px) se citesc variantele `_sm_`: `--cookie-banner_card_sm_p-i`, `--cookie-banner_title_sm_f-s` etc.
+
+## JavaScript
+
+`cookie-banner.js` pune ascultătorii de clic și de schimbare pe document, o singură dată (`once('cookie-banner', 'html')` din `Drupal.behaviors.cookieBanner`), pentru că modulul EU Cookie Compliance inserează bannerul cu `innerHTML`, fără să ruleze `Drupal.behaviors` pe el. Din același motiv, starea vizuală a switch-urilor se sincronizează și printr-un `MutationObserver`.
+
+## Accesibilitate
+
+- Toate acțiunile sunt butoane reale, accesibile din tastatură; chevron-ul are etichetă.
+- Categoriile obligatorii au switch-ul dezactivat și badge-ul text, nu doar culoare.
+- Tranziția chevron-ului se oprește la `prefers-reduced-motion: reduce`.

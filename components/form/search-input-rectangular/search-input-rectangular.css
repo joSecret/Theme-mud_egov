@@ -18,6 +18,7 @@
   /* Container */
   --_search-rect_control_h: var(--search-rect_control_h, var(--search-input-rectangular-container-height-md));
   --_search-rect_control_p-i: var(--search-rect_control_p-i, var(--search-input-rectangular-container-padding-inline-md));
+  --_search-rect_control-end_p-i: var(--search-rect_control-end_p-i, var(--spacing-4));
   --_search-rect_control_gap: var(--search-rect_control_gap, var(--search-input-rectangular-container-gap-md));
   --_search-rect_control_b-r: var(--search-rect_control_b-r, var(--search-input-rectangular-container-border-radius));
   --_search-rect_control_b-w: var(--search-rect_control_b-w, var(--search-input-rectangular-container-border-width-default));
@@ -48,7 +49,7 @@
   --_search-rect_submit_c: var(--search-rect_submit_c, var(--search-input-rectangular-submit-button-icon-default));
   --_search-rect_submit_c_d: var(--search-rect_submit_c_d, var(--color-text-base-disabled));
   --_search-rect_submit_b-r: var(--search-rect_submit_b-r, var(--search-input-rectangular-submit-button-border-radius));
-  --_search-rect_submit_p-i: var(--search-rect_submit_p-i, 1rem);
+  --_search-rect_submit_p-i: var(--search-rect_submit_p-i, 11px);
   --_search-rect_submit_f-w: var(--search-rect_submit_f-w, var(--font-weight-medium));
 
   display: flex;
@@ -95,7 +96,7 @@
   background: var(--_search-rect_control_bg);
   border: var(--_search-rect_control_b-w) solid var(--_search-rect_control_b-c);
   border-radius: var(--_search-rect_control_b-r);
-  padding-inline: var(--_search-rect_control_p-i);
+  padding-inline: var(--_search-rect_control_p-i) var(--_search-rect_control-end_p-i);
   gap: var(--_search-rect_control_gap);
   transition: border-color var(--_search-rect_trn), box-shadow var(--_search-rect_trn);
 

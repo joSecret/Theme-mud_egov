@@ -2,7 +2,7 @@ $schema: https://git.drupalcode.org/project/drupal/-/raw/10.1.x/core/modules/sdc
 name: Segmented Control
 status: stable
 group: Globals
-version: 1.1.0
+version: 1.2.0
 description: Single-select horizontal switcher with roving tabindex keyboard navigation and ARIA radiogroup semantics.
 
 # Props.
@@ -13,7 +13,7 @@ props:
     segmented_control_options:
       type: array
       title: Options
-      description: Array of segment objects — each with value, label, and optional disabled flag.
+      description: Array of segment objects. Form mode uses value/label; nav mode (segmented_control_as_nav) uses url/label/active.
       default: []
       items:
         type: object
@@ -24,6 +24,15 @@ props:
           label:
             type: string
             title: Label
+          url:
+            type: string
+            title: URL
+            description: Nav mode — link href.
+          active:
+            type: boolean
+            title: Active
+            description: Nav mode — marks the current page.
+            default: false
           disabled:
             type: boolean
             title: Disabled
@@ -68,6 +77,12 @@ props:
       type: boolean
       title: Fluid
       description: Expands the control to fill its container; segments stretch to equal shares.
+      default: false
+
+    segmented_control_as_nav:
+      type: boolean
+      title: As navigation
+      description: Renders a nav with links (route-based tabs) instead of a radiogroup with buttons.
       default: false
 
     # uc -> utility_classes

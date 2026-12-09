@@ -51,7 +51,7 @@
           {%- else -%}
             {%- set item_classes = ['c--menu__item', item.disabled ? 'is-disabled'] -%}
             {%- if item.url and not item.disabled -%}
-              <a class="{{ item_classes|join(' ') }}" href="{{ item.url }}" role="menuitem"{%- if item.disabled -%} aria-disabled="true" tabindex="-1"{%- endif -%}{%- if item.active -%} aria-current="true"{%- endif -%}>
+              <a class="{{ item_classes|join(' ') }}" href="{{ item.url }}" role="menuitem"{% if item.disabled %} aria-disabled="true" tabindex="-1"{% endif %}{% if item.active %} aria-current="true"{% endif %}>
                 {%- if item.icon -%}
                   <span class="c--menu__item-icon" aria-hidden="true">
                     {{- item.icon|raw -}}
@@ -71,7 +71,7 @@
                 {%- endif -%}
               </a>
             {%- else -%}
-              <button class="{{ item_classes|join(' ') }}" type="button" role="menuitem"{%- if item.disabled -%} aria-disabled="true" disabled{%- endif -%}{%- if item.active -%} aria-current="true"{%- endif -%}>
+              <button class="{{ item_classes|join(' ') }}" type="button" role="menuitem"{% if item.disabled %} aria-disabled="true" disabled{% endif %}{% if item.active %} aria-current="true"{% endif %}>
                 {%- if item.icon -%}
                   <span class="c--menu__item-icon" aria-hidden="true">
                     {{- item.icon|raw -}}

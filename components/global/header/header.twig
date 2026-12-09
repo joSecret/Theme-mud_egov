@@ -50,7 +50,7 @@
       {%- block slot_logo -%}{%- endblock -%}
     </div>
 
-    <nav class="c--header__nav"{%- if header_nav_label -%} aria-label="{{ header_nav_label }}"{%- endif -%}>
+    <nav class="c--header__nav"{%- if header_nav_label %} aria-label="{{ header_nav_label }}"{% endif %}>
       {%- block slot_nav -%}{%- endblock -%}
     </nav>
 

@@ -1,7 +1,7 @@
 ---
 title: Segmented Control
 group: Globals
-version: 1.1.0
+version: 1.2.0
 css_prefix: segmented-control
 ---
 
@@ -34,6 +34,7 @@ Single-select horizontal switcher. Uses `role="radiogroup"` + `role="radio"` sem
 | `segmented_control_size` | string\|null | null | `md` (40px) \| `sm` (32px) |
 | `segmented_control_disabled` | boolean | false | Disable all segments |
 | `segmented_control_fluid` | boolean | false | Stretch to fill container |
+| `segmented_control_as_nav` | boolean | false | Navigation mode: a `<nav>` with links; options take `url`, `label`, `active` |
 | `segmented_control_uc` | array | [] | Additional CSS classes |
 | `segmented_control_att` | Attribute | null | HTML attributes |
 

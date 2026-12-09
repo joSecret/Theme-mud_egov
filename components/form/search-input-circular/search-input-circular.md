@@ -1,7 +1,7 @@
 ---
 title: Search Input Circular
 group: Forms
-version: 1.1.0
+version: 1.2.0
 css_prefix: search-circular
 ---
 

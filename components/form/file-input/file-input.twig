@@ -40,12 +40,12 @@
     type="file"
     id="{{ file_input_id }}"
     class="file-input-native visually-hidden"
-    {%- if file_input_name -%} name="{{ file_input_name }}"{%- endif -%}
-    {%- if file_input_accept -%} accept="{{ file_input_accept }}"{%- endif -%}
+    {%- if file_input_name %} name="{{ file_input_name }}"{% endif %}
+    {%- if file_input_accept %} accept="{{ file_input_accept }}"{% endif %}
     {%- if file_input_multiple -%} multiple{%- endif -%}
     {%- if file_input_disabled -%} disabled{%- endif -%}
-    {%- if file_input_required -%} required aria-required="true"{%- endif -%}
-    {%- if file_input_invalid -%} aria-invalid="true"{%- endif -%}
+    {%- if file_input_required %} required aria-required="true"{% endif %}
+    {%- if file_input_invalid %} aria-invalid="true"{% endif %}
     tabindex="-1"
     aria-hidden="true"
   >

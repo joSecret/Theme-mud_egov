@@ -45,7 +45,7 @@
 <div{{ table_att.addClass(wrapper_classes) }}>
   <table
     class="{{ table_classes|join(' ') }}"
-    {%- if table_aria_label -%} aria-label="{{ table_aria_label }}"{%- endif -%}
+    {%- if table_aria_label %} aria-label="{{ table_aria_label }}"{% endif %}
   >
     {%- if table_caption -%}
       <caption class="visually-hidden">{{ table_caption }}</caption>
@@ -59,7 +59,7 @@
           <th
             class="table-th{%- if col.align -%} table-align-{{ col.align }}{%- endif -%}{%- if is_sorted -%} is-sorted{%- endif -%}"
             scope="col"
-            {%- if col.width -%} style="--table_th_w: {{ col.width }}"{%- endif -%}
+            {%- if col.width %} style="--table_th_w: {{ col.width }}"{% endif %}
             {%- if col.sortable -%}
               role="columnheader"
               aria-sort="{{ sort_dir == 'asc' ? 'ascending' : (sort_dir == 'desc' ? 'descending' : 'none') }}"

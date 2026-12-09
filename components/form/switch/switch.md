@@ -1,7 +1,7 @@
 ---
 title: Switch
 group: Forms
-version: 1.1.0
+version: 1.2.0
 css_prefix: switch
 ---
 
@@ -62,6 +62,8 @@ Binary on/off toggle switch form element. Implements the WAI-ARIA switch pattern
 | `switch_required` | boolean | `false` | Marks field as mandatory. |
 | `switch_label_position` | string\|null | `end` | `start` \| `end` — position of visible label relative to track. |
 | `switch_uc` | array | `[]` | Extra utility classes. |
+| `switch_input_uc` | array | `[]` | Extra classes on the inner `<input>`. |
+| `switch_input_att` | Attribute\|null | `null` | Extra attributes merged onto the inner `<input>` (e.g. `data-*` read by external JS). |
 | `switch_att` | Attribute\|null | `null` | Extra HTML attributes on the wrapper. |
 
 ## CSS Variables

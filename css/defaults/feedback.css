@@ -281,8 +281,8 @@
   --progress-tracker-step-indicator-supporting-text-color: var(--color-text-base-tertiary); /* nefolosit */
 
   --cookie-banner-container-background: var(--color-background-base-default);
-  --cookie-banner-container-border: var(--color-border-base-default); /* nefolosit */
-  --cookie-banner-container-border-width: var(--border-width-1-5); /* nefolosit */
+  --cookie-banner-container-border: var(--color-border-base-default);
+  --cookie-banner-container-border-width: var(--border-width-1-5);
   --cookie-banner-container-border-radius: var(--border-radius-16);
   --cookie-banner-container-border-radius-mobile: var(--border-radius-12);
   --cookie-banner-container-shadow-small: var(--drop-shadow-menu);
@@ -291,69 +291,69 @@
   --cookie-banner-container-mobile-width: 359px; /* nefolosit */
   --cookie-banner-container-padding-inline-desktop: var(--spacing-40);
   --cookie-banner-container-padding-inline-mobile: var(--spacing-16);
-  --cookie-banner-container-padding-block-desktop: var(--spacing-20); /* nefolosit */
-  --cookie-banner-container-padding-block-mobile: var(--spacing-16); /* nefolosit */
+  --cookie-banner-container-padding-block-desktop: var(--spacing-20);
+  --cookie-banner-container-padding-block-mobile: var(--spacing-16);
   --cookie-banner-container-edge-offset: var(--spacing-16);
-  --cookie-banner-container-edge-offset-mobile: var(--spacing-8); /* nefolosit */
+  --cookie-banner-container-edge-offset-mobile: var(--spacing-8);
   --cookie-banner-container-stack-z-index: 1000;
-  --cookie-banner-header-padding-top: var(--spacing-20);
+  --cookie-banner-header-padding-top: var(--spacing-20); /* nefolosit */
   --cookie-banner-header-padding-top-mobile: var(--spacing-24); /* nefolosit */
   --cookie-banner-header-padding-bottom: var(--spacing-0);
-  --cookie-banner-header-padding-inline-end-mobile: var(--spacing-12); /* nefolosit */
-  --cookie-banner-header-gap: var(--spacing-12); /* nefolosit */
+  --cookie-banner-header-padding-inline-end-mobile: var(--spacing-12);
+  --cookie-banner-header-gap: var(--spacing-12);
   --cookie-banner-title-font-family: var(--font-family-primary);
   --cookie-banner-title-font-size: var(--font-size-20);
   --cookie-banner-title-font-size-mobile: var(--font-size-22);
   --cookie-banner-title-line-height: var(--line-height-28);
-  --cookie-banner-title-line-height-mobile: var(--line-height-30); /* nefolosit */
+  --cookie-banner-title-line-height-mobile: var(--line-height-30);
   --cookie-banner-title-font-weight: var(--font-weight-semibold);
   --cookie-banner-title-letter-spacing: -0.2px;
-  --cookie-banner-title-letter-spacing-mobile: -0.22px; /* nefolosit */
+  --cookie-banner-title-letter-spacing-mobile: -0.22px;
   --cookie-banner-title-color: var(--color-text-base-default);
-  --cookie-banner-body-padding-top: var(--spacing-8);
+  --cookie-banner-body-padding-top: var(--spacing-8); /* nefolosit */
   --cookie-banner-body-padding-top-mobile: var(--spacing-16); /* nefolosit */
-  --cookie-banner-body-padding-bottom: var(--spacing-16);
-  --cookie-banner-body-gap: var(--spacing-16); /* nefolosit */
-  --cookie-banner-body-gap-expanded: var(--spacing-24); /* nefolosit */
+  --cookie-banner-body-padding-bottom: var(--spacing-16); /* nefolosit */
+  --cookie-banner-body-gap: var(--spacing-16);
+  --cookie-banner-body-gap-expanded: var(--spacing-24);
   --cookie-banner-body-font-family: var(--font-family-primary);
   --cookie-banner-body-font-size: var(--font-size-14);
   --cookie-banner-body-font-size-mobile: var(--font-size-16);
   --cookie-banner-body-line-height: var(--line-height-20);
-  --cookie-banner-body-line-height-mobile: var(--line-height-24); /* nefolosit */
+  --cookie-banner-body-line-height-mobile: var(--line-height-24);
   --cookie-banner-body-font-weight: var(--font-weight-regular);
   --cookie-banner-body-color: var(--color-text-base-secondary);
   --cookie-banner-footer-padding-top: var(--spacing-12);
-  --cookie-banner-footer-padding-bottom: var(--spacing-20);
-  --cookie-banner-footer-padding-bottom-mobile: var(--spacing-24);
+  --cookie-banner-footer-padding-bottom: var(--spacing-20); /* nefolosit */
+  --cookie-banner-footer-padding-bottom-mobile: var(--spacing-24); /* nefolosit */
   --cookie-banner-footer-gap: var(--spacing-12);
-  --cookie-banner-close-size: 32px; /* nefolosit */
-  --cookie-banner-close-icon-size: 16px; /* nefolosit */
-  --cookie-banner-close-border-radius: var(--border-radius-full); /* nefolosit */
-  --cookie-banner-close-background: var(--color-background-base-tertiary); /* nefolosit */
-  --cookie-banner-close-background-hover: var(--color-background-base-tertiary-hover); /* nefolosit */
-  --cookie-banner-close-color: var(--color-text-base-secondary-on-color); /* nefolosit */
-  --cookie-banner-categories-background: var(--color-background-base-secondary); /* nefolosit */
-  --cookie-banner-categories-border-radius: var(--border-radius-12); /* nefolosit */
-  --cookie-banner-categories-padding-inline: var(--spacing-20); /* nefolosit */
-  --cookie-banner-categories-padding-top: var(--spacing-8); /* nefolosit */
-  --cookie-banner-categories-padding-bottom: var(--spacing-12); /* nefolosit */
-  --cookie-banner-categories-row-gap: var(--spacing-12); /* nefolosit */
-  --cookie-banner-category-padding-block: var(--spacing-12); /* nefolosit */
-  --cookie-banner-category-gap: var(--spacing-40); /* nefolosit */
-  --cookie-banner-category-gap-mobile: var(--spacing-16); /* nefolosit */
-  --cookie-banner-category-row-gap: var(--spacing-8); /* nefolosit */
-  --cookie-banner-category-header-gap: var(--spacing-16); /* nefolosit */
-  --cookie-banner-category-label-font-family: var(--font-family-primary); /* nefolosit */
-  --cookie-banner-category-label-font-size: var(--font-size-16); /* nefolosit */
-  --cookie-banner-category-label-line-height: var(--line-height-24); /* nefolosit */
-  --cookie-banner-category-label-font-weight: var(--font-weight-medium); /* nefolosit */
-  --cookie-banner-category-label-color: var(--color-text-base-default); /* nefolosit */
-  --cookie-banner-category-description-font-family: var(--font-family-primary); /* nefolosit */
-  --cookie-banner-category-description-font-size: var(--font-size-14); /* nefolosit */
-  --cookie-banner-category-description-line-height: var(--line-height-20); /* nefolosit */
-  --cookie-banner-category-description-font-weight: var(--font-weight-regular); /* nefolosit */
-  --cookie-banner-category-description-color: var(--color-text-base-tertiary); /* nefolosit */
-  --cookie-banner-category-required-icon-color: var(--color-icon-brand-default); /* nefolosit */
+  --cookie-banner-close-size: 32px;
+  --cookie-banner-close-icon-size: 16px;
+  --cookie-banner-close-border-radius: var(--border-radius-full);
+  --cookie-banner-close-background: var(--color-background-base-tertiary);
+  --cookie-banner-close-background-hover: var(--color-background-base-tertiary-hover);
+  --cookie-banner-close-color: var(--color-text-base-secondary-on-color);
+  --cookie-banner-categories-background: var(--color-background-base-secondary);
+  --cookie-banner-categories-border-radius: var(--border-radius-12);
+  --cookie-banner-categories-padding-inline: var(--spacing-20);
+  --cookie-banner-categories-padding-top: var(--spacing-8);
+  --cookie-banner-categories-padding-bottom: var(--spacing-12);
+  --cookie-banner-categories-row-gap: var(--spacing-12);
+  --cookie-banner-category-padding-block: var(--spacing-12);
+  --cookie-banner-category-gap: var(--spacing-40);
+  --cookie-banner-category-gap-mobile: var(--spacing-16);
+  --cookie-banner-category-row-gap: var(--spacing-8);
+  --cookie-banner-category-header-gap: var(--spacing-16);
+  --cookie-banner-category-label-font-family: var(--font-family-primary);
+  --cookie-banner-category-label-font-size: var(--font-size-16);
+  --cookie-banner-category-label-line-height: var(--line-height-24);
+  --cookie-banner-category-label-font-weight: var(--font-weight-medium);
+  --cookie-banner-category-label-color: var(--color-text-base-default);
+  --cookie-banner-category-description-font-family: var(--font-family-primary);
+  --cookie-banner-category-description-font-size: var(--font-size-14);
+  --cookie-banner-category-description-line-height: var(--line-height-20);
+  --cookie-banner-category-description-font-weight: var(--font-weight-regular);
+  --cookie-banner-category-description-color: var(--color-text-base-tertiary);
+  --cookie-banner-category-required-icon-color: var(--color-icon-brand-default);
   --cookie-banner-category-required-icon-size: 24px; /* nefolosit */
 
   /* Din MUD JS 1.2.1 (@egov-moldova/mud), lipseau din temă. */

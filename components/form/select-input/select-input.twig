@@ -69,13 +69,13 @@
   <div class="select-input-control">
     <select
       class="select-input-field"
-      {%- if select_input_id -%} id="{{ select_input_id }}"{%- endif -%}
-      {%- if select_input_name -%} name="{{ select_input_name }}{{ select_input_multiple ? '[]' : '' }}"{%- endif -%}
+      {%- if select_input_id %} id="{{ select_input_id }}"{% endif %}
+      {%- if select_input_name %} name="{{ select_input_name }}{{ select_input_multiple ? '[]' : '' }}"{% endif %}
       {%- if select_input_multiple -%} multiple{%- endif -%}
-      {%- if select_input_required -%} required aria-required="true"{%- endif -%}
+      {%- if select_input_required %} required aria-required="true"{% endif %}
       {%- if select_input_disabled -%} disabled{%- endif -%}
-      {%- if select_input_error -%} aria-invalid="true"{%- endif -%}
-      {%- if described_by is not empty -%} aria-describedby="{{ described_by|join(' ') }}"{%- endif -%}
+      {%- if select_input_error %} aria-invalid="true"{% endif %}
+      {%- if described_by is not empty %} aria-describedby="{{ described_by|join(' ') }}"{% endif %}
     >
       {%- if select_input_placeholder and not select_input_multiple -%}
         <option value="" disabled selected>{{ select_input_placeholder }}</option>

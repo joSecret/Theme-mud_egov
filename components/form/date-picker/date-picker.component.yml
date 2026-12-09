@@ -2,7 +2,7 @@ $schema: https://git.drupalcode.org/project/drupal/-/raw/10.1.x/core/modules/sdc
 name: Date Picker
 status: stable
 group: Forms
-version: 1.1.0
+version: 1.1.1
 description: Single-date picker with a text input and a calendar popup (or inline calendar), locale-aware month and weekday labels, and min/max limits.
 
 # Props.

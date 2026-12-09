@@ -7,15 +7,15 @@
 .c--field-mail {
   /* Variables — main component */
   --_field-mail_gap: var(--field-mail_gap, var(--spacing-8));
-  --_field-mail_c: var(--field-mail_c, inherit);
-  --_field-mail_f-s: var(--field-mail_f-s, inherit);
-  --_field-mail_f-w: var(--field-mail_f-w, inherit);
+  --_field-mail_c: var(--field-mail_c, var(--color-text-base-default));
+  --_field-mail_f-s: var(--field-mail_f-s, var(--font-size-14));
+  --_field-mail_f-w: var(--field-mail_f-w, var(--font-weight-regular));
   --_field-mail_p-b: var(--field-mail_p-b, var(--spacing-0));
   --_field-mail_t-d: var(--field-mail_t-d, none);
 
   /* Variables — icon */
-  --_field-mail_icon_size: var(--field-mail_icon_size, auto);
-  --_field-mail_icon_c: var(--field-mail_icon_c, inherit);
+  --_field-mail_icon_size: var(--field-mail_icon_size, 20px);
+  --_field-mail_icon_c: var(--field-mail_icon_c, var(--color-icon-base-secondary));
 
   display: flex;
   align-items: center;

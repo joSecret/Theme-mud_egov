@@ -1,0 +1,37 @@
+{#
+/**
+ * @file
+ * Paragraph template for Element contact.
+ * Maps Drupal fields to the mud_egov:contact-item SDC component.
+ *
+ * - phone  → field_phone as tel: link
+ * - email  → field_email as mailto: link
+ * - link   → field_link
+ * - address / hours → field_text (basic_html)
+ * If the type's own field is empty, the first filled field is used.
+ */
+#}
+
+{% set type = paragraph.field_contact_type.0.value %}
+{% set phone = paragraph.field_phone.0.value %}
+{% set email = paragraph.field_email.0.value %}
+{% set link_url = paragraph.field_link.0.value %}
+
+{% embed 'mud_egov:contact-item' with {
+  item_type: type,
+  item_label: paragraph.field_label.0.value,
+} %}
+  {%- block slot_item_value -%}
+    {% if type == 'phone' and phone %}
+      <a href="tel:{{ phone }}">{{ phone }}</a>
+    {% elseif type == 'email' and email %}
+      <a href="mailto:{{ email }}">{{ email }}</a>
+    {% elseif type == 'link' and link_url %}
+      <a href="{{ link_url }}">
+        {{- link_url -}}
+      </a>
+    {% else %}
+      {{- content.field_text -}}
+    {% endif %}
+  {%- endblock -%}
+{% endembed %}

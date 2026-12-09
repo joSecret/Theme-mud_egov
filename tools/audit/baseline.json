@@ -34,7 +34,6 @@
   "mud_egov:conducerea": {
     "css-prefix": 1,
     "experimental": 1,
-    "unused": 1,
     "css-style": 4
   },
   "mud_egov:contact-item": {
@@ -43,14 +42,12 @@
     "props-prefix": 5,
     "prop-uc": 1,
     "prop-att": 1,
-    "unused": 1,
     "mud/defaults-use-tokens": 1,
     "css-style": 1
   },
   "mud_egov:contacts": {
     "css-prefix": 1,
     "experimental": 1,
-    "unused": 1,
     "css-style": 1
   },
   "mud_egov:content": {},
@@ -104,7 +101,6 @@
   "mud_egov:image-zoom": {
     "css-prefix": 1,
     "experimental": 1,
-    "unused": 1,
     "mud/no-raw-color": 9,
     "mud/defaults-use-tokens": 1,
     "css-style": 5
@@ -134,7 +130,6 @@
   "mud_egov:map": {
     "css-prefix": 1,
     "experimental": 1,
-    "unused": 1,
     "mud/no-unknown-var": 1
   },
   "mud_egov:media": {},
@@ -197,7 +192,6 @@
   "mud_egov:profil": {
     "css-prefix": 1,
     "experimental": 1,
-    "unused": 1,
     "mud/no-raw-color": 3,
     "mud/defaults-use-tokens": 3,
     "mud/reduced-motion": 1,

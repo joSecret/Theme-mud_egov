@@ -6,11 +6,18 @@
  */
 #}
 
+{#- field_show_content (egov.md): debifat = slide doar cu imagine, care e link spre CTA. -#}
+{% set show_content = paragraph.hasField('field_show_content') ? (paragraph.field_show_content.value ? true : false) : true %}
+{% set cta_url = paragraph.field_cta_primary.0.url ? paragraph.field_cta_primary.0.url.toString() : null %}
 {% set media = paragraph.field_media.entity %}
+{% set image_alt = media and media.hasField('field_media_image') ? media.field_media_image.alt : null %}
 
 {% include 'mud_egov:carousel-slide' with {
+  carousel_slide_show_content: show_content,
   carousel_slide_heading: paragraph.field_title.value,
   carousel_slide_description: paragraph.field_body.processed,
   carousel_slide_image: content.field_media,
+  carousel_slide_image_alt: image_alt,
   carousel_slide_cta: content.field_cta_primary.0,
+  carousel_slide_cta_url: cta_url,
 } only %}

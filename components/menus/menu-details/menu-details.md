@@ -40,6 +40,25 @@ Tipul se alege cu clase puse pe `<li>`-ul elementului de meniu (`item.attributes
 | `mega-tabs` | nivel 0 | **Taburi**: elementele de nivel 1 în stânga, link-urile tabului activ în dreapta. |
 | `span-2`, `span-3`, `span-full` | nivel 1, în Grid | Grupul ocupă 2, 3 coloane sau tot rândul. Fără clasă: 1 coloană. |
 
+Configurarea modulului (`/admin/config/menu_link_attributes/config`): în locul câmpului liber `container_class` se pune o listă fixă. Pe nivelul 0 se alege tipul, pe nivelul 1 lățimea grupului.
+
+```yaml
+attributes:
+  container_class:
+    label: 'Mega-meniu'
+    description: 'Nivelul 1 din meniu (Despre, Cancelaria…): tipul panoului. Nivelul 2, doar în Grid: câte coloane ocupă grupul. Gol = implicit.'
+    options:
+      mega-grid-3: 'Nivel 1: Grid, 3 coloane'
+      mega-grid-4: 'Nivel 1: Grid, 4 coloane'
+      mega-tabs: 'Nivel 1: Taburi în stânga'
+      span-2: 'Nivel 2 (Grid): grup pe 2 coloane'
+      span-3: 'Nivel 2 (Grid): grup pe 3 coloane'
+      span-full: 'Nivel 2 (Grid): grup pe tot rândul'
+    default_value: ''
+```
+
+În interfața Drupal, „nivel 1” e elementul din bara de meniu (nivelul 0 din tabelul de mai sus).
+
 ### Grid
 
 - Un element de nivel 1 **cu copii** devine un grup: titlu (link) cu linie dedesubt și link-urile de nivel 2 sub el. Un element **fără copii** e un singur link, într-o celulă.

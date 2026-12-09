@@ -10,6 +10,14 @@
  */
 #}
 
+{% set breadcrumb_items = [] %}
+{% for item in breadcrumb %}
+  {% set breadcrumb_items = breadcrumb_items|merge([{
+    text: item.text|render|striptags|trim,
+    url: item.url,
+  }]) %}
+{% endfor %}
+
 {% include 'mud_egov:breadcrumb' with {
-  breadcrumb_items: breadcrumb,
+  breadcrumb_items: breadcrumb_items,
 } %}

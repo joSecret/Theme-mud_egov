@@ -1,14 +1,21 @@
 {#
 /**
  * @file
- * mud_egov theme implementation for a 'form' element.
+ * mud_egov theme implementation for the user login form.
  */
 #}
 
-{% embed "mud_egov:form" with {
-  form_att: attributes,
+{% embed 'mud_egov:auth-layout' with {
+  auth_layout_title: title ?: 'Autentificare'|t,
+  auth_layout_variant: 'single',
 } %}
-  {% block slot_content %}
-    {{ children }}
+  {% block slot_main %}
+    {% embed 'mud_egov:form' with {
+      form_att: attributes,
+    } %}
+      {% block slot_content %}
+        {{ children }}
+      {% endblock %}
+    {% endembed %}
   {% endblock %}
 {% endembed %}

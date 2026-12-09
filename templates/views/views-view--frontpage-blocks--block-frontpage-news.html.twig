@@ -1,0 +1,60 @@
+{#
+/**
+ * @file
+ * View template for frontpage_blocks: block_frontpage_news.
+ * Pe egov.md ID-ul display-ului e încă block_forntpage_news: se redenumește în view.
+ *
+ * Wraps the attachment (featured) and main grid (compact) in the
+ * mud_egov:news-frontpage SDC for responsive 2-column layout.
+ */
+#}
+{%
+  set classes = [
+    'view',
+    'view-id-' ~ id,
+    'view-display-id-' ~ display_id,
+    dom_id ? 'js-view-dom-id-' ~ dom_id,
+  ]
+%}
+
+<div {{ attributes.addClass(classes) }}>
+  {{ title_prefix }}
+  {{- title -}}
+  {{ title_suffix }}
+
+  {{- header -}}
+
+  {% embed 'mud_egov:news-frontpage' %}
+    {% block slot_featured %}
+      {%- if attachment_before -%}
+        {{- attachment_before -}}
+      {%- endif -%}
+    {% endblock %}
+
+    {% block slot_list %}
+      {%- if rows -%}
+        {{- rows -}}
+      {%- elseif empty -%}
+        {{- empty -}}
+      {%- endif -%}
+    {% endblock %}
+  {% endembed %}
+
+  {{- pager -}}
+
+  {% if attachment_after %}
+    <div class="attachment attachment-after">
+      {{- attachment_after -}}
+    </div>
+  {% endif %}
+
+  {% if more %}
+    {{ more }}
+  {% endif %}
+
+  {% if footer %}
+    <div class="view-footer">
+      {{ footer }}
+    </div>
+  {% endif %}
+</div>

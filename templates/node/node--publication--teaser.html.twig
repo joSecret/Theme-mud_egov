@@ -78,7 +78,8 @@
   teaser_title: label,
   teaser_link: url,
   teaser_image: content.field_cover_image,
-  teaser_date: node.getCreatedTime|format_date('custom', 'd. F Y'),
+  teaser_date: node.getCreatedTime|format_date('medium'),
+  teaser_views: node_views,
   teaser_description: content.body,
   teaser_categories: content.field_categories,
 } -%}

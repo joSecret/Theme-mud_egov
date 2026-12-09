@@ -8,6 +8,9 @@
 
 {% extends 'node.html.twig' %}
 
+{#- Paginile simple nu afișează data și vizualizările. -#}
+{% block node_header %}{% endblock %}
+
 {% block node_content %}
   {{ content.body }}
 

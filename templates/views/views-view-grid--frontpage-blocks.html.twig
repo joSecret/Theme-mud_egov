@@ -1,0 +1,23 @@
+{#
+/**
+ * @file
+ * Clean grid output for frontpage_blocks compact teasers.
+ *
+ * Flattens Drupal's default row/col nested divs with inline widths into
+ * a single list of items. CSS Grid in the parent SDC handles layout.
+ */
+#}
+{%
+  set classes = [
+    'views-view-grid',
+    'views-view-grid--frontpage-blocks',
+  ]
+%}
+
+<div{{ attributes.addClass(classes) }}>
+  {% for row in items %}
+    {% for column in row.content %}
+      {{ column.content }}
+    {% endfor %}
+  {% endfor %}
+</div>

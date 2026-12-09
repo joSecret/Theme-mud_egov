@@ -1,0 +1,16 @@
+{#
+/**
+ * @file
+ * mud_egov override for `field_label` on paragraph type `views`.
+ *
+ * Renders each label item as an h2 via the mud_egov:heading SDC.
+ */
+#}
+
+{% for item in items %}
+  {% include 'mud_egov:heading' with {
+    heading_text: item.content,
+    heading_level: 2,
+    heading_uc: ['p-field-label', 'text-center'],
+  } %}
+{% endfor %}

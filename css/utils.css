@@ -4,6 +4,7 @@
 @import "utils/background.css";
 @import "utils/button.css";
 @import "utils/content.css";
+@import "utils/flow.css";
 @import "utils/temp.css";
 
 :where(html) {
@@ -28,4 +29,12 @@
   display: flex;
   padding-block: 32px 12px;
   padding-inline: 24px;
+}
+
+.w-100 {
+  width: 100%;
+}
+
+.text-center {
+  text-align: center;
 }

@@ -1,0 +1,23 @@
+/**
+ * Flow utility — vertical rhythm between direct children.
+ *
+ * Usage:
+ *   <div class="flow"> ... </div>              → default spacing (1rem)
+ *   <div class="flow flow--sm"> ... </div>     → small (0.5rem)
+ *   <div class="flow flow--lg"> ... </div>     → large (1.5rem)
+ *   <div class="flow flow--xl"> ... </div>     → extra large (2rem)
+ *
+ * Override per-instance via --flow-space (any CSS length).
+ */
+
+.flow {
+  --flow-space: 1.5rem;
+}
+
+.flow--sm { --flow-space: 0.75rem; }
+.flow--lg { --flow-space: 2rem; }
+.flow--xl { --flow-space: 3rem; }
+
+.flow > * + * {
+  margin-block-start: var(--flow-space);
+}

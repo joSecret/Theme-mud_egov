@@ -17,3 +17,46 @@
     --views-responsive-grid--column-count: 2 !important;
   }
 }
+
+/* Conținutul nodurilor (adus din lab, egov.md). */
+.node {
+  img {
+    height: auto;
+  }
+}
+
+.node_view-mode_full {
+  header:has(+ .flow) {
+    margin-block-end: var(--spacing-16);
+  }
+}
+
+.node_page_full {
+  .accordion + figure {
+    margin-block-start: var(--spacing-40);
+  }
+}
+
+/* Titlurile din textul editorului și din acordeon. */
+.c--field-body,
+.accordion-content {
+  h2 {
+    margin-block: 36px var(--spacing-24);
+  }
+
+  h3 {
+    margin-block: 30px var(--spacing-20);
+  }
+
+  h4 {
+    margin-block: 26px var(--spacing-16);
+  }
+
+  h5 {
+    margin-block: 22px var(--spacing-12);
+  }
+
+  h6 {
+    margin-block: 18px var(--spacing-8);
+  }
+}

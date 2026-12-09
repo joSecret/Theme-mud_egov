@@ -22,3 +22,21 @@
   .col-span-11 { grid-column: span 11; }
   .col-span-12 { grid-column: span 12; }
 }
+
+/**
+ * Grid responsive: coloane care se adaptează la lățime, până la max-columns.
+ * Adusă din lab (egov.md).
+ */
+
+.grid-responsive {
+  --_grid-responsive_max-columns: var(--grid-responsive_max-columns, 2);
+  --_grid-responsive_g: var(--grid-responsive_g, var(--spacing-10));
+  --_grid-responsive_cell-m-w: var(--grid-responsive_cell-m-w, 320px);
+  --_grid-responsive_gap-count: calc(var(--_grid-responsive_max-columns) - 1);
+  --_grid-responsive_total-gap-width: calc(var(--_grid-responsive_gap-count) * var(--_grid-responsive_g));
+  --_grid-responsive_item_m-w: calc((100% - var(--_grid-responsive_total-gap-width)) / var(--_grid-responsive_max-columns));
+
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, max(var(--_grid-responsive_cell-m-w), var(--_grid-responsive_item_m-w))), 1fr));
+  gap: var(--_grid-responsive_g);
+}

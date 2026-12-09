@@ -1,9 +1,9 @@
 $schema: https://git.drupalcode.org/project/drupal/-/raw/10.1.x/core/modules/sdc/src/metadata.schema.json
 name: Menu Details
 status: stable
-version: 1.1.1
+version: 1.2.0
 group: Navigation
-description: 'Meniu principal cu sub-meniuri pe elementul nativ <details>: acordeon pe mobil, bară orizontală cu panouri derulante pe desktop.'
+description: 'Meniu principal cu sub-meniuri pe elementul nativ <details>: acordeon pe mobil, bară orizontală cu panouri derulante pe desktop și mega-meniuri Grid / Taburi alese prin clase pe elementul de nivel 0.'
 
 # Props.
 props:

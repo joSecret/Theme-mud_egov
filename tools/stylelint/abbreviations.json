@@ -56,6 +56,9 @@
     "trn": "transition",
     "w": "width (inline-size)",
     "w-s": "white-space",
-    "z": "z-index"
+    "z": "z-index",
+    "g-c": "grid-column",
+    "g-t-r": "grid-template-rows",
+    "r-g": "row-gap"
   }
 }

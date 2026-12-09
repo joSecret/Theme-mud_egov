@@ -169,11 +169,14 @@
 
       /* Meniul principal pe rând propriu: elemente mai joase, liste întinse până la margini. */
       .c--menu-details {
-        .menu-item {
+        summary + ul .menu-item,
+        & > ul > li > .menu-item,
+        & > ul > li > details > .menu-item {
           padding-block: var(--_navbar_menu_p-b);
         }
 
-        ul {
+        & > ul,
+        summary + ul {
           margin: 0 -16px;
         }
       }

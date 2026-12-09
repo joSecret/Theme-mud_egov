@@ -2,6 +2,8 @@
  * Menu details: meniu principal cu sub-meniuri pe <details>.
  * Mobil: acordeon cu înălțime animată. Desktop (container body > 768px): bară orizontală
  * cu panouri derulante și indicator de element activ.
+ * Mega-meniuri (clase pe <li>-ul de nivel 0): .mega-grid-3 / .mega-grid-4 (Grid) și .mega-tabs (Taburi);
+ * pe desktop panoul ocupă toată lățimea barei.
  */
 .c--menu-details {
   --_menu-details_m: var(--menu-details_m, 0);
@@ -152,7 +154,8 @@
         }
       }
 
-      & > ul {
+      & > ul,
+      & > .menu-details_panel {
         --_menu-details_item_p-i: var(--menu-details_sub_item_p-i, var(--spacing-32) var(--spacing-16));
       }
 
@@ -259,6 +262,219 @@
   }
 }
 
+/* Mega-meniuri: panoul de sub un element de nivel 0 marcat .mega-grid-3, .mega-grid-4 sau .mega-tabs. */
+.c--menu-details .menu-details_panel {
+  --_menu-details_heading_f-f: var(--menu-details_heading_f-f, var(--header-mega-menu-heading-font-family));
+  --_menu-details_heading_f-s: var(--menu-details_heading_f-s, var(--header-mega-menu-heading-font-size));
+  --_menu-details_heading_l-h: var(--menu-details_heading_l-h, var(--header-mega-menu-heading-line-height));
+  --_menu-details_heading_f-w: var(--menu-details_heading_f-w, var(--header-mega-menu-heading-font-weight));
+  --_menu-details_heading_c: var(--menu-details_heading_c, var(--header-mega-menu-heading-color));
+  --_menu-details_heading_p-b: var(--menu-details_heading_p-b, var(--_menu-details_item_p-b));
+  --_menu-details_heading_p-i: var(--menu-details_heading_p-i, var(--_menu-details_item_p-i));
+
+  .menu-details_heading {
+    display: block;
+    padding-block: var(--_menu-details_heading_p-b);
+    padding-inline: var(--_menu-details_heading_p-i);
+    font-family: var(--_menu-details_heading_f-f);
+    font-size: var(--_menu-details_heading_f-s);
+    line-height: var(--_menu-details_heading_l-h);
+    font-weight: var(--_menu-details_heading_f-w);
+    color: var(--_menu-details_heading_c);
+    text-decoration: none;
+  }
+
+  a.menu-details_heading:hover {
+    --_menu-details_heading_c_h: var(--menu-details_heading_c_h, var(--_menu-details_item_c_s));
+
+    color: var(--_menu-details_heading_c_h);
+  }
+
+  .menu-details_tabs {
+    & > li {
+      display: contents;
+    }
+  }
+
+  .menu-details_tab {
+    border: 0;
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+
+    &[aria-expanded="true"] {
+      --_menu-details_item_icon_tr: var(--menu-details_tab_icon_tr_s, -180deg);
+      --_menu-details_item_bg: var(--_menu-details_item_trail_bg);
+      --_menu-details_item_bg_h: var(--_menu-details_item_trail_bg);
+    }
+  }
+
+  .menu-details_tabpanel[hidden] {
+    display: none;
+  }
+}
+
+@container body (768px < width) {
+  /* Panoul se poziționează față de bara de navigare, nu față de element. */
+  .c--menu-details .is-mega,
+  .c--menu-details .is-mega > details {
+    position: static;
+  }
+
+  /* Indicatorul elementului activ rămâne sub element. */
+  .c--menu-details .is-mega > details > summary {
+    position: relative;
+  }
+
+  .c--menu-details .menu-details_panel {
+    --_menu-details_mega_bg: var(--menu-details_mega_bg, var(--header-mega-menu-background));
+    --_menu-details_mega_b-c: var(--menu-details_mega_b-c, var(--menu-panel-border-color));
+    --_menu-details_mega_p-b: var(--menu-details_mega_p-b, var(--header-mega-menu-padding));
+    --_menu-details_mega_gap: var(--menu-details_mega_gap, var(--header-mega-menu-columns-gap));
+    --_menu-details_mega_z: var(--menu-details_mega_z, 1);
+
+    /* Elementele din panou: mici, fără fundal la hover, în culoarea secundară. */
+    --_menu-details_item_p-b: var(--menu-details_mega_item_p-b, var(--header-mega-menu-option-padding));
+    --_menu-details_item_p-i: var(--menu-details_mega_item_p-i, 0);
+    --_menu-details_item_c: var(--menu-details_mega_item_c, var(--header-mega-menu-option-color));
+    --_menu-details_item_c_h: var(--menu-details_mega_item_c_h, var(--header-mega-menu-option-hover-color));
+    --_menu-details_item_bg_h: var(--menu-details_mega_item_bg_h, transparent);
+    --_menu-details_item_w-s: var(--menu-details_mega_item_w-s, normal);
+    --_menu-details_mega_item_l-h: var(--menu-details_mega_item_l-h, var(--header-mega-menu-option-line-height));
+    --_menu-details_heading_p-b: var(--menu-details_heading_p-b, 0 var(--spacing-16));
+    --_menu-details_heading_p-i: var(--menu-details_heading_p-i, 0);
+    --_menu-details_heading_b-c: var(--menu-details_heading_b-c, var(--_menu-details_mega_b-c));
+    --_menu-details_links_r-g: var(--menu-details_links_r-g, var(--header-mega-menu-column-gap));
+
+    position: absolute;
+    z-index: var(--_menu-details_mega_z);
+    inset-block-start: calc(100% + 1px);
+    inset-inline: 0;
+    padding-block: var(--_menu-details_mega_p-b);
+    opacity: var(--_menu-details_ul_o);
+
+    /* Fundalul și linia de jos se întind pe toată lățimea ecranului, fără să lărgească pagina. */
+    border-image: linear-gradient(to top, var(--_menu-details_mega_b-c) 1px, var(--_menu-details_mega_bg) 1px) fill 0 / 0 / 0 100vmax;
+    transition: opacity var(--_menu-details_trn);
+
+    .menu-item {
+      line-height: var(--_menu-details_mega_item_l-h);
+    }
+
+    .menu-details_heading {
+      border-block-end: 1px solid var(--_menu-details_heading_b-c);
+    }
+
+    .menu-details_links {
+      display: grid;
+      row-gap: var(--_menu-details_links_r-g);
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Grid: N coloane; fiecare grup ocupă .span-2, .span-3 sau .span-full coloane,
+       iar link-urile lui se așază pe rând, pe coloanele panoului (subgrid). */
+    .menu-details_grid {
+      --_menu-details_grid_g-t-c: var(--menu-details_grid_g-t-c, repeat(3, minmax(0, 1fr)));
+      --_menu-details_grid_r-g: var(--menu-details_grid_r-g, var(--spacing-40));
+
+      display: grid;
+      grid-template-columns: var(--_menu-details_grid_g-t-c);
+      gap: var(--_menu-details_grid_r-g) var(--_menu-details_mega_gap);
+      margin: 0;
+      padding: 0;
+
+      /* Listă simplă (fără grupuri): rândurile stau la distanța dintre link-uri. */
+      &:not(:has(> .is-link_has-children)) {
+        --_menu-details_grid_r-g: var(--menu-details_grid_list_r-g, var(--_menu-details_links_r-g));
+      }
+    }
+
+    .menu-details_group {
+      --_menu-details_group_g-c: var(--menu-details_group_g-c, span 1);
+      --_menu-details_group_r-g: var(--menu-details_group_r-g, var(--spacing-16));
+
+      display: grid;
+      grid-column: var(--_menu-details_group_g-c);
+      grid-template-columns: subgrid;
+      row-gap: var(--_menu-details_group_r-g);
+      align-content: start;
+
+      &.span-2 {
+        --_menu-details_group_g-c: var(--menu-details_span-2_g-c, span 2);
+      }
+
+      &.span-3 {
+        --_menu-details_group_g-c: var(--menu-details_span-3_g-c, span 3);
+      }
+
+      &.span-full {
+        --_menu-details_group_g-c: var(--menu-details_span-full_g-c, 1 / -1);
+      }
+
+      & > .menu-details_heading,
+      & > .menu-details_links {
+        grid-column: 1 / -1;
+      }
+
+      & > .menu-details_links {
+        grid-template-columns: subgrid;
+        column-gap: var(--_menu-details_mega_gap);
+      }
+    }
+
+    /* Taburi: elementele de nivel 1 în stânga, panoul tabului activ în dreapta. */
+    .menu-details_tabs {
+      --_menu-details_tabs_g-t-c: var(--menu-details_tabs_g-t-c, minmax(0, 2fr) minmax(0, 5fr));
+      --_menu-details_tabs_gap: var(--menu-details_tabs_gap, var(--spacing-40));
+
+      display: grid;
+      grid-template-columns: var(--_menu-details_tabs_g-t-c);
+      grid-template-rows: var(--_menu-details_tabs_g-t-r, auto);
+      gap: 0 var(--_menu-details_tabs_gap);
+      margin: 0;
+      padding: 0;
+    }
+
+    .menu-details_tab {
+      --_menu-details_item_p-b: var(--menu-details_tab_p-b, var(--spacing-16));
+      --_menu-details_item_p-i: var(--menu-details_tab_p-i, var(--spacing-20));
+      --_menu-details_item_c: var(--menu-details_tab_c, var(--header-nav-item-color));
+      --_menu-details_item_bg_h: var(--menu-details_tab_bg_h, var(--menu-item-background-hover));
+      --_menu-details_item_icon_tr: var(--menu-details_tab_icon_tr, -90deg);
+
+      grid-column: 1;
+
+      &[aria-expanded="true"] {
+        --_menu-details_item_icon_tr: var(--menu-details_tab_icon_tr_s, -90deg);
+      }
+    }
+
+    .menu-details_tabpanel {
+      --_menu-details_tabpanel_g-t-c: var(--menu-details_tabpanel_g-t-c, repeat(3, minmax(0, 1fr)));
+      --_menu-details_tabpanel_p-i: var(--menu-details_tabpanel_p-i, var(--spacing-40));
+      --_menu-details_tabpanel_r-g: var(--menu-details_tabpanel_r-g, var(--spacing-16));
+
+      grid-column: 2;
+      grid-row: 1 / -1;
+      display: grid;
+      align-content: start;
+      row-gap: var(--_menu-details_tabpanel_r-g);
+      padding-inline-start: var(--_menu-details_tabpanel_p-i);
+      border-inline-start: 1px solid var(--_menu-details_mega_b-c);
+
+      & > .menu-details_links {
+        grid-template-columns: var(--_menu-details_tabpanel_g-t-c);
+        column-gap: var(--_menu-details_mega_gap);
+      }
+    }
+  }
+
+  .c--menu-details .is-mega.mega-grid-4 .menu-details_grid {
+    --_menu-details_grid_g-t-c: var(--menu-details_grid_4_g-t-c, repeat(4, minmax(0, 1fr)));
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .c--menu-details {
     .menu-item,
@@ -266,7 +482,8 @@
     & > ul > li > .menu-item::after,
     & > ul > li > details > .menu-item::after,
     details::details-content,
-    summary + ul {
+    summary + ul,
+    .menu-details_panel {
       transition: none;
     }
   }

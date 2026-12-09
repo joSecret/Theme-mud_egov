@@ -169,7 +169,7 @@
 |---|---|---|---|---|---|
 | `mud_egov:breadcrumb` | stable | 1.1.0 | `breadcrumb` | — | Breadcrumb: traseul paginii curente în ierarhia site-ului, ca listă ordonată într-un element de navigare, cu separator între elemente și ultimul element evidențiat. |
 | `mud_egov:menu` | stable | 1.2.0 | `menu` | — | Listă de legături de navigare, orizontală sau verticală, construită din arborele de meniu Drupal (items cu title, url, in_active_trail, below). |
-| `mud_egov:menu-details` | stable | 1.1.1 | `menu-details` | da | Meniu principal cu sub-meniuri pe elementul nativ <details>: acordeon pe mobil, bară orizontală cu panouri derulante pe desktop. |
+| `mud_egov:menu-details` | stable | 1.2.0 | `menu-details` | da | Meniu principal cu sub-meniuri pe elementul nativ <details>: acordeon pe mobil, bară orizontală cu panouri derulante pe desktop și mega-meniuri Grid / Taburi alese prin clase pe elementul de nivel 0. |
 | `mud_egov:menu-dropdown` | stable | 1.1.0 | `menu-dropdown` | — | Dropdown/context menu with keyboard navigation, ARIA roles, and outside-click dismiss. |
 | `mud_egov:nav-scroll` | stable | 1.1.0 | `nav-scroll` | da | Listă de navigare cu derulare orizontală, butoane înainte/înapoi, snap la elemente și centrarea automată a elementului activ (clasa .active sau radio bifat). |
 | `mud_egov:navbar` | stable | 1.1.1 | `navbar` | da | Bara de sus a paginii: branding, meniu principal, căutare și zona utilizatorului, cu panou pentru meniul principal pe mobil. |

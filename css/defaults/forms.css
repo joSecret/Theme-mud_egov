@@ -88,6 +88,8 @@
   --input-field-gap: var(--spacing-8);
   --input-container-height-md: 40px;
   --input-container-height-lg: 48px;
+  --input-container-padding-block-md: var(--spacing-8); /* nefolosit */
+  --input-container-padding-block-lg: var(--spacing-12); /* nefolosit */
   --input-container-padding-inline-md: var(--spacing-12);
   --input-container-padding-inline-lg: var(--spacing-16);
   --input-container-gap-md: var(--spacing-8); /* nefolosit */
@@ -108,7 +110,7 @@
   --input-label-font-family: var(--font-family-primary);
   --input-label-font-size: var(--font-size-14);
   --input-label-line-height: var(--line-height-20);
-  --input-label-font-weight: var(--font-weight-medium);
+  --input-label-font-weight: var(--font-weight-regular);
   --input-label-gap: var(--spacing-4);
   --input-label-color-default: var(--color-text-base-secondary);
   --input-label-color-disabled: var(--color-text-disabled-on-disabled);
@@ -1085,7 +1087,7 @@
   --search-input-rectangular-assistive-color-default: var(--color-text-base-secondary); /* nefolosit */
   --search-input-rectangular-assistive-color-error: var(--color-icon-danger-default); /* nefolosit */
   --search-input-rectangular-icon-start-size-md: 20px;
-  --search-input-rectangular-icon-start-size-lg: 24px;
+  --search-input-rectangular-icon-start-size-lg: 18px;
   --search-input-rectangular-icon-start-color-default: var(--color-icon-base-secondary); /* nefolosit */
   --search-input-rectangular-icon-start-color-disabled: var(--color-icon-disabled-on-disabled); /* nefolosit */
   --search-input-rectangular-icon-end-clear-size-md: 20px; /* nefolosit */

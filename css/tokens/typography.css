@@ -2,7 +2,7 @@
  * Nivel 1, tokenuri: familia, mărimile, grosimile și înălțimile de rând ale fontului.
  */
 :root {
-  --font-family-primary: Onest;
+  --font-family-primary: Onest, "Onest-fallback", system-ui, sans-serif;
   --font-size-10: 10px;
   --font-size-12: 12px;
   --font-size-14: 14px;

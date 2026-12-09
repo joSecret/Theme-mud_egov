@@ -172,7 +172,7 @@
   --footer-contact-label-line-height: var(--line-height-20); /* nefolosit */
   --footer-contact-label-color: var(--color-text-base-secondary); /* nefolosit */
   --footer-contact-address-max-width: 260px; /* nefolosit */
-  --footer-social-gap: var(--spacing-12); /* nefolosit */
+  --footer-social-gap: var(--spacing-24); /* nefolosit */
   --footer-social-group-gap: var(--spacing-16); /* nefolosit */
   --footer-social-icon-size: 20px; /* nefolosit */
   --footer-social-label-font-size: var(--font-size-14); /* nefolosit */
@@ -189,7 +189,7 @@
   --footer-partners-logo-max-height: 40px; /* nefolosit */
   --footer-partners-label-font-size: var(--font-size-10); /* nefolosit */
   --footer-partners-label-line-height: var(--line-height-12); /* nefolosit */
-  --footer-partners-label-color: var(--color-text-base-secondary); /* contrast AA pe --footer-container-background */ /* nefolosit */
+  --footer-partners-label-color: var(--color-text-base-tertiary); /* nefolosit */
   --footer-accessibility-margin-block-start: var(--spacing-32); /* nefolosit */
   --footer-accessibility-font-size: var(--font-size-14); /* nefolosit */
   --footer-accessibility-line-height: var(--line-height-20); /* nefolosit */

@@ -10,7 +10,8 @@
     "prepare": "git config core.hooksPath .githooks || true",
     "lint:css": "stylelint \"components/**/*.css\" \"css/**/*.css\"",
     "audit": "node tools/audit/audit.js",
-    "audit:check": "node tools/audit/audit.js --check"
+    "audit:check": "node tools/audit/audit.js --check",
+    "docs:componente": "node tools/docs/componente.js"
   },
   "devDependencies": {
     "stylelint": "^17.16.0",

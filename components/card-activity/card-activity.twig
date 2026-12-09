@@ -7,6 +7,7 @@
  * - card_activity_title (string|null)
  * - card_activity_image (string|array|null)
  * - card_activity_url (string|null)   — whole-card stretched link
+ * - card_activity_variant (null|cover) — null: logo mic; cover: imagine pe toată lățimea, titlu centrat
  * - card_activity_uc (array)
  * - card_activity_att (Attribute)
  *
@@ -22,6 +23,7 @@
 {% set card_activity_classes = [
   'c--card-activity',
   is_clickable ? 'is-link',
+  card_activity_variant ? 'c--card-activity--' ~ card_activity_variant,
 ]|merge(card_activity_uc ?: []) %}
 
 <article{{ card_activity_att.addClass(card_activity_classes) }}>

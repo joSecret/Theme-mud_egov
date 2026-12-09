@@ -1,7 +1,7 @@
 ---
 title: Carousel Slide
 group: Content
-version: 1.1.0
+version: 1.2.0
 css_prefix: carousel-slide
 ---
 
@@ -24,6 +24,7 @@ Vezi `templates/paragraph/paragraph--carousel-slide.html.twig`.
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
+| `carousel_slide_show_content` | boolean | `true` | `false`: doar imaginea, pe lățimea wrapper-ului, fără text. |
 | `carousel_slide_heading` | string\|null | `null` | Titlul slide-ului. |
 | `carousel_slide_heading_tag` | string | `h2` | Eticheta titlului (`h1`–`h6`). |
 | `carousel_slide_description` | string\|null | `null` | Text de susținere (HTML randat). |
@@ -31,6 +32,7 @@ Vezi `templates/paragraph/paragraph--carousel-slide.html.twig`.
 | `carousel_slide_image_alt` | string\|null | `''` | Rezervat; textul alternativ vine din imaginea randată. |
 | `carousel_slide_image_loading` | string | `lazy` | Rezervat; `eager` \| `lazy`. |
 | `carousel_slide_cta` | object\|null | `null` | Apelul la acțiune randat (de exemplu un `mud_egov:button`). |
+| `carousel_slide_cta_url` | string\|null | `null` | URL brut: în modul „doar imagine” toată imaginea devine link. |
 | `carousel_slide_uc` | array | `[]` | Clase utilitare suplimentare. |
 | `carousel_slide_att` | Attribute | `null` | Atribute HTML pentru elementul rădăcină. |
 
@@ -47,6 +49,7 @@ Variabilele publice sunt goale implicit; valorile implicite vin din tokenuri.
 | `--carousel-slide_media_mx-w`, `--carousel-slide_media_h` | Lățimea maximă și înălțimea imaginii. |
 | `--carousel-slide_media_gradient_w`, `--carousel-slide_media_gradient_h`, `--carousel-slide_media_gradient_bg` | Gradientul de pe imagine. |
 | `--carousel-slide_text_p-i`, `--carousel-slide_text_gap` | Padding-ul orizontal și spațiul dintre elementele de text. |
+| `--carousel-slide_image-only_w`, `--carousel-slide_image-only_m-h` | Lățimea și înălțimea minimă a imaginii în modul „doar imagine”. |
 | `--carousel-slide_heading_f-s`, `--carousel-slide_desc_f-s` | Mărimea fontului pentru titlu și descriere. |
 
 ## Accessibility

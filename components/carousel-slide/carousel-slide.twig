@@ -4,6 +4,7 @@
  * Carousel Slide component.
  *
  * Available props:
+ * - carousel_slide_show_content (bool) default: true — false: doar imaginea, fără text
  * - carousel_slide_heading (string|null)
  * - carousel_slide_heading_tag (string) default: 'h2'
  * - carousel_slide_description (string|null) rendered HTML
@@ -11,6 +12,7 @@
  * - carousel_slide_image_alt (string|null)
  * - carousel_slide_image_loading (eager|lazy) default: 'lazy'
  * - carousel_slide_cta (object|null) { url, title }
+ * - carousel_slide_cta_url (string|null) — în modul „doar imagine”, face toată imaginea link
  *
  * Available utility classes -> uc
  * - carousel_slide_uc (array) (default: [])
@@ -21,6 +23,7 @@
 -#}
 
 {#- Defaults -#}
+{% set carousel_slide_show_content = carousel_slide_show_content ?? true %}
 {% set carousel_slide_heading_tag = carousel_slide_heading_tag|default('h2') %}
 {% set carousel_slide_image_loading = carousel_slide_image_loading|default('lazy') %}
 
@@ -29,31 +32,41 @@
 
 {#- Classes -#}
 {% set slide_classes = [
-  'c--carousel-slide'
+  'c--carousel-slide',
+  carousel_slide_show_content ? '' : 'c--carousel-slide--image-only',
 ]|merge(carousel_slide_uc ?: []) %}
 
 <div{{ carousel_slide_att.addClass(slide_classes) }}>
-  {%- if carousel_slide_heading or carousel_slide_description or carousel_slide_cta -%}
-    <div class="slide-text">
-      {%- if carousel_slide_heading -%}
-        <{{ carousel_slide_heading_tag }} class="slide-heading">
-          {{- carousel_slide_heading -}}
-        </{{ carousel_slide_heading_tag }}>
-      {%- endif -%}
+  {%- if carousel_slide_show_content -%}
+    {%- if carousel_slide_heading or carousel_slide_description or carousel_slide_cta -%}
+      <div class="slide-text">
+        {%- if carousel_slide_heading -%}
+          <{{ carousel_slide_heading_tag }} class="slide-heading">
+            {{- carousel_slide_heading -}}
+          </{{ carousel_slide_heading_tag }}>
+        {%- endif -%}
 
-      {%- if carousel_slide_description -%}
-        <div class="slide-description">
-          {{- carousel_slide_description -}}
-        </div>
-      {%- endif -%}
+        {%- if carousel_slide_description -%}
+          <div class="slide-description">
+            {{- carousel_slide_description -}}
+          </div>
+        {%- endif -%}
 
-      {{- carousel_slide_cta -}}
-    </div>
-  {%- endif -%}
+        {{- carousel_slide_cta -}}
+      </div>
+    {%- endif -%}
 
-  {%- if carousel_slide_image -%}
+    {%- if carousel_slide_image -%}
+      <div class="slide-media">
+        {{- carousel_slide_image -}}
+      </div>
+    {%- endif -%}
+  {%- elseif carousel_slide_image -%}
     <div class="slide-media">
       {{- carousel_slide_image -}}
+      {%- if carousel_slide_cta_url -%}
+        <a class="slide-stretched-link" href="{{ carousel_slide_cta_url }}" aria-label="{{ carousel_slide_heading ?: carousel_slide_image_alt }}"></a>
+      {%- endif -%}
     </div>
   {%- endif -%}
 </div>

@@ -10,12 +10,27 @@
   --_card-icon_header_gap: var(--card-icon_header_gap, var(--spacing-12));
   --_card-icon_title_f-w: var(--card-icon_title_f-w, var(--font-weight-semibold));
   --_card-icon_title_f-s: var(--card-icon_title_f-s, var(--font-size-20));
+  --_card-icon_c: var(--card-icon_c, var(--color-text-base-default));
+  --_card-icon_bs_h: var(--card-icon_bs_h, var(--drop-shadow-200));
+  --_card-icon_trn: var(--card-icon_trn, 0.2s ease);
 
   display: grid;
   gap: var(--_card-icon_gap);
   padding: var(--_card-icon_p);
   background-color: var(--_card-icon_bg);
   border-radius: var(--_card-icon_b-r);
+  color: var(--_card-icon_c);
+}
+
+/* Cardul ca link (card_icon_url): tot cardul e zona de clic. */
+a.c--card-icon {
+  text-decoration: none;
+  transition: transform var(--_card-icon_trn), box-shadow var(--_card-icon_trn);
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--_card-icon_bs_h);
+  }
 }
 
 .card-icon-header {
@@ -33,4 +48,14 @@
   margin: 0;
   font-weight: var(--_card-icon_title_f-w);
   font-size: var(--_card-icon_title_f-s);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  a.c--card-icon {
+    transition: none;
+
+    &:hover {
+      transform: none;
+    }
+  }
 }

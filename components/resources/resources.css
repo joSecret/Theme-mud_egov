@@ -1,6 +1,6 @@
 .c--resources {
   --_resources_gap: var(--resources_gap, var(--spacing-48));
-  --_resources_p-b: var(--resources_p-b, var(--spacing-64));
+  --_resources_p-b: var(--resources_p-b, clamp(var(--spacing-32), calc(20.364px + 3.636vw), var(--spacing-64)));
   --_resources_p-i: var(--resources_p-i, 0px);
   --_resources_label_c: var(--resources_label_c, var(--color-text-base-secondary));
   --_resources_label_f-s: var(--resources_label_f-s, var(--font-size-16));

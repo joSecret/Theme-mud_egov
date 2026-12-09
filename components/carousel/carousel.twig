@@ -85,9 +85,9 @@
     {%- endif -%}
 
     {%- if carousel_dots and total > 1 -%}
-      <div
+      <nav
         class="carousel-dots"
-        aria-label="Navigare slide-uri"
+        aria-label="{{ 'Navigare slide-uri'|t }}"
       >
         {% for slide in carousel_slides %}
           <a
@@ -99,7 +99,7 @@
             </span>
           </a>
         {% endfor %}
-      </div>
+      </nav>
     {%- endif -%}
 
   </div>

@@ -1,13 +1,19 @@
 $schema: https://git.drupalcode.org/project/drupal/-/raw/10.1.x/core/modules/sdc/src/metadata.schema.json
 name: Carousel Slide
 status: stable
-version: 1.1.0
+version: 1.2.0
 group: Content
 description: 'Individual slide for the Carousel component. Renders heading, description, image and optional CTA.'
 
 props:
   type: object
   properties:
+    carousel_slide_show_content:
+      type: boolean
+      title: Show Content
+      description: 'When off, renders only the image (full wrapper width); with carousel_slide_cta_url the whole image becomes a link.'
+      default: true
+
     carousel_slide_heading:
       type: ['string', 'null']
       title: Heading
@@ -50,6 +56,12 @@ props:
       type: ['object', 'null']
       title: CTA
       description: 'Call-to-action link. Object with url and title keys.'
+      default: null
+
+    carousel_slide_cta_url:
+      type: ['string', 'null']
+      title: CTA URL (raw)
+      description: 'Raw URL for the image-only mode: the whole image becomes a link.'
       default: null
 
     # uc -> utility_classes

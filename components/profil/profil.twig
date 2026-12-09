@@ -1,0 +1,74 @@
+{#-
+/**
+ * @file
+ * Profil component — card cu imagine, nume, poziție. Trigger pentru modal cu bio.
+ *
+ * Props:
+ * - profil_name (string|null)
+ * - profil_position (string|null)
+ * - profil_id (string|null)
+ *
+ * Slots:
+ * - profil_image — media randat (field_media)
+ * - profil_bio — field_body randat (afișat în modal)
+ */
+-#}
+
+{% set profil_att = profil_att ?: create_attribute() %}
+{% set profil_classes = ['c--profil']|merge(profil_uc ?: []) %}
+{% set profil_id = profil_id|default('profil-' ~ random()) %}
+
+{%- set profil_trigger -%}
+  <button type="button" class="c--profil__trigger" aria-label="{{ 'Vezi detalii despre @name'|t({'@name': profil_name}) }}">
+    {%- if profil_image -%}
+      <div class="c--profil__image">
+        {{- profil_image -}}
+      </div>
+    {%- endif -%}
+    <div class="c--profil__meta">
+      {%- if profil_name -%}
+        {#- span cu clasa h5: un titlu nu are voie în interiorul unui button. -#}
+        <span class="c--profil__name h5">
+          {{- profil_name -}}
+        </span>
+      {%- endif -%}
+      {%- if profil_position -%}
+        <p class="c--profil__position">{{ profil_position }}</p>
+      {%- endif -%}
+    </div>
+  </button>
+{%- endset -%}
+
+{%- set profil_modal_body -%}
+  <div class="c--profil__card">
+    <aside class="c--profil__card-aside">
+      {%- if profil_image -%}
+        <div class="c--profil__card-image">
+          {{- profil_image -}}
+        </div>
+      {%- endif -%}
+      <div class="c--profil__card-identity">
+        {%- if profil_name -%}
+          <p class="c--profil__card-name">{{ profil_name }}</p>
+        {%- endif -%}
+        {%- if profil_position -%}
+          <p class="c--profil__card-position">{{ profil_position }}</p>
+        {%- endif -%}
+      </div>
+    </aside>
+    {%- if profil_bio -%}
+      <div class="c--profil__card-bio">
+        {{- profil_bio -}}
+      </div>
+    {%- endif -%}
+  </div>
+{%- endset -%}
+
+<article{{ profil_att.addClass(profil_classes) }}>
+  {% include 'mud_egov:modal' with {
+    modal_id: profil_id,
+    modal_size: 'xl',
+    slot_trigger: profil_trigger,
+    slot_content: profil_modal_body,
+  } only %}
+</article>

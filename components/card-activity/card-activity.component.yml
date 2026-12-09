@@ -1,7 +1,7 @@
 $schema: https://git.drupalcode.org/project/drupal/-/raw/10.1.x/core/modules/sdc/src/metadata.schema.json
 name: Card Activity
 status: stable
-version: 1.1.0
+version: 1.2.0
 group: Content
 description: 'Card for an activity node — logo/cover image at the top, title below. Whole card is a stretched link.'
 
@@ -24,6 +24,13 @@ props:
       type: ['string', 'null']
       title: URL
       description: When set, the whole card becomes a link to this URL.
+      default: null
+
+    card_activity_variant:
+      type: ['string', 'null']
+      title: Variant
+      description: 'null = small logo (default); cover = image across the full width (160px high), centered title.'
+      enum: [null, 'cover']
       default: null
 
     card_activity_uc:

@@ -6,6 +6,7 @@
  * Available variations:
  * - card_link_url: (string|null)
  * - card_link_icon: (string|null) Raw SVG or icon markup.
+ * - card_link_is_external: (bool) default: false — afișează iconița de link extern
  *
  * Available Utility classes -> uc
  * - card_link_uc (array) (default: [])
@@ -24,11 +25,22 @@
 {#- Component classes -#}
 {% set card_link_classes = [
   'c--card-link',
+  card_link_is_external ? 'c--card-link--external',
 ]|merge(card_link_uc ?: []) %}
 
 {#- Render component -#}
 <div{{ card_link_att.addClass(card_link_classes) }}>
-  {{- card_link_icon|raw -}}
+  {%- if card_link_is_external -%}
+    {% include 'mud_egov:icon' with {
+      icon_name: 'external-link',
+      icon_size: '20',
+      icon_uc: ['card-link__ext-icon'],
+    } only %}
+  {%- endif -%}
+
+  <div class="card-link__header">
+    {{- card_link_icon|raw -}}
+  </div>
 
   {{- card_link_url -}}
 </div>

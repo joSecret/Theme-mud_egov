@@ -8,6 +8,7 @@
  * - statistics_title_level (int) default: 2
  *
  * Slots:
+ * - statistics_logos — logouri afișate deasupra titlului (field_logos)
  * - statistics_link — rendered field_link
  * - statistics_items — rendered statistics-item paragraphs
  */
@@ -19,6 +20,8 @@
 <div{{ statistics_att.addClass(statistics_classes) }}>
   <div class="statistics-intro">
     {%- if statistics_title -%}
+      {{- statistics_logos -}}
+
       {%
         include 'mud_egov:heading' with {
           heading_text: statistics_title,

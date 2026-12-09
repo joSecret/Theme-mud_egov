@@ -1,0 +1,18 @@
+{#-
+/**
+ * @file
+ * Conducerea component.
+ *
+ * Slots:
+ * - conducerea_content — rendered profil paragraphs.
+ */
+-#}
+
+{% set conducerea_att = conducerea_att ?: create_attribute() %}
+{% set conducerea_classes = ['c--conducerea']|merge(conducerea_uc ?: []) %}
+
+<div{{ conducerea_att.addClass(conducerea_classes) }}>
+  {%- block conducerea_content -%}
+    {{- conducerea_content -}}
+  {%- endblock -%}
+</div>

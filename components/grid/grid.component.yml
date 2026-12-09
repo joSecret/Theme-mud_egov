@@ -2,7 +2,7 @@ $schema: https://git.drupalcode.org/project/drupal/-/raw/10.1.x/core/modules/sdc
 name: Responsive Grid
 status: stable
 
-version: 1.1.0
+version: 1.2.0
 group: Layout
 description: 'A grid is a flexible layout system that allows you to create complex, responsive designs. It is based on the CSS Grid Layout Module, which provides a powerful and intuitive way to create grid-based layouts. The grid component provides a set of options for configuring the grid, including the number of columns, the minimum width of the grid cells, and the spacing between the grid cells. The grid component also includes support for responsive design, allowing you to create layouts that adapt to different screen sizes.'
 

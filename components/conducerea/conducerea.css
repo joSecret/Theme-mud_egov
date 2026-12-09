@@ -1,0 +1,16 @@
+.c--conducerea {
+  --_conducerea_m-w: var(--conducerea_m-w, 260px);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, min(100%, var(--_conducerea_m-w)));
+  gap: var(--conducerea_gap, var(--spacing-24));
+  /* justify-content: center; */
+  justify-items: center;
+  padding-block: var(--conducerea_p-b, 0px);
+  padding-inline: var(--conducerea_p-i, 0px);
+  margin-block-end: var(--conducerea_m-b, 32px);
+}
+
+.c--conducerea > * {
+  width: 100%;
+  max-width: var(--_conducerea_m-w);
+}

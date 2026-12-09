@@ -2,7 +2,7 @@
 name: Date with timezone
 status: stable
 
-version: 1.0.0
+version: 1.0.1
 group: Date and time
 description: 'A date component that supports timezones.'
 

@@ -1,7 +1,7 @@
 ---
 title: Card Icon
 group: Content
-version: 1.1.0
+version: 1.2.0
 css_prefix: card-icon
 ---
 
@@ -15,6 +15,7 @@ Static card with a pictogram next to a title and a description underneath. Used 
 |---|---|---|---|
 | `card_icon_title` | `string\|null` | `null` | Title next to the icon |
 | `card_icon_description` | `string\|null` | `null` | Description under the header (rich text) |
+| `card_icon_url` | `string\|null` | `null` | Makes the whole card a link; external links (`http…`) open in a new tab |
 | `card_icon_uc` | `array` | `[]` | Utility classes |
 | `card_icon_att` | `Attribute` | `null` | Extra attributes |
 

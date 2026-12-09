@@ -4,7 +4,10 @@
   --_accordion-item_b-c: var(--accordion-item_b-c, var(--accordion_b-c, var(--accordion-item-border-color-default)));
   --_accordion-item_b-w: var(--accordion-item_b-w, var(--accordion_b-w, var(--accordion-item-border-width)));
   --_accordion-item_trn: var(--accordion-item_trn, var(--accordion-item-transition-duration) var(--accordion-item-transition-timing-function));
-  --_accordion-item_gap: var(--accordion-item_gap, var(--accordion-item-gap));
+
+  /* În repaus golul include și padding-ul de hover (×2), ca textul să nu se miște când apare padding-ul. */
+  --_accordion-item_gap: var(--accordion-item_gap, calc(var(--accordion-item-gap) + var(--accordion-item-heading-padding-hover) * 2));
+  --_accordion-item_gap_h: var(--accordion-item_gap_h, var(--accordion-item-gap));
   --_accordion-item_p-b: var(--accordion-item_p-b, var(--accordion-item-padding-block));
   --_accordion-item_p-i: var(--accordion-item_p-i, 0px);
   --_accordion-item_p-i_h: var(--accordion-item_p-i_h, var(--accordion-item-heading-padding-hover));
@@ -45,7 +48,10 @@
     padding-block: var(--_accordion-item_p-b);
     padding-inline: var(--_accordion-item_p-i);
     background: var(--_accordion-item_bg);
-    transition: background var(--_accordion-item_trn), padding-inline var(--_accordion-item_trn);
+    transition:
+      background var(--_accordion-item_trn),
+      padding-inline var(--_accordion-item_trn),
+      column-gap var(--_accordion-item_trn);
 
     &::marker {
       content: "";
@@ -58,6 +64,7 @@
     &:hover {
       background: var(--_accordion-item_bg_h);
       padding-inline: var(--_accordion-item_p-i_h);
+      column-gap: var(--_accordion-item_gap_h);
     }
   }
 
@@ -139,8 +146,7 @@
     }
 
     @supports not (interpolate-size: allow-keywords) {
-      height: 150px;
-      overflow-y: scroll;
+      height: auto;
     }
   }
 }

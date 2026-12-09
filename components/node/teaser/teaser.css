@@ -78,6 +78,7 @@
     --node-meta_l-h: var(--_teaser_date_l-h);
     --node-meta_f-w: var(--_teaser_date_f-w);
     --node-meta_c: var(--_teaser_date_c);
+
     /* stylelint-enable mud/private-vars */
 
     font-family: var(--_teaser_date_f-f);

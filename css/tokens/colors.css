@@ -2,8 +2,6 @@
  * Nivel 1, tokenuri: culori semantice (--color-*), definite din paletă.
  */
 :where(html) {
-  color-scheme: light dark;
-
   /* Semantic colors */
 
   /** Background **/
@@ -130,4 +128,6 @@
 
   /* Din MUD JS 1.2.1 (@egov-moldova/mud), lipseau din temă. */
   --color-background-transparent-inactive: var(--palette-alpha-black-200-alpha);
+
+  color-scheme: light dark;
 }

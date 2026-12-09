@@ -13,7 +13,7 @@ Fișierul acesta, `tools/`, `.github/`, `.githooks/`, `.vscode/` și `package.js
 
 - Testele vizuale și funcționale le face JoCode în mud-docs (tema instalată ca git checkout în `web/themes/contrib/mud_egov`). Nu reinstala site-ul și nu rula comenzi care schimbă baza de date.
 - Alinierea vizuală e numai cu MUD Storybook (mud.dev.egov.md): aceeași înfățișare și aceleași variante, implementate nativ în Drupal 11, fără biblioteca de web components MUD.
-- `button` (CSS în `css/utils/button.css`) e componenta model: nu se modifică, inclusiv `color-mix()` pentru hover și active (nuanțele diferă puțin de tokenuri, e acceptat). Celelalte componente se aliniază pe baza lui.
+- Nu există componentă model: CSS-ul fiecărei componente se scrie după regulile de mai jos. `button` (CSS în `css/utils/button.css`) păstrează `color-mix()` pentru hover și active (nuanțele diferă puțin de tokenuri, e acceptat).
 - Câte un PR pe lot (categorie de componente). Un PR care redenumește props sau dosare actualizează în același PR toate șabloanele care apelează componentele.
 - Înainte de commit: `npm install` o dată (activează hook-ul), apoi hook-ul rulează Stylelint pe CSS-ul modificat și auditul.
 
@@ -60,7 +60,25 @@ Severitatea depinde de componentă: o componentă e aliniată când își declar
 
 - Componenta declară numai variabile interne `--_<prefix>_*`; fiecare leagă override-ul public de default: `var(--<prefix>_..., <default>)`.
 - Proprietățile CSS folosesc numai variabile interne (excepție: `--focus-ring-*`).
+- Numele intern e mereu complet: `--_<proprietar>_<proprietate>[_<stare>]`, unde proprietarul e prefixul componentei sau elementul ei (`--_btn_c`, `--_btn-mix_c`). Niciodată `--_bg`, `--_derived_c` sau `--_h-fs`: un nume scurt se moștenește în copii și se amestecă cu variabilele altei componente.
+- Fără `!important`.
 - Fără culori hex/rgb() și fără variabile din vechiul sistem (`--c_*`, `--size_*`, `--b-*`, `--f-s_*` etc.).
+
+### Formatul CSS
+- Nicio regulă pe un singur rând: fiecare declarație stă pe rândul ei.
+- În fiecare regulă: întâi variabilele, un rând gol, apoi proprietățile. Dacă regula are doar variabile sau doar proprietăți, fără rând gol.
+
+```css
+.badge {
+  --_badge_bg: var(--badge_bg, var(--badge-background-default));
+  --_badge_c: var(--badge_c, var(--badge-text-default));
+
+  background-color: var(--_badge_bg);
+  color: var(--_badge_c);
+}
+```
+
+Cele trei reguli (nume complete, format, fără `!important`) sunt erori Stylelint în toate fișierele: `mud/internal-name`, `mud/css-format`, `declaration-no-important`.
 
 ### Numele variabilelor
 `--_<prefix>_<variantă>_<mărime>_<proprietate>_<stare>`

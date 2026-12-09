@@ -66,12 +66,12 @@
   }
 
   &:is(.c--service-button--disabled, :disabled, [aria-disabled='true']) {
+    --_svc-btn_badge_o: var(--svc-btn_badge_o_d, var(--service-button-disabled-badge-opacity));
+
     background-color: var(--_svc-btn_bg_d);
     color: var(--_svc-btn_c_d);
     cursor: not-allowed;
     pointer-events: none;
-
-    --_svc-btn_badge_o: var(--svc-btn_badge_o_d, var(--service-button-disabled-badge-opacity));
   }
 }
 

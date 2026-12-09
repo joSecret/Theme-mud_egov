@@ -6,10 +6,21 @@
   border-radius: var(--radius-md, 0.5rem);
 }
 
-.c--video-embed--ratio-16-9 { aspect-ratio: 16 / 9; }
-.c--video-embed--ratio-4-3  { aspect-ratio: 4 / 3; }
-.c--video-embed--ratio-1-1  { aspect-ratio: 1 / 1; }
-.c--video-embed--ratio-21-9 { aspect-ratio: 21 / 9; }
+.c--video-embed--ratio-16-9 {
+  aspect-ratio: 16 / 9;
+}
+
+.c--video-embed--ratio-4-3 {
+  aspect-ratio: 4 / 3;
+}
+
+.c--video-embed--ratio-1-1 {
+  aspect-ratio: 1 / 1;
+}
+
+.c--video-embed--ratio-21-9 {
+  aspect-ratio: 21 / 9;
+}
 
 .c--video-embed > iframe,
 .c--video-embed > video,

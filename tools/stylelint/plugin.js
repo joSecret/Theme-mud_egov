@@ -55,6 +55,18 @@ function make(ruleName, messages, check) {
   return createPlugin(ruleName, rule);
 }
 
+// Regulile de mai jos sunt erori în toate fișierele, aliniate sau nu.
+function makeStrict(ruleName, messages, check) {
+  const rule = (primary) => (root, result) => {
+    if (!validateOptions(result, ruleName, { actual: primary, possible: [true] })) return;
+    const r = (node, message, extra = {}) => report({ ruleName, result, node, message, severity: 'error', ...extra });
+    check({ root, report: r, messages });
+  };
+  rule.ruleName = ruleName;
+  rule.messages = ruleMessages(ruleName, messages);
+  return createPlugin(ruleName, rule);
+}
+
 // 1. Culori scrise direct. Doar paleta (--palette-*) are voie la valori brute.
 const noRawColor = make(
   'mud/no-raw-color',
@@ -221,4 +233,73 @@ const focusRing = make(
   },
 );
 
-export default [noRawColor, noUnknownVar, privateVars, defaultsUseTokens, reducedMotion, focusRing];
+// 7. Numele intern e complet: --_<proprietar>_<proprietate>[_<stare>], ca să nu se
+//    amestece prin moștenire cu variabilele altei componente (--_bg, --_h-fs sunt greșite).
+const INTERNAL_OK = /^--_[A-Za-z0-9-]+_[A-Za-z0-9]/;
+const internalName = makeStrict(
+  'mud/internal-name',
+  { short: (n) => `Nume intern incomplet: ${n}. Forma e --_<proprietar>_<proprietate>, de ex. --_btn_c.` },
+  ({ root, report: r, messages }) => {
+    root.walkDecls((decl) => {
+      if (decl.prop.startsWith('--_') && !INTERNAL_OK.test(decl.prop)) {
+        r(decl, messages.short(decl.prop), { word: decl.prop });
+      }
+      for (const m of decl.value.matchAll(/var\(\s*(--_[\w-]+)/g)) {
+        if (!INTERNAL_OK.test(m[1])) r(decl, messages.short(m[1]), { word: m[1] });
+      }
+    });
+  },
+);
+
+// 8. Formatul: nicio regulă pe un singur rând; întâi variabilele, un rând gol, apoi proprietățile.
+const cssFormat = makeStrict(
+  'mud/css-format',
+  {
+    oneLine: () => 'Regulă pe un singur rând. Fiecare declarație stă pe rândul ei.',
+    varAfter: (n) => `Variabila ${n} stă după proprietăți. Întâi variabilele, apoi proprietățile.`,
+    blank: () => 'Lipsește rândul gol dintre variabile și proprietăți.',
+  },
+  ({ root, report: r, messages }) => {
+    root.walk((block) => {
+      if (!block.nodes || block.type === 'root') return;
+      const kids = block.nodes;
+      const startLine = block.source?.start?.line;
+      let prevLine = startLine;
+      for (const n of kids) {
+        // Comentariul de la capătul rândului (după o declarație) e permis.
+        if (n.type === 'comment') continue;
+        const line = n.source?.start?.line;
+        if (line !== undefined && line === prevLine) {
+          r(n, messages.oneLine());
+          break;
+        }
+        prevLine = n.source?.end?.line ?? line;
+      }
+      let seenProp = false;
+      let lastWasVar = false;
+      let afterVar = null;
+      for (const n of kids) {
+        if (n.type === 'comment') {
+          if (lastWasVar && !afterVar) afterVar = n;
+          continue;
+        }
+        if (n.type !== 'decl') {
+          lastWasVar = false;
+          afterVar = null;
+          continue;
+        }
+        const isVar = n.prop.startsWith('--');
+        if (isVar && seenProp) r(n, messages.varAfter(n.prop), { word: n.prop });
+        if (!isVar && lastWasVar) {
+          const first = afterVar ?? n;
+          if (!/\n[ \t]*\n/.test(first.raws.before ?? '')) r(n, messages.blank());
+        }
+        if (!isVar) seenProp = true;
+        lastWasVar = isVar;
+        afterVar = null;
+      }
+    });
+  },
+);
+
+export default [noRawColor, noUnknownVar, privateVars, defaultsUseTokens, reducedMotion, focusRing, internalName, cssFormat];

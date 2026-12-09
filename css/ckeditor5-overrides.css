@@ -10,16 +10,6 @@
   }
 
   .button {
-    /* === Reset Claro leak-throughs === */
-    margin: 0;
-    box-shadow: none;
-    appearance: none;
-    -webkit-font-smoothing: auto;
-
-    &:not(:focus) {
-      box-shadow: none;
-    }
-
     /* Init vars */
     --btn-default_c: var(--color-background-brand-default);
     --btn-default_bg: var(--palette-white-1000);
@@ -29,12 +19,12 @@
     --_btn-mix_c: var(--btn-mix_c, var(--palette-white-1000));
 
     /* Derived colors */
-    --_derived_c: var(--btn-color_c, var(--btn-color_c));
-    --_derived_bg: var(--btn-type_bg, color-mix(in oklab, var(--btn-color_c, var(--btn-default_c)), var(--_btn-mix_c) 91%));
+    --_btn-derived_c: var(--btn-color_c, var(--btn-color_c));
+    --_btn-derived_bg: var(--btn-type_bg, color-mix(in oklab, var(--btn-color_c, var(--btn-default_c)), var(--_btn-mix_c) 91%));
 
     /* Colors */
-    --_btn_c: var(--_derived_c, var(--btn-default_c));
-    --_btn_bg: var(--_derived_bg, var(--btn-default_bg));
+    --_btn_c: var(--_btn-derived_c, var(--btn-default_c));
+    --_btn_bg: var(--_btn-derived_bg, var(--btn-default_bg));
     --_btn_o-c: color-mix(in srgb, var(--_btn_bg), var(--_btn-mix_c) 20%);
 
     /* Defaults */
@@ -55,6 +45,16 @@
     --_btn_o-o: var(--btn_o-o, 0px);
     --_btn_o-w: var(--btn_o-w, 0px);
     --_btn_o-s: var(--btn_o-s, solid);
+
+    /* === Reset Claro leak-throughs === */
+    margin: 0;
+    box-shadow: none;
+    appearance: none;
+    -webkit-font-smoothing: auto;
+
+    &:not(:focus) {
+      box-shadow: none;
+    }
 
     /* === Styles === */
     width: var(--_btn_w);
@@ -287,6 +287,7 @@
       --_btn-icon-loading_g-t-c: var(--btn-icon-loading_g-t-c, auto 1fr);
       --_btn-icon-loading_svg_g-a: var(--btn-icon-loading_svg_g-a, 1 / 1 / 2 / 2);
       --_btn-icon-loading_span_g-a: var(--btn-icon-loading_span_g-a, 1 / 2 / 2 / 3);
+
       grid-template-columns: var(--_btn-icon-loading_g-t-c);
 
       & > svg {

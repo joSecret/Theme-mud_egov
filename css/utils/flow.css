@@ -14,9 +14,17 @@
   --flow-space: 1.5rem;
 }
 
-.flow--sm { --flow-space: 0.75rem; }
-.flow--lg { --flow-space: 2rem; }
-.flow--xl { --flow-space: 3rem; }
+.flow--sm {
+  --flow-space: 0.75rem;
+}
+
+.flow--lg {
+  --flow-space: 2rem;
+}
+
+.flow--xl {
+  --flow-space: 3rem;
+}
 
 .flow > * + * {
   margin-block-start: var(--flow-space);

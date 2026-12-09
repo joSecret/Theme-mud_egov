@@ -33,7 +33,7 @@
   "mud_egov:conducerea": {
     "css-prefix": 1,
     "experimental": 1,
-    "css-style": 4
+    "css-style": 3
   },
   "mud_egov:contact-item": {
     "css-prefix": 1,

@@ -1,8 +1,8 @@
 /* Headings */
 :where(h1, h2, h3, h4, h5, h6),
 :is(.h1, .h2, .h3, .h4, .h5, .h6) {
-  margin-bottom: var(--_h-mb);
-  font-size: var(--_h-fs);
+  margin-block-end: var(--_h_m-b-e);
+  font-size: var(--_h_f-s);
   margin-top: 0;
   font-family: var(--h_f-f, var(--font-family_base));
   font-style: var(--h_f-st, normal);
@@ -17,43 +17,43 @@
 
 :where(h1),
 :is(.h1) {
-  --_h-fs: var(--h1_font-size);
-  --_h-mb: var(--h1_margin-bottom);
+  --_h_f-s: var(--h1_font-size);
+  --_h_m-b-e: var(--h1_margin-bottom);
   --h_f-w: var(--font-weight-semibold);
   --h_l-h: 1.2;
 }
 
 :where(h2),
 :is(.h2) {
-  --_h-fs: var(--h2_font-size);
-  --_h-mb: var(--h2_margin-bottom);
+  --_h_f-s: var(--h2_font-size);
+  --_h_m-b-e: var(--h2_margin-bottom);
   --h_l-h: 1.25;
 }
 
 :where(h3),
 :is(.h3) {
-  --_h-fs: var(--h3_font-size);
-  --_h-mb: var(--h3_margin-bottom);
+  --_h_f-s: var(--h3_font-size);
+  --_h_m-b-e: var(--h3_margin-bottom);
   --h_l-h: 1.333;
 }
 
 :where(h4),
 :is(.h4) {
-  --_h-fs: var(--h4_font-size);
-  --_h-mb: var(--h4_margin-bottom);
+  --_h_f-s: var(--h4_font-size);
+  --_h_m-b-e: var(--h4_margin-bottom);
   --h_l-h: 1.4;
 }
 
 :where(h5),
 :is(.h5) {
-  --_h-fs: var(--h5_font-size);
-  --_h-mb: var(--h5_margin-bottom);
+  --_h_f-s: var(--h5_font-size);
+  --_h_m-b-e: var(--h5_margin-bottom);
 }
 
 :where(h6),
 :is(.h6) {
-  --_h-fs: var(--h6_font-size);
-  --_h-mb: var(--h6_margin-bottom);
+  --_h_f-s: var(--h6_font-size);
+  --_h_m-b-e: var(--h6_margin-bottom);
 }
 
 .lead {

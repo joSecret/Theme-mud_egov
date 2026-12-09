@@ -76,12 +76,29 @@
   }
 }
 
-.search-result__icon--activitati        { --_icon_bg: var(--palette-green-500); }
-.search-result__icon--default-page      { --_icon_bg: var(--palette-blue-sky-600); }
-.search-result__icon--page              { --_icon_bg: var(--palette-blue-sky-500); }
-.search-result__icon--document          { --_icon_bg: var(--palette-purple-500); }
-.search-result__icon--galerie-foto-video { --_icon_bg: var(--palette-apricot-500); }
-.search-result__icon--publication       { --_icon_bg: var(--palette-magenta-500); }
+.search-result__icon--activitati {
+  --_icon_bg: var(--palette-green-500);
+}
+
+.search-result__icon--default-page {
+  --_icon_bg: var(--palette-blue-sky-600);
+}
+
+.search-result__icon--page {
+  --_icon_bg: var(--palette-blue-sky-500);
+}
+
+.search-result__icon--document {
+  --_icon_bg: var(--palette-purple-500);
+}
+
+.search-result__icon--galerie-foto-video {
+  --_icon_bg: var(--palette-apricot-500);
+}
+
+.search-result__icon--publication {
+  --_icon_bg: var(--palette-magenta-500);
+}
 
 .search-result__link {
   color: var(--_search-result_title_c);

@@ -1,5 +1,6 @@
 .c--conducerea {
   --_conducerea_m-w: var(--conducerea_m-w, 260px);
+
   display: grid;
   grid-template-columns: repeat(auto-fit, min(100%, var(--_conducerea_m-w)));
   gap: var(--conducerea_gap, var(--spacing-24));

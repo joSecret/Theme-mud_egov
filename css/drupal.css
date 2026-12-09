@@ -13,8 +13,10 @@
 }
 
 .views-view-responsive-grid {
+  /* Activitățile: 2 coloane. Drupal pune numărul de coloane inline, deci se
+     suprascrie lățimea calculată din el, care nu e inline. */
   &:has(.node_activitati_teaser) {
-    --views-responsive-grid--column-count: 2 !important;
+    --views-responsive-grid-item--max-width: calc((100% - var(--views-responsive-grid--layout-gap)) / 2);
   }
 }
 

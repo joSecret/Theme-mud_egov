@@ -44,7 +44,7 @@
       .grid-container {
         --custom_container_m-w: 100%;
 
-        grid-template-columns: [container-start] repeat(var(--_cg-columns, 12), var(--_cg-mw, 1fr)) [container-end];
+        grid-template-columns: [container-start] repeat(var(--_cg_columns, 12), var(--_cg_mx-w, 1fr)) [container-end];
       }
 
       .layoutFn-main {

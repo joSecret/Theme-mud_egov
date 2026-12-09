@@ -27,6 +27,9 @@ export default {
     'mud/defaults-use-tokens': true,
     'mud/reduced-motion': true,
     'mud/focus-ring': true,
+    'mud/internal-name': true,
+    'mud/css-format': true,
+    'declaration-no-important': [true, { severity: 'error' }],
 
     // Convențiile temei, diferite de configurația standard.
     'custom-property-pattern': null, // verificat de mud/private-vars

@@ -1,25 +1,25 @@
 .c--image-zoom {
   /* ── Button (hover trigger) ── */
-  --_zoom-btn-s: var(--zoom-btn-s, 40px);
-  --_zoom-btn-offset: var(--zoom-btn-offset, 8px);
-  --_zoom-btn-bg: var(--zoom-btn-bg, rgb(0 0 0 / 0.6));
-  --_zoom-btn-bg-hover: var(--zoom-btn-bg-hover, rgb(0 0 0 / 0.85));
-  --_zoom-btn-c: var(--zoom-btn-c, #fff);
-  --_zoom-btn-icon-s: var(--zoom-btn-icon-s, 20px);
-  --_zoom-btn-radius: var(--zoom-btn-radius, 4px);
+  --_zoom-btn_size: var(--zoom-btn_size, 40px);
+  --_zoom-btn_inset: var(--zoom-btn_inset, 8px);
+  --_zoom-btn_bg: var(--zoom-btn_bg, rgb(0 0 0 / 0.6));
+  --_zoom-btn_bg_h: var(--zoom-btn_bg_h, rgb(0 0 0 / 0.85));
+  --_zoom-btn_c: var(--zoom-btn_c, #fff);
+  --_zoom-btn-icon_size: var(--zoom-btn-icon_size, 20px);
+  --_zoom-btn_b-r: var(--zoom-btn_b-r, 4px);
 
   /* ── Media container ── */
-  --_zoom-media-cursor: var(--zoom-media-cursor, zoom-in);
-  --_zoom-media-radius: var(--zoom-media-radius, 0);
+  --_zoom-media_cur: var(--zoom-media_cur, zoom-in);
+  --_zoom-media_b-r: var(--zoom-media_b-r, 0);
 
   /* ── Lightbox ── */
-  --_zoom-lb-bg: var(--zoom-lb-bg, #000);
-  --_zoom-lb-backdrop: var(--zoom-lb-backdrop, rgb(0 0 0 / 0.95));
-  --_zoom-lb-pad: var(--zoom-lb-pad, 56px 16px);
-  --_zoom-lb-image-max-h: var(--zoom-lb-image-max-h, calc(100dvh - 112px));
-  --_zoom-close-s: var(--zoom-close-s, 44px);
-  --_zoom-close-offset: var(--zoom-close-offset, 12px);
-  --_zoom-close-icon-s: var(--zoom-close-icon-s, 22px);
+  --_zoom-lb_bg: var(--zoom-lb_bg, #000);
+  --_zoom-lb-backdrop_bg: var(--zoom-lb-backdrop_bg, rgb(0 0 0 / 0.95));
+  --_zoom-lb_p: var(--zoom-lb_p, 56px 16px);
+  --_zoom-lb-image_mx-h: var(--zoom-lb-image_mx-h, calc(100dvh - 112px));
+  --_zoom-close_size: var(--zoom-close_size, 44px);
+  --_zoom-close_inset: var(--zoom-close_inset, 12px);
+  --_zoom-close-icon_size: var(--zoom-close-icon_size, 22px);
 
   position: relative;
   margin: 0;
@@ -29,8 +29,8 @@
   /* ── Media ── */
   .zoom-media {
     display: block;
-    cursor: var(--_zoom-media-cursor);
-    border-radius: var(--_zoom-media-radius);
+    cursor: var(--_zoom-media_cur);
+    border-radius: var(--_zoom-media_b-r);
     overflow: hidden;
 
     > :is(img, svg, picture) {
@@ -43,15 +43,15 @@
   /* ── Hover button ── */
   .zoom-fs-btn {
     position: absolute;
-    inset-block-start: var(--_zoom-btn-offset);
-    inset-inline-end: var(--_zoom-btn-offset);
-    inline-size: var(--_zoom-btn-s);
+    inset-block-start: var(--_zoom-btn_inset);
+    inset-inline-end: var(--_zoom-btn_inset);
+    inline-size: var(--_zoom-btn_size);
     aspect-ratio: 1;
     padding: 0;
     border: none;
-    border-radius: var(--_zoom-btn-radius);
-    background: var(--_zoom-btn-bg);
-    color: var(--_zoom-btn-c);
+    border-radius: var(--_zoom-btn_b-r);
+    background: var(--_zoom-btn_bg);
+    color: var(--_zoom-btn_c);
     cursor: pointer;
     display: grid;
     place-items: center;
@@ -59,18 +59,18 @@
     transition: opacity 0.2s ease, background 0.2s ease, transform 0.2s ease;
 
     svg {
-      inline-size: var(--_zoom-btn-icon-s);
-      block-size: var(--_zoom-btn-icon-s);
+      inline-size: var(--_zoom-btn-icon_size);
+      block-size: var(--_zoom-btn-icon_size);
     }
 
     &:hover,
     &:focus-visible {
-      background: var(--_zoom-btn-bg-hover);
+      background: var(--_zoom-btn_bg_h);
       transform: scale(1.05);
     }
 
     &:focus-visible {
-      outline: 2px solid var(--_zoom-btn-c);
+      outline: 2px solid var(--_zoom-btn_c);
       outline-offset: 2px;
     }
   }
@@ -94,14 +94,14 @@
     block-size: 100dvh;
     max-block-size: 100dvh;
     margin: 0;
-    padding: var(--_zoom-lb-pad);
+    padding: var(--_zoom-lb_p);
     border: none;
-    background: var(--_zoom-lb-bg);
+    background: var(--_zoom-lb_bg);
     color: #fff;
     box-sizing: border-box;
 
     &::backdrop {
-      background: var(--_zoom-lb-backdrop);
+      background: var(--_zoom-lb-backdrop_bg);
     }
 
     &[open] {
@@ -119,7 +119,7 @@
 
     > :is(img, svg, picture) {
       max-inline-size: 100%;
-      max-block-size: var(--_zoom-lb-image-max-h);
+      max-block-size: var(--_zoom-lb-image_mx-h);
       inline-size: auto;
       block-size: auto;
       object-fit: contain;
@@ -128,9 +128,9 @@
 
   .zoom-close {
     position: absolute;
-    inset-block-start: var(--_zoom-close-offset);
-    inset-inline-end: var(--_zoom-close-offset);
-    inline-size: var(--_zoom-close-s);
+    inset-block-start: var(--_zoom-close_inset);
+    inset-inline-end: var(--_zoom-close_inset);
+    inline-size: var(--_zoom-close_size);
     aspect-ratio: 1;
     padding: 0;
     border: none;
@@ -143,8 +143,8 @@
     transition: background 0.2s ease;
 
     svg {
-      inline-size: var(--_zoom-close-icon-s);
-      block-size: var(--_zoom-close-icon-s);
+      inline-size: var(--_zoom-close-icon_size);
+      block-size: var(--_zoom-close-icon_size);
     }
 
     &:hover,

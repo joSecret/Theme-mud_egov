@@ -34,6 +34,7 @@
     "m": "margin",
     "m-b": "margin-block",
     "m-i": "margin-inline",
+    "m-b-e": "margin-block-end",
     "m-h": "min-height (min-block-size)",
     "m-w": "min-width (min-inline-size)",
     "mx-h": "max-height (max-block-size)",

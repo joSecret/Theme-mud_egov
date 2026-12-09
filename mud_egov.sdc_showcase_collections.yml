@@ -1453,3 +1453,44 @@ egov_content:
       props:
         field_icon_icon: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/></svg>'
         field_icon_value: 'Chișinău, str. Exemplu 1'
+
+    # ── Node meta ─────────────────────────────────────────────────────────────
+    - component: 'mud_egov:node-meta'
+      group: node_meta
+      group_label: 'Node meta'
+      props:
+        meta_date: '09.12.2026'
+        meta_views: 128
+
+    # ── Teaser featured ───────────────────────────────────────────────────────
+    - component: 'mud_egov:teaser-featured'
+      group: teaser_featured
+      group_label: 'Teaser featured'
+      props:
+        teaser_title: 'Titlul știrii principale'
+        teaser_description: 'Descrierea scurtă a știrii, afișată sub titlu.'
+        teaser_date: '09.12.2026'
+        teaser_views: 128
+        teaser_link: '#'
+
+    # ── Teaser compact ────────────────────────────────────────────────────────
+    - component: 'mud_egov:teaser-compact'
+      group: teaser_compact
+      group_label: 'Teaser compact'
+      props:
+        teaser_title: 'Titlul unei știri din listă'
+        teaser_date: '08.12.2026'
+        teaser_views: 42
+        teaser_link: '#'
+
+    # ── Search result ─────────────────────────────────────────────────────────
+    - component: 'mud_egov:search-result'
+      group: search_result
+      group_label: 'Search result'
+      props:
+        searchResult_url: '#'
+        searchResult_title: 'Titlul rezultatului'
+        searchResult_snippet: 'Fragment din textul paginii găsite, cu termenul căutat.'
+        searchResult_info: 'Pagină · 09.12.2026'
+        searchResult_plugin_id: 'node_search'
+        searchResult_icon_type: 'page'

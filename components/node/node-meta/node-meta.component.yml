@@ -1,0 +1,41 @@
+$schema: 'https://git.drupalcode.org/project/drupal/-/raw/10.1.x/core/modules/sdc/src/metadata.schema.json'
+name: Node Meta
+status: experimental
+version: 1.0.0
+group: Content
+description: 'Rând de metadate pentru un nod — dată (iconiță calendar) și număr de vizualizări (iconiță ochi).'
+props:
+  type: object
+  properties:
+    meta_date:
+      type: ['string', 'null']
+      title: Date
+      description: Date text displayed next to the calendar icon.
+
+    meta_views:
+      type: ['string', 'integer', 'null']
+      title: Views
+      description: Views count displayed next to the eye icon.
+
+    meta_uc:
+      type: array
+      items:
+        type: string
+      title: Utility Classes
+      description: Extra classes applied to the wrapper.
+      default: []
+
+    meta_att:
+      type: Drupal\Core\Template\Attribute
+      title: Attributes
+      description: HTML attributes for the wrapper element.
+      default: null
+
+slots:
+  slot_date:
+    title: Date
+    description: Override for the date block (icon + text).
+
+  slot_views:
+    title: Views
+    description: Override for the views block (icon + count).

@@ -1,0 +1,55 @@
+{#-
+/**
+ * @file
+ * Template for the Auth layout component.
+ *
+ * Props:
+ * - auth_layout_title: (string|null) Centered H1 above the content.
+ * - auth_layout_variant: (string) `single` | `split`. Default: single.
+ *
+ * Utility classes: auth_layout_uc
+ * Attributes: auth_layout_att
+ *
+ * Slots:
+ * - slot_main: Main content (form).
+ * - slot_aside: Secondary content, only rendered when variant is `split`.
+ */
+-#}
+
+{#- Defaults -#}
+{% set auth_layout_variant = auth_layout_variant|default('single') %}
+{% set is_split = auth_layout_variant == 'split' and block('slot_aside') is not empty %}
+
+{#- Create attributes -#}
+{% set auth_layout_att = auth_layout_att ?: create_attribute() %}
+
+{#- Component classes -#}
+{%
+  set auth_layout_classes = [
+    'auth-layout',
+    'auth-layout-' ~ (is_split ? 'split' : 'single'),
+  ]|merge(auth_layout_uc ?: [])
+%}
+
+{#- Render -#}
+<section{{ auth_layout_att.addClass(auth_layout_classes) }}>
+  {%- if auth_layout_title -%}
+    <h1 class="auth-layout__title">{{ auth_layout_title }}</h1>
+  {%- endif -%}
+
+  <div class="auth-layout__body">
+    <div class="auth-layout__main">
+      {%- block slot_main -%}
+        {{- slot_main -}}
+      {%- endblock -%}
+    </div>
+
+    {%- if is_split -%}
+      <div class="auth-layout__aside">
+        {%- block slot_aside -%}
+          {{- slot_aside -}}
+        {%- endblock -%}
+      </div>
+    {%- endif -%}
+  </div>
+</section>

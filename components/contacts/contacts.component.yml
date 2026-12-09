@@ -1,0 +1,45 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/10.1.x/core/modules/sdc/src/metadata.schema.json
+name: Contacts
+status: experimental
+version: 1.0.0
+group: Content
+description: 'Two-column block of contact items, bordered (white) or on a grey background.'
+
+props:
+  type: object
+  properties:
+    contacts_title:
+      type: ['string', 'null']
+      title: Title
+      default: null
+
+    contacts_title_level:
+      type: integer
+      title: Heading level
+      default: 2
+      enum: [2, 3, 4, 5, 6]
+
+    contacts_style:
+      type: string
+      title: Style
+      default: bordered
+      enum: [bordered, grey_background]
+
+    # uc -> utility_classes
+    contacts_uc:
+      type: array
+      items:
+        type: string
+      title: Utility Classes
+      default: []
+
+    # att -> attributes
+    contacts_att:
+      type: Drupal\Core\Template\Attribute
+      title: Attributes
+      default: null
+
+slots:
+  slot_contacts_items:
+    title: Items
+    description: 'Rendered contact-item components.'

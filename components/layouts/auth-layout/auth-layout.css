@@ -1,0 +1,100 @@
+/**
+ * Auth layout component.
+ */
+
+.auth-layout {
+  /* External API */
+  --auth-layout_m-w: 400px;
+  --auth-layout_padding-block: var(--spacing-80);
+  --auth-layout_p-i: var(--spacing-24);
+  --auth-layout_gap: var(--spacing-32);
+  --auth-layout_title-gap: var(--spacing-40);
+  --auth-layout_separator-color: var(--separator-color-subtle);
+  --auth-layout_split-max-width: 880px;
+  --auth-layout_split-gap: var(--spacing-56);
+
+  /* Internal aliases */
+  --_auth-layout_m-w: var(--auth-layout_m-w);
+  --_auth-layout_p-b: var(--auth-layout_padding-block);
+  --_auth-layout_p-i: var(--auth-layout_p-i);
+  --_auth-layout_m-i: var(--auth-layout_m-i, auto);
+  --_auth-layout_gap: var(--auth-layout_gap);
+  --_auth-layout_title-gap: var(--auth-layout_title-gap);
+  --_auth-layout_separator-color: var(--auth-layout_separator-color);
+  --_auth-layout_split-max-width: var(--auth-layout_split-max-width);
+  --_auth-layout_split-gap: var(--auth-layout_split-gap);
+
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--_auth-layout_m-w);
+  padding-block: var(--_auth-layout_p-b);
+  padding-inline: var(--_auth-layout_p-i);
+  margin-inline: var(--_auth-layout_m-i);
+
+  &:has(.auth-layout-single) {
+  }
+}
+
+/* === Title === */
+.auth-layout__title {
+  margin: 0 0 var(--_auth-layout_title-gap);
+  text-align: center;
+  font-family: var(--font-family-primary, sans-serif);
+  font-size: var(--font-size-32);
+  line-height: var(--line-height-40);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-base-default, #121212);
+}
+
+/* === Body === */
+.auth-layout__body {
+  display: flex;
+  margin-inline: auto;
+  gap: var(--_auth-layout_gap);
+}
+
+.auth-layout__main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--_auth-layout_gap);
+  width: 100%;
+}
+
+.auth-layout__aside {
+  display: flex;
+  flex-direction: column;
+  gap: var(--_auth-layout_gap);
+  width: 100%;
+}
+
+/* === Variant: single === */
+.auth-layout-single .auth-layout__body {
+  flex-direction: column;
+}
+
+/* === Variant: split === */
+.auth-layout-split .auth-layout__body {
+  max-width: var(--_auth-layout_split-max-width);
+  flex-direction: column;
+  gap: var(--_auth-layout_gap);
+}
+
+@media (min-width: 768px) {
+  .auth-layout-split .auth-layout__body {
+    flex-direction: row;
+    align-items: stretch;
+    gap: var(--_auth-layout_split-gap);
+  }
+
+  .auth-layout-split .auth-layout__main,
+  .auth-layout-split .auth-layout__aside {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .auth-layout-split .auth-layout__aside {
+    border-inline-start: 1px solid var(--_auth-layout_separator-color);
+    padding-inline-start: var(--_auth-layout_split-gap);
+  }
+}

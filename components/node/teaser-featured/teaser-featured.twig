@@ -1,0 +1,101 @@
+{#-
+/**
+ * @file
+ * Teaser Featured component (node).
+ *
+ * Props:
+ * - teaser_title (string)
+ * - teaser_description (string)
+ * - teaser_image (string|array)
+ * - teaser_date (string)
+ * - teaser_views (string|int)
+ * - teaser_categories (string|array)
+ * - teaser_link (string)
+ * - teaser_uc (array)
+ * - teaser_att (Attribute)
+ *
+ * Slots:
+ * - slot_image
+ * - slot_date
+ * - slot_views
+ * - slot_title
+ * - slot_description
+ * - slot_categories
+ */
+-#}
+
+{% set teaser_title = teaser_title|default(null) %}
+{% set teaser_description = teaser_description|default(null) %}
+{% set teaser_image = teaser_image|default(null) %}
+{% set teaser_date = teaser_date|default(null) %}
+{% set teaser_views = teaser_views|default(null) %}
+{% set teaser_categories = teaser_categories|default(null) %}
+{% set teaser_link = teaser_link|default(null) %}
+
+{% set teaser_att = teaser_att ?: create_attribute() %}
+
+{% set teaser_has_image = teaser_image|render|trim is not empty %}
+
+{% set teaser_classes = [
+  'c--teaser-featured',
+  teaser_has_image ? '' : 'c--teaser-featured-no-image',
+]|merge(teaser_uc ?: []) %}
+
+<article {{ teaser_att.addClass(teaser_classes) }}>
+  {{- title_prefix -}}
+  {{- title_suffix -}}
+
+  {% block slot_image %}
+    {% if teaser_has_image %}
+      <div class="teaser-featured-image">
+        {{- teaser_image -}}
+      </div>
+    {% endif %}
+  {% endblock %}
+
+  <div class="teaser-featured-content">
+    {% include 'mud_egov:node-meta' with {
+      meta_date: teaser_date,
+      meta_views: teaser_views,
+    } only %}
+
+    {% block slot_title %}
+      {%- if teaser_title -%}
+        {% set title_content %}
+          {%- if teaser_link -%}
+            <a class="teaser-featured-link stretched-link" href="{{ teaser_link }}">
+              {{- teaser_title -}}
+            </a>
+          {%- else -%}
+            {{- teaser_title -}}
+          {%- endif -%}
+        {% endset %}
+
+        {% embed 'mud_egov:heading' with {
+          heading_level: 2,
+          heading_uc: ['teaser-featured-title'],
+        } %}
+          {% block slot_content %}
+            {{- title_content -}}
+          {% endblock %}
+        {% endembed %}
+      {%- endif -%}
+    {% endblock %}
+
+    {% block slot_description %}
+      {%- if teaser_description -%}
+        <div class="teaser-featured-description">
+          {{- teaser_description -}}
+        </div>
+      {%- endif -%}
+    {% endblock %}
+
+    {% block slot_categories %}
+      {%- if teaser_categories -%}
+        <div class="teaser-featured-categories">
+          {{- teaser_categories -}}
+        </div>
+      {%- endif -%}
+    {% endblock %}
+  </div>
+</article>

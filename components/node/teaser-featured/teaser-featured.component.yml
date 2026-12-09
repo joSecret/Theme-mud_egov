@@ -1,0 +1,82 @@
+$schema: 'https://git.drupalcode.org/project/drupal/-/raw/10.1.x/core/modules/sdc/src/metadata.schema.json'
+name: Teaser Featured
+status: experimental
+version: 1.0.0
+group: Content
+description: 'Variantă extinsă pentru știrea principală. Include imagine, dată, titlu și descriere scurtă. Se folosește pentru a evidenția articolul cel mai recent sau cel mai important dintr-o listă.'
+props:
+  type: object
+  properties:
+    teaser_title:
+      type: ['string', 'null']
+      title: Title
+      description: The title of the teaser.
+
+    teaser_description:
+      type: ['string', 'null']
+      title: Description
+      description: The description text for the teaser.
+
+    teaser_image:
+      type: ['string', 'array', 'null']
+      title: Image
+      description: Image render array or markup for the teaser.
+
+    teaser_date:
+      type: ['string', 'null']
+      title: Date
+      description: Date to display above the title.
+
+    teaser_views:
+      type: ['string', 'integer', 'null']
+      title: Views
+      description: Number of times the node has been viewed.
+
+    teaser_categories:
+      type: ['string', 'array', 'null']
+      title: Categories
+      description: Categories list (render array or markup).
+
+    teaser_link:
+      type: ['string', 'null']
+      title: Link URL
+      description: URL for the stretched link wrapping the teaser.
+
+    teaser_uc:
+      type: array
+      items:
+        type: string
+      title: Teaser Utility Classes
+      description: Extra classes to add to the teaser component.
+      default: []
+
+    teaser_att:
+      type: Drupal\Core\Template\Attribute
+      title: Attributes
+      description: HTML attributes for the teaser wrapper.
+      default: null
+
+slots:
+  slot_image:
+    title: Image
+    description: Image area (top).
+
+  slot_date:
+    title: Date
+    description: Date shown above the title.
+
+  slot_views:
+    title: Views
+    description: Views counter shown next to the date.
+
+  slot_title:
+    title: Title
+    description: Title of the teaser.
+
+  slot_description:
+    title: Description
+    description: Description text.
+
+  slot_categories:
+    title: Categories
+    description: Categories area (bottom of content column).

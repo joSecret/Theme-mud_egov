@@ -1,0 +1,31 @@
+$schema: 'https://git.drupalcode.org/project/drupal/-/raw/10.1.x/core/modules/sdc/src/metadata.schema.json'
+name: News Frontpage
+status: experimental
+version: 1.0.0
+group: Content
+description: 'Layout 2-coloane pentru pagina de știri: un teaser evidențiat pe stânga și o listă verticală de teasers compacte pe dreapta. Pe mobil se stivuiește într-o singură coloană, cu evidențiatul deasupra.'
+props:
+  type: object
+  properties:
+    news_uc:
+      type: array
+      items:
+        type: string
+      title: Utility Classes
+      description: Extra classes to add to the wrapper.
+      default: []
+
+    news_att:
+      type: Drupal\Core\Template\Attribute
+      title: Attributes
+      description: HTML attributes for the wrapper.
+      default: null
+
+slots:
+  slot_featured:
+    title: Featured
+    description: Teaser evidențiat (stânga pe desktop, sus pe mobil).
+
+  slot_list:
+    title: List
+    description: Lista de teasers compacte (dreapta pe desktop, dedesubt pe mobil).

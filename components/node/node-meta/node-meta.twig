@@ -1,0 +1,49 @@
+{#-
+/**
+ * @file
+ * Node Meta component.
+ *
+ * Props:
+ * - meta_date (string|null)
+ * - meta_views (string|int|null)
+ * - meta_uc (array)
+ * - meta_att (Attribute)
+ *
+ * Slots:
+ * - slot_date
+ * - slot_views
+ */
+-#}
+
+{% set meta_date = meta_date|default(null) %}
+{% set meta_views = meta_views|default(null) %}
+
+{% set meta_att = meta_att ?: create_attribute() %}
+
+{% set meta_classes = ['c--node-meta']|merge(meta_uc ?: []) %}
+
+{%- if meta_date or meta_views or slot_date is defined or slot_views is defined -%}
+  <div {{ meta_att.addClass(meta_classes) }}>
+    {% block slot_date %}
+      {%- if meta_date -%}
+        <div class="node-meta-date">
+          <svg class="node-meta-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M5.25 1.07275C5.66421 1.07275 6 1.40854 6 1.82275V2.44775H10V1.82275C10 1.40854 10.3358 1.07275 10.75 1.07275C11.1642 1.07275 11.5 1.40854 11.5 1.82275V2.44775H12.125C13.2986 2.44775 14.25 3.39915 14.25 4.57275V12.1353C14.25 13.3089 13.2986 14.2603 12.125 14.2603H3.875C2.70139 14.2603 1.75 13.3089 1.75 12.1353V4.57275C1.75 3.39915 2.70139 2.44775 3.875 2.44775H4.5V1.82275C4.5 1.40854 4.83579 1.07275 5.25 1.07275ZM3.875 3.94775C3.52982 3.94775 3.25 4.22758 3.25 4.57275V5.88525H12.75V4.57275C12.75 4.22758 12.4702 3.94775 12.125 3.94775H3.875ZM12.75 7.38525H3.25V12.1353C3.25 12.4804 3.52982 12.7603 3.875 12.7603H12.125C12.4702 12.7603 12.75 12.4804 12.75 12.1353V7.38525Z" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor"/>
+          </svg>
+          {{- meta_date -}}
+        </div>
+      {%- endif -%}
+    {% endblock %}
+
+    {% block slot_views %}
+      {%- if meta_views -%}
+        <div class="node-meta-views">
+          <svg class="node-meta-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M7.99991 3.9334C5.88774 3.93341 3.70786 5.14332 2.18385 7.70347C2.07518 7.88602 2.07518 8.11418 2.18385 8.29673C3.70785 10.8569 5.88773 12.0667 7.9999 12.0667C10.1121 12.0667 12.2919 10.8568 13.816 8.29666C13.9246 8.11411 13.9246 7.88595 13.816 7.7034C12.292 5.14325 10.1121 3.93338 7.99991 3.9334ZM7.9999 2.7334C10.6069 2.73338 13.1462 4.23223 14.8471 7.08958C15.1809 7.65038 15.1809 8.34968 14.8471 8.91048C13.1462 11.7678 10.6069 13.2667 7.99991 13.2667C5.39292 13.2668 2.85365 11.7679 1.15272 8.91055C0.818887 8.34976 0.818887 7.65045 1.15271 7.08966C2.85365 4.2323 5.39291 2.73342 7.9999 2.7334ZM7.9999 6.60006C7.22671 6.60006 6.5999 7.22687 6.5999 8.00006C6.5999 8.77326 7.22671 9.40007 7.9999 9.40007C8.7731 9.40007 9.3999 8.77326 9.3999 8.00006C9.3999 7.22687 8.7731 6.60006 7.9999 6.60006ZM5.3999 8.00006C5.3999 6.56412 6.56396 5.40006 7.9999 5.40006C9.43584 5.40006 10.5999 6.56412 10.5999 8.00006C10.5999 9.43601 9.43584 10.6001 7.9999 10.6001C6.56396 10.6001 5.3999 9.43601 5.3999 8.00006Z" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor"/>
+          </svg>
+          {{- meta_views -}}
+        </div>
+      {%- endif -%}
+    {% endblock %}
+  </div>
+{%- endif -%}

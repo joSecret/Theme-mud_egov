@@ -1,0 +1,76 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/10.1.x/core/modules/sdc/src/metadata.schema.json
+name: Search Result
+status: experimental
+version: 1.0.0
+group: Content
+description: 'Single search result item rendered on the search results page.'
+
+props:
+  type: object
+  properties:
+    searchResult_url:
+      type: ['string', 'null']
+      title: URL
+      description: Link target for the result title.
+      default: null
+
+    searchResult_title:
+      type: ['string', 'null']
+      title: Title
+      description: Result title text.
+      default: null
+
+    searchResult_snippet:
+      type: ['string', 'null']
+      title: Snippet
+      description: Short preview of the result body (not used on user searches).
+      default: null
+
+    searchResult_info:
+      type: ['string', 'null']
+      title: Info
+      description: Pre-rendered meta string (type, author, date, comments).
+      default: null
+
+    searchResult_plugin_id:
+      type: ['string', 'null']
+      title: Plugin ID
+      description: Machine name of the search plugin (e.g. node_search, user_search).
+      default: null
+
+    searchResult_icon_type:
+      type: ['string', 'null']
+      title: Icon type
+      description: 'Content bundle machine name used to pick the icon tile color/shape (activitati | default_page | page | document | galerie_foto_video | publication).'
+      default: null
+
+    searchResult_uc:
+      type: array
+      items:
+        type: string
+      title: Utility classes
+      default: []
+
+    searchResult_att:
+      type: Drupal\Core\Template\Attribute
+      title: Attributes
+      default: null
+      description: HTML attributes for the wrapper.
+
+    searchResult_title_att:
+      type: Drupal\Core\Template\Attribute
+      title: Title attributes
+      default: null
+
+    searchResult_content_att:
+      type: Drupal\Core\Template\Attribute
+      title: Snippet attributes
+      default: null
+
+slots:
+  title_prefix:
+    title: Title prefix
+    description: Render-array populated by modules, printed before the title.
+  title_suffix:
+    title: Title suffix
+    description: Render-array populated by modules, printed after the title.

@@ -13,6 +13,7 @@ Tema are trei niveluri de variabile. Fiecare nivel citește doar din cel de dede
 
 - Schimbarea unui token schimbă toate componentele.
 - Doar paleta (`--palette-*` în `palette.css`) și umbrele (`--drop-shadow-*`) au valori brute. Celelalte tokenuri citesc din paletă: `--color-background-brand-default: var(--palette-blue-sky-600);`.
+- Lista completă, cu valori: [tokeni.md](tokeni.md) (generată). Folosește numai tokenuri de acolo; dacă îți lipsește unul, întreabă.
 - Familii: `--palette-*`, `--color-*` (background, text, icon, border, pe roluri: base, brand, positive, warning, danger, disabled), `--font-family-*`, `--font-weight-*`, `--font-size-*`, `--line-height-*`, `--spacing-*`, `--border-radius-*`, `--border-width-*`, `--screen-width-*`, `--focus-ring-*`, `--drop-shadow-*`.
 - O componentă nu citește direct paleta.
 
@@ -21,6 +22,7 @@ Tema are trei niveluri de variabile. Fiecare nivel citește doar din cel de dede
 - Numele vin din MUD și nu se schimbă: `--<componentă>-<parte>-<proprietate>-<variantă/mărime>`, de ex. `--badge-background-brand`, `--badge-size-lg`.
 - Valorile vin din tokenuri. Când există un token cu aceeași valoare, se folosește tokenul (`mud/defaults-use-tokens` verifică).
 - Stau pe `:root`, grupate pe categorii (`actions`, `links`, `navigation`, `forms`, `feedback`, `content`, `data`).
+- **Componentă nouă:** dacă are nevoie de default-uri, le adaugi în fișierul de categorie potrivit din `css/defaults/`, cu aceeași logică de nume ca cele din MUD (cuvinte întregi, despărțite cu `-`): `--progress-bar-track-height-sm`, `--progress-bar-fill-background-brand`. La nivelul 2 mărimea implicită se scrie `-md` (`--badge-size-md`), iar varianta de bază `-default` (`--badge-background-default`). Doar în numele interne (nivelul 3) `md` nu se scrie.
 - Variabilele pe care nu le folosește nicio componentă sunt marcate `/* nefolosit */` (`npm run audit -- --mark`).
 
 ## Nivelul 3: variabilele componentei (`<nume>.css`)
@@ -46,12 +48,13 @@ Override dintr-un site, fără să atingi fișierele temei:
 ## Numele
 
 ```
---_<prefix>_<variantă>_<mărime>_<proprietate>_<stare>
+--_<prefix>_<element>_<variantă>_<mărime>_<proprietate>_<stare>
 ```
 
 | Segment | Ce e | Exemple |
 |---|---|---|
-| `<prefix>` | numele componentei sau o prescurtare, unică în temă, declarată ca `css_prefix` în `<nume>.md`. Un element intern se scrie cu cratimă după prefix | `badge`, `btn`, `svc-btn`, `btn-mix`, `zoom-btn` |
+| `<prefix>` | numele componentei sau o prescurtare, unică în temă, declarată ca `css_prefix` în `<nume>.md` | `badge`, `btn`, `svc-btn`, `progress-bar` |
+| `<element>` | opțional: elementul intern căruia îi aparține valoarea, ca segment separat cu `_` (nu cu cratimă lipit de prefix) | `fill`, `track`, `label`, `badge` |
 | `<variantă>` | opțional: culoarea sau aspectul | `brand`, `danger`, `outline` |
 | `<mărime>` | opțional: `xs`, `sm`, `lg`, `xl` (`md` e implicit și nu se scrie) | `lg` |
 | `<proprietate>` | prescurtarea proprietății CSS, din `tools/stylelint/abbreviations.json` | `bg`, `c`, `f-s`, `b-r`, `p-i` |
@@ -62,7 +65,9 @@ Override dintr-un site, fără să atingi fișierele temei:
 - Numele public e același, fără `_` la început: `--_badge_lg_f-s` ↔ `--badge_lg_f-s`.
 - O prescurtare nouă se adaugă întâi în `abbreviations.json`.
 
-Exemple: `--_badge_bg`, `--_badge_lg_f-s`, `--_btn_brand_bg_h`, `--_svc-btn_badge_o`.
+Exemple: `--_badge_bg`, `--_badge_lg_f-s`, `--_btn_brand_bg_h`, `--_svc-btn_badge_o`, `--_progress-bar_fill_brand_bg`.
+
+Greșit: `--_progress-bar-fill_bg` (elementul lipit de prefix cu cratimă). Corect: `--_progress-bar_fill_bg`. Stylelint (`mud/private-vars`) cere ca numele să înceapă exact cu `--_<prefix>_`.
 
 ## Prescurtări uzuale
 

@@ -46,7 +46,13 @@ Reguli:
 - `<prefix>_uc` se adaugă la final cu `merge`.
 - Valorile implicite ale props-urilor se pun cu `|default(...)`, la fel ca în `.component.yml`.
 - Fiecare slot are un `{% block %}` cu același nume.
-- Atributele ARIA se pun prin `setAttribute()` pe `<prefix>_att`.
+- Atributele ARIA se pun prin `setAttribute()` pe `<prefix>_att` când aparțin rădăcinii. Când aparțin unui element interior (de ex. `<progress>`, `<input>`), creezi pentru el un al doilea obiect cu `create_attribute()`:
+
+  ```twig
+  {% set progress_bar_track_att = create_attribute({ class: ['progress-bar__track'], max: progress_bar_max }) %}
+  <progress{{ progress_bar_track_att.setAttribute('aria-labelledby', label_id) }}></progress>
+  ```
+- Un ID unic (pentru `aria-labelledby`, `aria-controls`, `for`) se generează cu `|clean_unique_id`: `{% set label_id = 'progress-bar-label'|clean_unique_id %}`.
 - HTML semantic: `<button>` pentru acțiuni, `<a>` pentru navigare, `<details>`/`<dialog>` unde se potrivesc.
 - Textele vizibile se traduc cu `|t` (`{{ 'Close'|t }}`).
 

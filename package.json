@@ -11,7 +11,8 @@
     "lint:css": "stylelint \"components/**/*.css\" \"css/**/*.css\"",
     "audit": "node tools/audit/audit.js",
     "audit:check": "node tools/audit/audit.js --check",
-    "docs:componente": "node tools/docs/componente.js"
+    "docs:componente": "node tools/docs/componente.js",
+    "docs:tokeni": "node tools/docs/tokeni.js"
   },
   "devDependencies": {
     "stylelint": "^17.16.0",

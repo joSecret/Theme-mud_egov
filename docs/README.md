@@ -13,6 +13,7 @@ Tema de bază Drupal 11 (Single Directory Components) pentru site-urile Guvernul
 7. [accesibilitate.md](accesibilitate.md): cerințele WCAG 2.1 AA
 8. [versiuni.md](versiuni.md): versiuni, PR-uri, lint și audit
 9. [componente.md](componente.md): lista componentelor existente (generată)
+10. [tokeni.md](tokeni.md): lista tokenurilor, cu valori (generată)
 
 ## Reguli de bază
 
@@ -34,4 +35,4 @@ Dacă documentația nu acoperă un caz, nu inventa o regulă nouă: întreabă �
 
 ## Unde e documentația
 
-`docs/` există doar în repo: nu ajunge în pachetul Composer (`export-ignore` în `.gitattributes`). `CLAUDE.md` trimite aici. `componente.md` se regenerează cu `npm run docs:componente`; celelalte fișiere se scriu de mână.
+`docs/` există doar în repo: nu ajunge în pachetul Composer (`export-ignore` în `.gitattributes`). `CLAUDE.md` trimite aici. `componente.md` și `tokeni.md` se regenerează cu `npm run docs:componente` și `npm run docs:tokeni`; celelalte fișiere se scriu de mână.

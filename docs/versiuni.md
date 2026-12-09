@@ -31,6 +31,7 @@
 | `npm run audit -- --update` | rescrie baseline-ul după ce ai redus abaterile (în același commit) |
 | `npm run audit -- --mark` | marchează cu `/* nefolosit */` variabilele de nivel 2 nefolosite |
 | `npm run docs:componente` | regenerează `docs/componente.md` |
+| `npm run docs:tokeni` | regenerează `docs/tokeni.md` |
 
 `tools/audit/external-usage.json` listează componentele apelate din modulul `mud_core` (repo-ul `mud-modules`), ca auditul să nu le considere nefolosite.
 

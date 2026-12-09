@@ -1,7 +1,7 @@
 $schema: https://git.drupalcode.org/project/drupal/-/raw/10.1.x/core/modules/sdc/src/metadata.schema.json
 name: Layout Full node
 status: experimental
-version: 1.0.0
+version: 1.0.1
 group: Layout
 description: 'Full node layout component for displaying a node in full view mode.'
 

@@ -115,8 +115,24 @@
     }
   }
 
-  & details {
-    &[open] {
+  /* Săgeata: în submeniuri arată spre dreapta (panoul se deschide lateral).
+     Se setează pe summary, ca un submeniu închis să nu moștenească rotația părintelui deschis. */
+  details {
+    & > summary {
+      --_menu-details_item_icon_tr: var(--menu-details_sub_item_icon_tr, -90deg);
+    }
+
+    &[open] > summary {
+      --_menu-details_item_icon_tr: var(--menu-details_sub_item_icon_tr_s, -270deg);
+    }
+  }
+
+  .menu-details_level_0 > details {
+    & > summary {
+      --_menu-details_item_icon_tr: var(--menu-details_item_icon_tr, 0deg);
+    }
+
+    &[open] > summary {
       --_menu-details_item_icon_tr: var(--menu-details_item_icon_tr_s, -180deg);
     }
   }
@@ -148,14 +164,7 @@
       }
 
       &[open]::details-content {
-        @supports (interpolate-size: allow-keywords) {
-          height: auto;
-        }
-
-        @supports not (interpolate-size: allow-keywords) {
-          height: 300px;
-          overflow-y: auto;
-        }
+        height: auto;
       }
     }
   }

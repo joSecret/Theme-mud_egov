@@ -1,7 +1,7 @@
 ---
 title: Section main with sidebar
 group: Drupal
-version: 1.1.0
+version: 1.1.1
 css_prefix: sms
 ---
 
@@ -29,7 +29,8 @@ Goale implicit. Prefix: `--sms_`.
 | Variabilă | Implicit | Descriere |
 |---|---|---|
 | `--sms_p-b`, `--sms_p-i` | `--spacing-32`, `--spacing-0` | Padding-ul secțiunii. |
-| `--sms_w_g-t-c` | `1fr` / `1fr 348px` / `352px 1fr` | Coloanele grilei. |
+| `--sms_w_g-t-c` | `1fr` / `1fr 348px` / `--sms_left_w 1fr` | Coloanele grilei. |
+| `--sms_left_w` | `clamp(280px, 25vw, 348px)` | Lățimea barei stângi. |
 | `--sms_w_col_gap`, `--sms_w_row_gap` | `clamp(24px, 4vw, 74px)`, `--spacing-20` | Spațiile dintre coloane și rânduri. |
 | `--sms_left_d` | `none` / `block` | Afișarea barei stângi. |
 | `--sms_left_b-w`, `--sms_left_b-c`, `--sms_left_b-r` | `--border-width-1`, `--color-border-base-default`, `--border-radius-16` | Bordura barei stângi. |

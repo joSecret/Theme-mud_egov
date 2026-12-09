@@ -124,7 +124,6 @@
     "prop-uc": 1,
     "prop-att": 1,
     "unused": 1,
-    "mud/no-unknown-var": 7,
     "mud/defaults-use-tokens": 2,
     "mud/reduced-motion": 1,
     "css-style": 10
@@ -185,7 +184,6 @@
     "prop-uc": 1,
     "prop-att": 1,
     "unused": 1,
-    "mud/no-unknown-var": 5,
     "css-style": 3
   },
   "mud_egov:notification": {},

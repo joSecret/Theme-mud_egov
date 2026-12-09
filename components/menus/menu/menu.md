@@ -1,7 +1,7 @@
 ---
 title: Menu
 group: Navigation
-version: 1.1.0
+version: 1.2.0
 css_prefix: menu
 ---
 
@@ -53,6 +53,16 @@ Goale implicit; se setează într-un context anume (nivelul 3 de suprascriere).
 | `--menu_link_bg` (`_h`, `_a`, `_s`) | fundalul legăturii, pe aceleași stări |
 | `--menu_link_d`, `--menu_link_t-d`, `--menu_link_b-r`, `--menu_link_p-b`, `--menu_link_p-i` | afișare, subliniere, rotunjire și padding ale legăturii |
 | `--menu_link_trail_bg`, `--menu_link_trail_b-c`, `--menu_link_trail_c` | doar în `.sidebar-menu`: fundal, bordură și culoare pentru legătura din traseul activ |
+| `--menu_sub_f-s`, `--menu_sub_p-b`, `--menu_sub_p-i` | doar în `.sidebar-menu`: font și padding în submeniu (14px, 8px, indentat cu 16px) |
+| `--menu_nolink_c` | culoarea unui item fără link (`<nolink>`) |
+| `--menu_tag_gap` | spațiul dintre item și tagul de lângă el |
+
+## Linkuri, itemi fără link și taguri
+
+- Un item cu URL `<nolink>` e randat ca `span`, nu ca link gol.
+- `target` și `rel` din atributele linkului (de ex. din modulul Menu Link Attributes) trec pe `<a>`.
+- Atributul `tag` al linkului (sau `item.tag`) afișează componenta `tag` (`strong`) lângă item, de ex. „Nou”.
+- `data-drupal-link-system-path` se păstrează, deci clasa `is-active` se pune în continuare.
 
 ## Accessibility
 

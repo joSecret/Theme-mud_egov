@@ -1,7 +1,7 @@
 ---
 title: Navbar
 group: Navigation
-version: 1.1.0
+version: 1.1.1
 css_prefix: navbar
 ---
 
@@ -45,6 +45,7 @@ Goale implicit; se setează într-un context anume (nivelul 3 de suprascriere).
 | `--navbar_additional_*`, `--navbar_header_*`, `--navbar_search_p`, `--navbar_menu_p-b` | spațieri ale regiunilor suplimentare, header, căutare și meniu pe rând propriu |
 | `--navbar_trn` | tranziția panoului |
 | `--navbar_border_b-c` | culoarea bordurii claselor `.border_b` și `.border_b-e` |
+| `--navbar_search_w` | lățimea căutării rotunde din bară pe desktop (implicit 112px) |
 
 ## Accessibility
 

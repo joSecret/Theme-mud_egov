@@ -7,7 +7,8 @@
   --_teaser_bg_h: var(--teaser_bg_h, var(--color-background-brand-secondary));
   --_teaser_trn: var(--teaser_trn, 0.2s ease);
   --_teaser_gap: var(--teaser_gap, var(--spacing-0));
-  --_teaser_g-t-c: var(--teaser_g-t-c, minmax(0, 308px) minmax(0, 1fr));
+  --_teaser_g-t-c: var(--teaser_g-t-c, 1fr);
+  --_teaser_lg_g-t-c: var(--teaser_lg_g-t-c, minmax(0, 308px) minmax(0, 1fr));
   --_teaser_no-image_g-t-c: var(--teaser_no-image_g-t-c, 1fr);
 
   --_teaser_content_p-b: var(--teaser_content_p-b, var(--spacing-20));
@@ -70,12 +71,16 @@
     padding-inline: var(--_teaser_content_p-i);
   }
 
-  .teaser-date {
+  /* Data și vizualizările vin din node-meta; teaserul le dă mărimea lui. */
+  .c--node-meta {
+    /* stylelint-disable mud/private-vars -- override de context pentru node-meta din teaser */
+    --node-meta_f-s: var(--_teaser_date_f-s);
+    --node-meta_l-h: var(--_teaser_date_l-h);
+    --node-meta_f-w: var(--_teaser_date_f-w);
+    --node-meta_c: var(--_teaser_date_c);
+    /* stylelint-enable mud/private-vars */
+
     font-family: var(--_teaser_date_f-f);
-    font-size: var(--_teaser_date_f-s);
-    font-weight: var(--_teaser_date_f-w);
-    line-height: var(--_teaser_date_l-h);
-    color: var(--_teaser_date_c);
     margin-block: var(--_teaser_date_m-b);
   }
 
@@ -106,6 +111,15 @@
     font-weight: var(--_teaser_description_f-w);
     color: var(--_teaser_description_c);
     flex-grow: 1;
+  }
+
+  /* Pe lat: imaginea în stânga, conținutul în dreapta; pe îngust una sub alta. */
+  @container (700px < width) {
+    --_teaser_g-t-c: var(--teaser_g-t-c, var(--_teaser_lg_g-t-c));
+
+    &.c--teaser-no-image {
+      --_teaser_g-t-c: var(--_teaser_no-image_g-t-c);
+    }
   }
 }
 

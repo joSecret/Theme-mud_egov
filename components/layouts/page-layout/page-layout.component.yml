@@ -1,7 +1,7 @@
 $schema: https://git.drupalcode.org/project/drupal/-/raw/10.1.x/core/modules/sdc/src/metadata.schema.json
 name: Page layout
 status: stable
-version: 1.1.0
+version: 1.1.1
 group: Layout
 description: 'Structura paginii pe toată înălțimea ferestrei: antet, zonă principală și subsol, plus regiunea fixă de jos pentru notificări.'
 

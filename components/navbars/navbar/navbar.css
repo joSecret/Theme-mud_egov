@@ -93,7 +93,15 @@
   }
 
   .nav_search {
+    --_navbar_search_w: var(--navbar_search_w, 112px);
+
     padding-inline: 0;
+
+    /* Căutarea rotundă din bară are lățimea fixă pe desktop. */
+    .c--form:has(.c--search-input-circular) {
+      /* stylelint-disable-next-line mud/private-vars -- override de context pentru formularul din bară */
+      --form_desktop_w: var(--_navbar_search_w);
+    }
   }
 
   .nav_additional {

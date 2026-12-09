@@ -12,6 +12,7 @@
   --_sms_w_col_gap: var(--sms_w_col_gap, clamp(24px, 4vw, 74px));
   --_sms_w_row_gap: var(--sms_w_row_gap, var(--spacing-20));
   --_sms_left_d: var(--sms_left_d, none);
+  --_sms_left_w: var(--sms_left_w, clamp(280px, 25vw, 348px));
 
   display: grid;
   grid-template-columns: var(--_sms_w_g-t-c);
@@ -23,7 +24,7 @@
     --_sms_left_d: var(--sms_left_d, block);
 
     &:has(.c--sms_sidebar_left:not(:empty)) {
-      --_sms_w_g-t-c: var(--sms_w_g-t-c, 352px 1fr);
+      --_sms_w_g-t-c: var(--sms_w_g-t-c, var(--_sms_left_w) 1fr);
     }
   }
 }

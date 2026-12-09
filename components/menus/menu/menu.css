@@ -39,6 +39,12 @@
   --_menu_link_bg_a: var(--menu_link_bg_a, transparent);
   --_menu_link_bg_s: var(--menu_link_bg_s, transparent);
 
+  /* Item fără link (<nolink>) */
+  --_menu_nolink_c: var(--menu_nolink_c, var(--color-text-base-secondary));
+
+  /* Tag lângă item */
+  --_menu_tag_gap: var(--menu_tag_gap, var(--spacing-16));
+
   display: var(--_menu_d);
   flex-direction: var(--_menu_f-d);
   gap: var(--_menu_gap);
@@ -63,6 +69,21 @@
     color: var(--_menu_item_c);
     background: var(--_menu_item_bg);
     border-radius: var(--_menu_item_b-r);
+
+    &:has(> .tag) {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--_menu_tag_gap);
+    }
+  }
+
+  span.is-item {
+    display: var(--_menu_link_d);
+    color: var(--_menu_nolink_c);
+    border-radius: var(--_menu_link_b-r);
+    padding-block: var(--_menu_link_p-b);
+    padding-inline: var(--_menu_link_p-i);
   }
 
   a {
@@ -109,11 +130,32 @@
   --_menu_link_trail_b-c: var(--menu_link_trail_b-c, var(--color-text-brand-default));
   --_menu_link_trail_c: var(--menu_link_trail_c, var(--color-text-brand-default));
 
+  /* Submeniu: mai mic și indentat. */
+  --_menu_sub_f-s: var(--menu_sub_f-s, var(--font-size-14));
+  --_menu_sub_p-b: var(--menu_sub_p-b, var(--spacing-8));
+  --_menu_sub_p-i: var(--menu_sub_p-i, calc(var(--spacing-24) + var(--spacing-16)) var(--spacing-16));
+
   .is-link_active-trail {
     --_menu_link_c: var(--_menu_link_trail_c);
     --_menu_link_c_s: var(--_menu_link_trail_c);
 
     background: var(--_menu_link_trail_bg);
     border-inline-start: 3px solid var(--_menu_link_trail_b-c);
+  }
+
+  ul {
+    --_menu_link_p-b: var(--menu_link_p-b, var(--_menu_sub_p-b));
+    --_menu_link_p-i: var(--menu_link_p-i, var(--_menu_sub_p-i));
+    --_menu_link_trail_c: var(--menu_link_trail_c, var(--color-text-base-secondary));
+
+    font-size: var(--_menu_sub_f-s);
+
+    /* În submeniu doar pagina curentă e colorată; ramura activă rămâne simplă. */
+    .is-link_active-trail {
+      --_menu_link_c_s: var(--menu_link_c_s, var(--color-text-brand-default));
+
+      background: transparent;
+      border-inline-start: 0;
+    }
   }
 }

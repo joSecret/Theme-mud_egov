@@ -58,6 +58,18 @@
 
 .footer--region-footer {
   --_footer_nav_gap: var(--footer_nav_gap, var(--spacing-48) var(--spacing-24));
+  --_footer_label_f-s: var(--footer_label_f-s, var(--font-size-18));
+  --_footer_label_l-h: var(--footer_label_l-h, var(--line-height-28));
+  --_footer_label_m-b: var(--footer_label_m-b, var(--spacing-16));
+
+  /* stylelint-disable-next-line mud/private-vars -- itemii fără link din meniurile footerului sunt gri */
+  --menu_nolink_c: var(--color-text-base-secondary);
+
+  .block-label {
+    font-size: var(--_footer_label_f-s);
+    line-height: var(--_footer_label_l-h);
+    margin-block-end: var(--_footer_label_m-b);
+  }
 
   &:has(nav:nth-child(2)) {
     display: grid;
@@ -99,8 +111,11 @@
   --_footer_bottom_gap: var(--footer_bottom_gap, var(--spacing-20));
   --_footer_bottom_p-b: var(--footer_bottom_p-b, var(--spacing-12));
 
-  /* stylelint-disable-next-line mud/private-vars -- override de context pentru meniul din footer */
+  /* stylelint-disable mud/private-vars -- override de context pentru meniul din footer */
   --menu_link_c: var(--footer-dark-container-link-color);
+  --menu_link_t-d: underline;
+  --menu_gap: var(--spacing-6) var(--spacing-16);
+  /* stylelint-enable mud/private-vars */
 
   > .wrapper {
     display: flex;
@@ -108,6 +123,11 @@
     row-gap: var(--_footer_bottom_gap);
     justify-content: space-between;
     padding-block: var(--_footer_bottom_p-b);
+  }
+
+  @container body (width <= 550px) {
+    /* stylelint-disable-next-line mud/private-vars -- meniul de jos trece pe coloană pe ecran îngust */
+    --menu_f-d: column;
   }
 
   @container body (992px < width) {

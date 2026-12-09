@@ -1,7 +1,7 @@
 $schema: https://git.drupalcode.org/project/drupal/-/raw/10.1.x/core/modules/sdc/src/metadata.schema.json
 name: Menu
 status: stable
-version: 1.1.0
+version: 1.2.0
 group: Navigation
 description: 'Listă de legături de navigare, orizontală sau verticală, construită din arborele de meniu Drupal (items cu title, url, in_active_trail, below).'
 

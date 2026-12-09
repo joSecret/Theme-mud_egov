@@ -8,6 +8,7 @@
  * - teaser_description (string)
  * - teaser_image (string|array)
  * - teaser_date (string)
+ * - teaser_views (string|int) — numărul de vizualizări, afișat lângă dată
  * - teaser_categories (string|array)
  * - teaser_link (string)
  * - teaser_uc (array)
@@ -27,6 +28,7 @@
 {% set teaser_description = teaser_description|default(null) %}
 {% set teaser_image = teaser_image|default(null) %}
 {% set teaser_date = teaser_date|default(null) %}
+{% set teaser_views = teaser_views|default(null) %}
 {% set teaser_categories = teaser_categories|default(null) %}
 {% set teaser_link = teaser_link|default(null) %}
 
@@ -56,11 +58,10 @@
 
   <div class="teaser-content">
     {% block slot_date %}
-      {%- if teaser_date -%}
-        <div class="teaser-date">
-          {{- teaser_date -}}
-        </div>
-      {%- endif -%}
+      {% include 'mud_egov:node-meta' with {
+        meta_date: teaser_date,
+        meta_views: teaser_views,
+      } only %}
     {% endblock %}
 
     {% block slot_title %}

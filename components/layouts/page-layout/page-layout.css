@@ -21,9 +21,10 @@
   position: fixed;
   padding-block: var(--_page-layout_bottom-fixed_p-b);
   padding-inline: var(--_page-layout_bottom-fixed_p-i);
-  bottom: 0;
-  right: 0;
+  inset-block-end: var(--_page-layout_bottom-fixed_gap);
+  inset-inline-end: var(--_page-layout_bottom-fixed_gap);
   width: var(--_page-layout_bottom-fixed_w);
+  max-width: calc(100vw - 2 * var(--_page-layout_bottom-fixed_gap));
 
   .notification + .notification {
     margin-block-start: var(--_page-layout_bottom-fixed_gap);

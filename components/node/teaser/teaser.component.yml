@@ -1,7 +1,7 @@
 $schema: 'https://git.drupalcode.org/project/drupal/-/raw/10.1.x/core/modules/sdc/src/metadata.schema.json'
 name: Teaser
 status: stable
-version: 1.1.0
+version: 1.2.0
 group: Content
 description: 'Teaser component with side-by-side layout: image on the left, content on the right (date, title, description, categories).'
 props:
@@ -29,6 +29,12 @@ props:
       type: ['string', 'null']
       title: Date
       description: Date to display above the title.
+      default: null
+
+    teaser_views:
+      type: ['string', 'integer', 'null']
+      title: Views
+      description: Number of times the node has been viewed (shown next to the date, through node-meta).
       default: null
 
     teaser_categories:

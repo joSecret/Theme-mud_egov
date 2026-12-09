@@ -60,13 +60,41 @@
 
     {%- for item in menu_items -%}
       {%- set link_classes = [
+          'is-item',
           item.in_active_trail ? 'is-link_active-trail',
           item.below ? 'is-link_has-children',
         ]
       -%}
+      {#- Atributele linkului din meniu (target, rel și tag-ul afișat lângă item). -#}
+      {%- set url_attrs = item.url.getOption('attributes')|default({}) -%}
+      {%- set tag_value = item.tag|default(url_attrs.tag|default('')) -%}
+      {%- set href = item.url.toString() -%}
+      {%- set link_att = create_attribute({'class': link_classes}) -%}
+      {%- if url_attrs.target is defined -%}
+        {%- set link_att = link_att.setAttribute('target', url_attrs.target) -%}
+      {%- endif -%}
+      {%- if url_attrs.rel is defined -%}
+        {%- set link_att = link_att.setAttribute('rel', url_attrs.rel) -%}
+      {%- endif -%}
+      {#- Păstrează marcarea linkului activ (core/drupal.active-link). -#}
+      {%- if item.url.isRouted() and href -%}
+        {%- set link_att = link_att.setAttribute('data-drupal-link-system-path', item.url.getInternalPath() ?: '<front>') -%}
+      {%- endif -%}
 
       <li{{ item.attributes }}>
-        {{- link(item.title, item.url, {'class': link_classes}) -}}
+        {%- if href -%}
+          <a{{ link_att.setAttribute('href', href) }}>{{- item.title -}}</a>
+        {%- else -%}
+          {#- Item fără link (<nolink>): text simplu, nu link gol. -#}
+          <span{{ link_att }}>{{- item.title -}}</span>
+        {%- endif -%}
+
+        {%- if tag_value -%}
+          {% include 'mud_egov:tag' with {
+            tag_content: tag_value|t,
+            tag_type: 'strong',
+          } only %}
+        {%- endif -%}
         {%- if item.below -%}
           {{- menus.menu_links(item.below, menu_current_att, menu_level + 1) -}}
         {%- endif -%}

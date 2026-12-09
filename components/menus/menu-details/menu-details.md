@@ -1,7 +1,7 @@
 ---
 title: Menu Details
 group: Navigation
-version: 1.1.0
+version: 1.1.1
 css_prefix: menu-details
 ---
 
@@ -40,7 +40,8 @@ Goale implicit; se setează într-un context anume (nivelul 3 de suprascriere). 
 | `--menu-details_item_c` (`_h`, `_s`) | culoarea elementului: normal, hover, selectat / activ |
 | `--menu-details_item_bg` (`_h`, `_s`), `--menu-details_item_trail_bg` | fundalul elementului; `trail_bg` e fundalul traseului activ și al elementului deschis pe mobil |
 | `--menu-details_sub_item_p-i` | padding inline al elementelor din sub-meniu, pe mobil |
-| `--menu-details_item_icon_w`, `--menu-details_item_icon_tr`, `--menu-details_item_icon_tr_s` | săgeata: mărime și rotire (închis / deschis) |
+| `--menu-details_item_icon_w`, `--menu-details_item_icon_tr`, `--menu-details_item_icon_tr_s` | săgeata de pe primul nivel: mărime și rotire (0° / -180°) |
+| `--menu-details_sub_item_icon_tr`, `--menu-details_sub_item_icon_tr_s` | săgeata din submeniuri, spre panoul lateral (-90° / -270°) |
 | `--menu-details_panel_bg`, `_panel_b-r`, `_panel_bs`, `_panel_m-w`, `_panel_mx-w` | panoul derulant (desktop): fundal, rotunjire, umbră, lățime minimă și maximă |
 | `--menu-details_indicator_c`, `_indicator_h`, `_indicator_w`, `_indicator_w_s` | indicatorul elementului activ (desktop) |
 

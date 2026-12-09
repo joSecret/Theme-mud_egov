@@ -1,7 +1,7 @@
 ---
 title: Footer
 group: Layout
-version: 1.1.0
+version: 1.1.1
 css_prefix: footer
 ---
 
@@ -65,7 +65,13 @@ Goale implicit; setează-le într-un context anume.
 | `--footer_contact_gap` | `--spacing-12` | Spațiul din blocul de contact. |
 | `--footer_pay_p-b` | `--spacing-24 --spacing-16` | Padding vertical al textului din blocul de opțiuni de plată. |
 | `--footer_middle_b-c` | `--footer-divider-color` | Culoarea liniei de separare a benzii de mijloc. |
+| `--footer_label_f-s`, `--footer_label_l-h`, `--footer_label_m-b` | `--font-size-18`, `--line-height-28`, `--spacing-16` | Titlurile blocurilor din regiunea centrală. |
 | `--footer_pay_bg` | `--color-background-base-default` | Fundalul logo-urilor de plată (Visa, Mastercard). |
+
+## Meniurile din footer
+
+- În regiunea centrală itemii fără link sunt gri (`--color-text-base-secondary`), iar tagul stă lângă item.
+- În bara de jos linkurile sunt subliniate, cu spațiul `--spacing-6 --spacing-16`; sub 550px meniul trece pe coloană.
 
 ## Accessibility
 

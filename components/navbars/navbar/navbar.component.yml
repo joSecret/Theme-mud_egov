@@ -1,7 +1,7 @@
 $schema: https://git.drupalcode.org/project/drupal/-/raw/10.1.x/core/modules/sdc/src/metadata.schema.json
 name: Navbar
 status: stable
-version: 1.1.0
+version: 1.1.1
 group: Navigation
 description: 'Bara de sus a paginii: branding, meniu principal, căutare și zona utilizatorului, cu panou pentru meniul principal pe mobil.'
 

@@ -1,7 +1,7 @@
 ---
 title: Page layout
 group: Layout
-version: 1.1.0
+version: 1.1.1
 css_prefix: page-layout
 ---
 
@@ -28,9 +28,9 @@ Goale implicit. Prefix: `--page-layout_`.
 | Variabilă | Implicit | Descriere |
 |---|---|---|
 | `--page-layout_m-h` | `100dvh` | Înălțimea minimă a paginii. |
-| `--page-layout_bottom-fixed_gap` | `--spacing-16` | Padding și spațiul dintre notificări. |
+| `--page-layout_bottom-fixed_gap` | `--spacing-16` | Distanța față de colțul ecranului și spațiul dintre notificări. |
 | `--page-layout_bottom-fixed_p-b`, `--page-layout_bottom-fixed_p-i` | `--page-layout_bottom-fixed_gap` | Padding-ul regiunii fixe. |
-| `--page-layout_bottom-fixed_w` | `400px` | Lățimea regiunii fixe. |
+| `--page-layout_bottom-fixed_w` | `400px` | Lățimea regiunii fixe (cel mult ecranul minus distanțele). |
 
 ## Exemplu
 

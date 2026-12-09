@@ -1,7 +1,7 @@
 $schema: https://git.drupalcode.org/project/drupal/-/raw/10.1.x/core/modules/sdc/src/metadata.schema.json
 name: Section main with sidebar
 status: stable
-version: 1.1.0
+version: 1.1.1
 description: 'Elementul <main> al paginii cu bară laterală stângă și dreaptă opționale; coloanele apar de la 720px lățime a containerului.'
 group: Drupal
 

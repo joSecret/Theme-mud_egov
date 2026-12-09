@@ -1,0 +1,67 @@
+.c--contact-item {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-16);
+}
+
+.contact-item-icon {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--spacing-48);
+  height: var(--spacing-48);
+  border-radius: var(--border-radius-full);
+  background-color: var(--color-background-brand-secondary);
+  color: var(--color-text-brand-default);
+}
+
+.contact-item-icon svg {
+  width: var(--spacing-24);
+  height: var(--spacing-24);
+}
+
+.contact-item-body {
+  display: grid;
+  gap: var(--spacing-4);
+  min-width: 0;
+}
+
+.contact-item-label {
+  margin: 0;
+  color: var(--color-text-base-secondary);
+  font-size: var(--font-size-14);
+  line-height: var(--line-height-20);
+}
+
+.contact-item-value {
+  font-size: var(--font-size-18);
+  line-height: var(--line-height-28);
+
+  & > a:after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+}
+
+.contact-item-value p {
+  margin: 0;
+}
+
+.contact-item-value a {
+  color: var(--color-text-brand-default);
+  text-decoration: none;
+}
+
+.contact-item-value a:hover {
+  text-decoration: underline;
+}
+
+.contact-item-value a:focus-visible {
+  outline: var(--focus-ring-width-outer) solid var(--focus-ring-color-outer);
+  outline-offset: 2px;
+  border-radius: var(--border-radius-4);
+}

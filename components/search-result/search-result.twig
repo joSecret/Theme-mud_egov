@@ -1,0 +1,75 @@
+{#-
+/**
+ * @file
+ * Search Result component.
+ *
+ * Props:
+ * - searchResult_url (string|null)
+ * - searchResult_title (string|null)
+ * - searchResult_snippet (string|null)
+ * - searchResult_info (string|null)
+ * - searchResult_plugin_id (string|null)
+ * - searchResult_uc (array)
+ * - searchResult_att (Attribute)
+ * - searchResult_title_att (Attribute)
+ * - searchResult_content_att (Attribute)
+ *
+ * Slots:
+ * - title_prefix
+ * - title_suffix
+ */
+-#}
+
+{% set searchResult_att = searchResult_att ?: create_attribute() %}
+{% set searchResult_title_att = searchResult_title_att ?: create_attribute() %}
+{% set searchResult_content_att = searchResult_content_att ?: create_attribute() %}
+
+{% set searchResult_classes = [
+  'c--search-result',
+  searchResult_plugin_id ? 'c--search-result--' ~ searchResult_plugin_id|clean_class,
+  searchResult_icon_type ? 'has-icon',
+]|merge(searchResult_uc ?: []) %}
+
+{% set icon_type = searchResult_icon_type|default('') %}
+
+<article{{ searchResult_att.addClass(searchResult_classes) }}>
+  {%- if icon_type -%}
+    <span class="search-result__icon search-result__icon--{{ icon_type|clean_class }}" aria-hidden="true">
+      {%- if icon_type == 'activitati' -%}
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zM9 14H7v-2h2v2zm4 0h-2v-2h2v2zm4 0h-2v-2h2v2z"/></svg>
+      {%- elseif icon_type == 'document' -%}
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm-1 7V3.5L18.5 9H13z"/></svg>
+      {%- elseif icon_type == 'galerie_foto_video' -%}
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>
+      {%- elseif icon_type == 'publication' -%}
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h5v8l-2.5-1.5L6 12V4z"/></svg>
+      {%- elseif icon_type == 'page' -%}
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5c-1.11 0-2 .89-2 2v14c0 1.1.89 2 2 2h14c1.11 0 2-.9 2-2V5c0-1.11-.89-2-2-2zm0 16H5V7h14v12z"/></svg>
+      {%- else -%}
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zM8 18v-2h8v2H8zm0-4v-2h8v2H8zm5-5V3.5L18.5 9H13z"/></svg>
+      {%- endif -%}
+    </span>
+  {%- endif -%}
+
+  <div class="search-result__body">
+    {% block title_prefix %}{% endblock %}
+
+    <h3{{ searchResult_title_att.addClass('search-result__title') }}>
+      <a href="{{ searchResult_url }}" class="search-result__link">
+        {{- searchResult_title -}}</a>
+    </h3>
+
+    {% block title_suffix %}{% endblock %}
+
+    {%- if searchResult_snippet -%}
+      <p{{ searchResult_content_att.addClass('search-result__snippet') }}>
+        {{- searchResult_snippet -}}</p>
+    {%- endif -%}
+
+    {# {%- if searchResult_info is not empty -%}
+      <p class="search-result__info">
+        {{- searchResult_info -}}
+      </p>
+    {%- endif -%} #}
+  </div>
+</article>

@@ -1,0 +1,27 @@
+{#-
+/**
+ * @file
+ * Map component.
+ *
+ * Props:
+ * - map_title (string|null)
+ *
+ * Slots:
+ * - slot_map_embed — the iframe from Google Maps → Share → Embed a map
+ */
+-#}
+
+{% set map_att = map_att ?: create_attribute() %}
+{% set map_classes = ['c--map']|merge(map_uc ?: []) %}
+
+<div{{ map_att.addClass(map_classes) }}>
+  {%- if map_title -%}
+    <div class="map-title">
+      {{- map_title -}}
+    </div>
+  {%- endif -%}
+
+  <div class="map-frame">
+    {%- block slot_map_embed -%}{%- endblock -%}
+  </div>
+</div>

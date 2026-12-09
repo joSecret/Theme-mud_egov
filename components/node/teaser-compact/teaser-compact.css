@@ -1,0 +1,93 @@
+.news-frontpage-list > div {
+  container-type: inline-size;
+}
+
+.c--teaser-compact {
+  --_teaser-compact_bg: var(--teaser-compact_bg, transparent);
+  --_teaser-compact_bg_h: var(--teaser-compact_bg_h, transparent);
+  --_teaser-compact_t-t: var(--teaser-compact_t-t, 0.2s ease);
+  --_teaser-compact_gap: var(--teaser-compact_gap, var(--spacing-16));
+  --_teaser-compact_p: var(--teaser-compact_p, var(--spacing-16) 0px);
+  --_teaser-compact_grid-cols: var(--teaser-compact_grid-cols, 1fr);
+
+  --_teaser-compact-image_h: var(--teaser-compact-image_h, 126px);
+  --_teaser-compact-image_w: var(--teaser-compact-image_w, 186px);
+  --_teaser-compact-image_a-s: var(--teaser-compact-image_a-s, stretch);
+
+  --_teaser-compact-content_gap: var(--teaser-compact-content_gap, var(--spacing-12));
+
+  --_teaser-compact-title_f-s: var(--teaser-compact-title_f-s, var(--font-size-18));
+  --_teaser-compact-title_l-h: var(--teaser-compact-title_l-h, var(--line-height-26));
+  --_teaser-compact-title_f-w: var(--teaser-compact-title_f-w, var(--font-weight-semibold));
+  --_teaser-compact-title_c: var(--teaser-compact-title_c, inherit);
+
+  isolation: isolate;
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--_teaser-compact_grid-cols);
+  gap: var(--_teaser-compact_gap);
+  padding: var(--_teaser-compact_p);
+  background: var(--_teaser-compact_bg);
+  transition: background var(--_teaser-compact_t-t);
+
+  &:hover {
+    --_teaser-compact_bg: var(--_teaser-compact_bg_h);
+  }
+
+  &.c--teaser-compact-no-image {
+    --_teaser-compact_grid-cols: 1fr;
+  }
+
+  .teaser-compact-image {
+    --media_img_p-b: 0px;
+
+    align-self: var(--_teaser-compact-image_a-s);
+    overflow: hidden;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  .teaser-compact-content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--_teaser-compact-content_gap);
+  }
+
+  .teaser-compact-title {
+    font-size: var(--_teaser-compact-title_f-s);
+    line-height: var(--_teaser-compact-title_l-h);
+    font-weight: var(--_teaser-compact-title_f-w);
+    color: var(--_teaser-compact-title_c);
+    margin-block: 0;
+  }
+
+  .teaser-compact-link {
+    color: inherit;
+    text-decoration: none;
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+    }
+  }
+
+  &:hover .teaser-compact-link {
+    text-decoration: underline;
+  }
+
+  @container (450px < width) {
+    --_teaser-compact_p: var(--spacing-16);
+    --_teaser-compact_grid-cols: 1fr 186px;
+
+    .teaser-compact-image {
+      width: var(--_teaser-compact-image_w);
+      height: var(--_teaser-compact-image_h);
+    }
+  }
+}

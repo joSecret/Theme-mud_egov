@@ -1,0 +1,39 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/10.1.x/core/modules/sdc/src/metadata.schema.json
+name: Map
+status: experimental
+version: 1.0.0
+group: Content
+description: 'Embedded map (iframe) with an optional heading. Full width, responsive.'
+
+props:
+  type: object
+  properties:
+    map_title:
+      type: ['string', 'null']
+      title: Title
+      default: null
+
+    map_title_level:
+      type: integer
+      title: Heading level
+      default: 2
+      enum: [2, 3, 4, 5, 6]
+
+    # uc -> utility_classes
+    map_uc:
+      type: array
+      items:
+        type: string
+      title: Utility Classes
+      default: []
+
+    # att -> attributes
+    map_att:
+      type: Drupal\Core\Template\Attribute
+      title: Attributes
+      default: null
+
+slots:
+  slot_map_embed:
+    title: Embed
+    description: 'The iframe (already filtered by the "Embed" text format).'

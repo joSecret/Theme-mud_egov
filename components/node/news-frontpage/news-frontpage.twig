@@ -1,0 +1,30 @@
+{#-
+/**
+ * @file
+ * News Frontpage component.
+ *
+ * Props:
+ * - news_uc (array)
+ * - news_att (Attribute)
+ *
+ * Slots:
+ * - slot_featured
+ * - slot_list
+ */
+-#}
+
+{% set news_att = news_att ?: create_attribute() %}
+
+{% set news_classes = [
+  'c--news-frontpage',
+]|merge(news_uc ?: []) %}
+
+<div {{ news_att.addClass(news_classes) }}>
+  <div class="news-frontpage-featured">
+    {% block slot_featured %}{% endblock %}
+  </div>
+
+  <div class="news-frontpage-list">
+    {% block slot_list %}{% endblock %}
+  </div>
+</div>

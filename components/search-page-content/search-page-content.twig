@@ -1,0 +1,26 @@
+{#-
+/**
+ * @file
+ * Search page content component.
+ *
+ * Wraps the search results page content (h2, ol, pager) into a single
+ * container constrained to 816px.
+ *
+ * Available properties:
+ * - searchPageContent_att (Attribute)
+ * - searchPageContent_uc (array)
+ *
+ * Available slots:
+ * - content
+ */
+-#}
+
+{% set searchPageContent_att = searchPageContent_att ?: create_attribute() %}
+
+{% set searchPageContent_classes = [
+  'c--search-page-content',
+]|merge(searchPageContent_uc ?: []) %}
+
+<div{{ searchPageContent_att.addClass(searchPageContent_classes) }}>
+  {% block content %}{% endblock %}
+</div>

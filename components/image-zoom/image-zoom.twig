@@ -1,0 +1,59 @@
+{#-
+/**
+ * @file
+ * Image Zoom component.
+ *
+ * Available slots:
+ * - slot_image — the image/SVG markup (e.g. content.field_media)
+ *
+ * Available utility classes -> uc
+ * - image_zoom_uc (array) (default: [])
+ *
+ * Available attributes -> att
+ * - image_zoom_att (Drupal\Core\Template\Attribute)
+ */
+-#}
+
+{#- Attributes -#}
+{% set image_zoom_att = image_zoom_att ?: create_attribute() %}
+{% set image_zoom_att = image_zoom_att.setAttribute('data-image-zoom', '') %}
+
+{#- Classes -#}
+{% set image_zoom_classes = [
+  'c--image-zoom'
+]|merge(image_zoom_uc ?: []) %}
+
+<figure{{ image_zoom_att.addClass(image_zoom_classes) }}>
+
+  <div class="zoom-media">
+    {% block slot_image %}{% endblock %}
+  </div>
+
+  <button
+    type="button"
+    class="zoom-fs-btn"
+    aria-label="{{ 'View image fullscreen'|t }}"
+  >
+    <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="15 3 21 3 21 9"></polyline>
+      <polyline points="9 21 3 21 3 15"></polyline>
+      <line x1="21" y1="3" x2="14" y2="10"></line>
+      <line x1="3" y1="21" x2="10" y2="14"></line>
+    </svg>
+  </button>
+
+  <dialog class="zoom-lightbox" aria-label="{{ 'Image viewer'|t }}">
+    <button
+      type="button"
+      class="zoom-close"
+      aria-label="{{ 'Close'|t }}"
+    >
+      <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    </button>
+    <div class="zoom-lb-media"></div>
+  </dialog>
+
+</figure>

@@ -1,0 +1,25 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/10.1.x/core/modules/sdc/src/metadata.schema.json
+name: Search page content
+status: experimental
+version: 1.0.0
+group: Content
+description: 'Wrapper for the search results page content (h2, ol, pager) constrained to 816px.'
+
+props:
+  type: object
+  properties:
+    searchPageContent_att:
+      type: Drupal\Core\Template\Attribute
+      title: Wrapper attributes
+      description: Attributes for the wrapper element.
+    searchPageContent_uc:
+      type: array
+      items:
+        type: string
+      title: Utility classes
+      description: Extra utility classes merged onto the wrapper.
+
+slots:
+  content:
+    title: Content
+    description: Page content rendered inside the constrained wrapper.

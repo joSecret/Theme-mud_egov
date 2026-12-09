@@ -1,0 +1,46 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/10.1.x/core/modules/sdc/src/metadata.schema.json
+name: Contact item
+status: experimental
+version: 1.0.0
+group: Content
+description: 'One contact row: round icon, small label and a value (text, phone, e-mail or link).'
+
+props:
+  type: object
+  properties:
+    item_type:
+      type: string
+      title: Type
+      description: 'Selects the icon and how the value is linked.'
+      default: address
+      enum: [address, phone, email, hours, link]
+
+    item_label:
+      type: ['string', 'null']
+      title: Label
+      default: null
+
+    item_text:
+      type: ['string', 'null']
+      title: Link text
+      description: 'Visible text of the link (used with item_url).'
+      default: null
+
+    # uc -> utility_classes
+    item_uc:
+      type: array
+      items:
+        type: string
+      title: Utility Classes
+      default: []
+
+    # att -> attributes
+    item_att:
+      type: Drupal\Core\Template\Attribute
+      title: Attributes
+      default: null
+
+slots:
+  slot_item_value:
+    title: Value
+    description: 'Rich text value (address, working hours). Used when item_url is empty.'

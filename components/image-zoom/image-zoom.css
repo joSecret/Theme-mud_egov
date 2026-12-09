@@ -1,0 +1,162 @@
+.c--image-zoom {
+  /* ── Button (hover trigger) ── */
+  --_zoom-btn-s: var(--zoom-btn-s, 40px);
+  --_zoom-btn-offset: var(--zoom-btn-offset, 8px);
+  --_zoom-btn-bg: var(--zoom-btn-bg, rgb(0 0 0 / 0.6));
+  --_zoom-btn-bg-hover: var(--zoom-btn-bg-hover, rgb(0 0 0 / 0.85));
+  --_zoom-btn-c: var(--zoom-btn-c, #fff);
+  --_zoom-btn-icon-s: var(--zoom-btn-icon-s, 20px);
+  --_zoom-btn-radius: var(--zoom-btn-radius, 4px);
+
+  /* ── Media container ── */
+  --_zoom-media-cursor: var(--zoom-media-cursor, zoom-in);
+  --_zoom-media-radius: var(--zoom-media-radius, 0);
+
+  /* ── Lightbox ── */
+  --_zoom-lb-bg: var(--zoom-lb-bg, #000);
+  --_zoom-lb-backdrop: var(--zoom-lb-backdrop, rgb(0 0 0 / 0.95));
+  --_zoom-lb-pad: var(--zoom-lb-pad, 56px 16px);
+  --_zoom-lb-image-max-h: var(--zoom-lb-image-max-h, calc(100dvh - 112px));
+  --_zoom-close-s: var(--zoom-close-s, 44px);
+  --_zoom-close-offset: var(--zoom-close-offset, 12px);
+  --_zoom-close-icon-s: var(--zoom-close-icon-s, 22px);
+
+  position: relative;
+  margin: 0;
+  display: block;
+  isolation: isolate;
+
+  /* ── Media ── */
+  .zoom-media {
+    display: block;
+    cursor: var(--_zoom-media-cursor);
+    border-radius: var(--_zoom-media-radius);
+    overflow: hidden;
+
+    > :is(img, svg, picture) {
+      display: block;
+      max-inline-size: 100%;
+      block-size: auto;
+    }
+  }
+
+  /* ── Hover button ── */
+  .zoom-fs-btn {
+    position: absolute;
+    inset-block-start: var(--_zoom-btn-offset);
+    inset-inline-end: var(--_zoom-btn-offset);
+    inline-size: var(--_zoom-btn-s);
+    aspect-ratio: 1;
+    padding: 0;
+    border: none;
+    border-radius: var(--_zoom-btn-radius);
+    background: var(--_zoom-btn-bg);
+    color: var(--_zoom-btn-c);
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    opacity: 0;
+    transition: opacity 0.2s ease, background 0.2s ease, transform 0.2s ease;
+
+    svg {
+      inline-size: var(--_zoom-btn-icon-s);
+      block-size: var(--_zoom-btn-icon-s);
+    }
+
+    &:hover,
+    &:focus-visible {
+      background: var(--_zoom-btn-bg-hover);
+      transform: scale(1.05);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--_zoom-btn-c);
+      outline-offset: 2px;
+    }
+  }
+
+  &:hover .zoom-fs-btn,
+  &:focus-within .zoom-fs-btn {
+    opacity: 1;
+  }
+
+  /* Keep button visible on touch devices (no hover). */
+  @media (hover: none) {
+    .zoom-fs-btn {
+      opacity: 1;
+    }
+  }
+
+  /* ── Lightbox ── */
+  .zoom-lightbox {
+    inline-size: 100vw;
+    max-inline-size: 100vw;
+    block-size: 100dvh;
+    max-block-size: 100dvh;
+    margin: 0;
+    padding: var(--_zoom-lb-pad);
+    border: none;
+    background: var(--_zoom-lb-bg);
+    color: #fff;
+    box-sizing: border-box;
+
+    &::backdrop {
+      background: var(--_zoom-lb-backdrop);
+    }
+
+    &[open] {
+      display: grid;
+      place-items: center;
+    }
+  }
+
+  .zoom-lb-media {
+    display: grid;
+    place-items: center;
+    inline-size: 100%;
+    block-size: 100%;
+    cursor: zoom-out;
+
+    > :is(img, svg, picture) {
+      max-inline-size: 100%;
+      max-block-size: var(--_zoom-lb-image-max-h);
+      inline-size: auto;
+      block-size: auto;
+      object-fit: contain;
+    }
+  }
+
+  .zoom-close {
+    position: absolute;
+    inset-block-start: var(--_zoom-close-offset);
+    inset-inline-end: var(--_zoom-close-offset);
+    inline-size: var(--_zoom-close-s);
+    aspect-ratio: 1;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: rgb(255 255 255 / 0.12);
+    color: #fff;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    transition: background 0.2s ease;
+
+    svg {
+      inline-size: var(--_zoom-close-icon-s);
+      block-size: var(--_zoom-close-icon-s);
+    }
+
+    &:hover,
+    &:focus-visible {
+      background: rgb(255 255 255 / 0.24);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .zoom-fs-btn,
+    .zoom-close {
+      transition: none;
+    }
+  }
+}

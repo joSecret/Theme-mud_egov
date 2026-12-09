@@ -1,0 +1,43 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/10.1.x/core/modules/sdc/src/metadata.schema.json
+name: Video Embed
+status: experimental
+group: Content
+version: 1.0.0
+description: Responsive wrapper for embedded videos (oEmbed iframes, HTML5 video) that enforces an aspect ratio.
+
+# Props.
+props:
+  type: object
+
+  properties:
+    # component variations
+    videoEmbed_ratio:
+      type: ['string', 'null']
+      title: Aspect Ratio
+      description: Aspect ratio applied to the wrapper.
+      default: '16-9'
+      enum:
+        - '16-9'
+        - '4-3'
+        - '1-1'
+        - '21-9'
+
+    # uc -> utility_classes
+    videoEmbed_uc:
+      type: array
+      items:
+        type: string
+      title: Utility Classes
+      default: []
+
+    # att -> attributes
+    videoEmbed_att:
+      type: Drupal\Core\Template\Attribute
+      title: Attributes
+      default: null
+      description: A list of HTML attributes for the component.
+
+slots:
+  slot_content:
+    title: Content
+    description: The embedded media (iframe, video element, etc.).

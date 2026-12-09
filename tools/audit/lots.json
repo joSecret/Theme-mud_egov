@@ -106,5 +106,17 @@
   "mud_egov:term-teaser": "PR 4: Content și carduri",
   "mud_egov:textarea": "PR 3: Forms",
   "mud_egov:timeline_item": "PR 4: Content și carduri",
-  "mud_egov:tooltip": "PR 2: Globals"
+  "mud_egov:tooltip": "PR 2: Globals",
+  "mud_egov:contact-item": "PR 8: Componente aduse din lab (egov.md)",
+  "mud_egov:contacts": "PR 8: Componente aduse din lab (egov.md)",
+  "mud_egov:map": "PR 8: Componente aduse din lab (egov.md)",
+  "mud_egov:image-zoom": "PR 8: Componente aduse din lab (egov.md)",
+  "mud_egov:video-embed": "PR 8: Componente aduse din lab (egov.md)",
+  "mud_egov:auth-layout": "PR 8: Componente aduse din lab (egov.md)",
+  "mud_egov:node-meta": "PR 8: Componente aduse din lab (egov.md)",
+  "mud_egov:teaser-featured": "PR 8: Componente aduse din lab (egov.md)",
+  "mud_egov:teaser-compact": "PR 8: Componente aduse din lab (egov.md)",
+  "mud_egov:news-frontpage": "PR 8: Componente aduse din lab (egov.md)",
+  "mud_egov:search-result": "PR 8: Componente aduse din lab (egov.md)",
+  "mud_egov:search-page-content": "PR 8: Componente aduse din lab (egov.md)"
 }

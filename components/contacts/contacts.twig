@@ -1,0 +1,37 @@
+{#-
+/**
+ * @file
+ * Contacts component.
+ *
+ * Props:
+ * - contacts_title (string|null)
+ * - contacts_title_level (int) default: 2
+ * - contacts_style (string) bordered | grey_background
+ *
+ * Slots:
+ * - slot_contacts_items — rendered contact-item components
+ */
+-#}
+
+{% set contacts_att = contacts_att ?: create_attribute() %}
+{% set contacts_style = contacts_style|default('bordered') %}
+{% set contacts_classes = [
+  'c--contacts',
+  'contacts--' ~ contacts_style|clean_class,
+]|merge(contacts_uc ?: []) %}
+
+<div{{ contacts_att.addClass(contacts_classes) }}>
+  {%- if contacts_title -%}
+    {%
+      include 'mud_egov:heading' with {
+        heading_text: contacts_title,
+        heading_level: contacts_title_level|default(2),
+        heading_uc: ['contacts-title'],
+      }
+    %}
+  {%- endif -%}
+
+  <div class="contacts-grid grid-responsive">
+    {%- block slot_contacts_items -%}{%- endblock -%}
+  </div>
+</div>

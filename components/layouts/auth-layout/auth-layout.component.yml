@@ -1,0 +1,51 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/10.1.x/core/modules/sdc/src/metadata.schema.json
+name: Auth layout
+status: experimental
+group: Layout
+version: 1.0.0
+description: Layout for authentication pages (login, register, forgot password). Supports single-column (default) and split (main + aside) variants.
+
+# Props.
+props:
+  type: object
+  properties:
+    # fields values
+    auth_layout_title:
+      type: ['string', 'null']
+      title: Title
+      default: null
+      description: Page title rendered as centered H1 above the content.
+
+    # component variations
+    auth_layout_variant:
+      type: string
+      title: Variant
+      default: single
+      enum: [single, split]
+      description: Visual layout. `single` centers the main slot. `split` renders main + aside side-by-side (stacked on mobile).
+
+    # uc -> utility_classes
+    auth_layout_uc:
+      type: array
+      items:
+        type: string
+      title: Utility Classes
+      default: []
+      description: An array of utility classes to add to the component.
+
+    # att -> attributes
+    auth_layout_att:
+      type: Drupal\Core\Template\Attribute
+      title: Attributes
+      default: null
+      description: A list of HTML attributes for the component.
+
+# Slots.
+slots:
+  slot_main:
+    title: Main
+    description: Main authentication content (typically the form).
+
+  slot_aside:
+    title: Aside
+    description: Secondary content shown only when variant is `split` (e.g. external login providers, QR code, promo text).

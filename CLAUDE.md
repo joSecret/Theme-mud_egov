@@ -62,7 +62,7 @@ Severitatea depinde de componentă: o componentă e aliniată când își declar
 
 - Componenta declară numai variabile interne `--_<prefix>_*`; fiecare leagă override-ul public de default: `var(--<prefix>_..., <default>)`.
 - Proprietățile CSS folosesc numai variabile interne (excepție: `--focus-ring-*`).
-- Numele intern e mereu complet: `--_<proprietar>_<proprietate>[_<stare>]`, unde proprietarul e prefixul componentei sau elementul ei (`--_btn_c`, `--_btn-mix_c`). Niciodată `--_bg`, `--_derived_c` sau `--_h-fs`: un nume scurt se moștenește în copii și se amestecă cu variabilele altei componente.
+- Numele intern e mereu complet: `--_<prefix>[_<element>]_<proprietate>[_<stare>]` (`--_btn_c`, `--_svc-btn_badge_o`); elementul intern e un segment separat cu `_`, nu lipit de prefix cu cratimă. Niciodată `--_bg`, `--_derived_c` sau `--_h-fs`: un nume scurt se moștenește în copii și se amestecă cu variabilele altei componente.
 - Fără `!important`.
 - Fără culori hex/rgb() și fără variabile din vechiul sistem (`--c_*`, `--size_*`, `--b-*`, `--f-s_*` etc.).
 

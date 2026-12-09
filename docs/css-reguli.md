@@ -18,6 +18,7 @@ Citește întâi [css-variabile.md](css-variabile.md). Regulile marcate „(Styl
 - Fără culori hex, `rgb()` sau nume de culori. (Stylelint: `mud/no-raw-color`)
 - Fără variabile din vechiul sistem (`--c_*`, `--size_*`, `--b-*`, `--f-s_*`). (Stylelint: `mud/no-unknown-var`)
 - Resetările și structura rămân fixe, fără variabilă: `margin: 0`, `border: 0`, `display`, `box-sizing`, `position`, `overflow`.
+- Valori brute permise (nu sunt valori de design): procente și fracții de layout (`100%`, `40%`, `1fr`), pozițiile din `@keyframes`, duratele animațiilor (`1.5s`), `0`, `auto`, `transparent`, `currentColor`, `inherit`.
 
 ## 2. Unde se declară variabilele
 
@@ -52,6 +53,36 @@ Citește întâi [css-variabile.md](css-variabile.md). Regulile marcate „(Styl
 
 Greșit: toate variabilele (hover, variante, mărimi) declarate dinainte în `.badge`.
 
+**Starea într-o variantă.** Fallback-ul stării e valoarea de bază sau un default de nivel 2 propriu stării (`--…-hover`). O variantă care schimbă și culoarea de hover rescrie variabila stării în blocul ei:
+
+```css
+.badge-brand {
+  --_badge_bg: var(--badge_brand_bg, var(--badge-background-brand));
+  --_badge_bg_h: var(--badge_brand_bg_h, var(--badge-background-brand-hover));
+}
+```
+
+**Ordinea regulilor.** Regulile simple ale elementelor (`.x__label`) vin înaintea celor cu stări sau variante care le țintesc (`.x:disabled .x__label`), altfel Stylelint dă `no-descending-specificity`.
+
+**Elementele copil.** Variabilele unui element intern (`__track`, `__fill`) se declară tot pe clasa principală, ca o variantă pusă pe rădăcină să le poată rescrie prin moștenire. Elementul doar le citește:
+
+```css
+.progress-bar {
+  --_progress-bar_track_h: var(--progress-bar_track_h, var(--progress-bar-track-height-md));
+  --_progress-bar_fill_bg: var(--progress-bar_fill_bg, var(--progress-bar-fill-background-default));
+
+  display: flex;
+}
+
+.progress-bar__track {
+  block-size: var(--_progress-bar_track_h);
+}
+
+.progress-bar-brand {
+  --_progress-bar_fill_bg: var(--progress-bar_fill_brand_bg, var(--progress-bar-fill-background-brand));
+}
+```
+
 ## 3. Nume complete (Stylelint: `mud/internal-name`)
 
 `--_<prefix>_<proprietate>`, niciodată `--_bg` sau `--_derived_c`. Detalii în [css-variabile.md](css-variabile.md).
@@ -83,7 +114,9 @@ Când o regulă trebuie să câștige, crește specificitatea sau suprascrie o v
 ## 6. Clase
 
 - Doar minuscule, fără camelCase. (Stylelint: `selector-class-pattern`)
-- Clasa de bază e numele componentei sau prefixul ei (`badge`, `button`). Clasele de variantă și mărime se construiesc din props în Twig: `badge-brand`, `badge-lg`.
+- Clasa de bază e numele componentei sau prefixul ei (`badge`, `progress-bar`).
+- Elementele interne: `<bază>__<element>` (`progress-bar__track`, `progress-bar__label`), fără să copieze adâncimea DOM-ului (`menu__link`, nu `menu__item__link`).
+- Clasele de variantă și mărime se construiesc din props în Twig: `<bază>-<valoare>` (`badge-brand`, `badge-lg`).
 - Stările vin din HTML nativ și ARIA (`:disabled`, `[aria-expanded='true']`, `[open]`) sau din clase `is-*` (`is-selected`, `is-loading`).
 - Fără ID-uri în selectori.
 

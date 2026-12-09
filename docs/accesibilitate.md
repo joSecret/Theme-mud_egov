@@ -5,7 +5,8 @@ Fiecare componentă trebuie să îndeplinească cerințele de mai jos înainte s
 ## Focus
 
 - Inelul de focus MUD (`--focus-ring-*`) apare pe `:focus-visible`. `reboot.css` îl aplică implicit ca `outline`.
-- Pentru inelul în două culori, componenta folosește `box-shadow: var(--focus-ring)` cu `outline-color: transparent`.
+- Pentru inelul în două culori, componenta folosește `box-shadow: var(--focus-ring)` (token din `effects.css`) cu `outline-color: transparent`.
+- Text doar pentru cititoarele de ecran: clasa `visually-hidden` (din `css/utils/accessibility.css`).
 - Conturul nu se elimină fără înlocuitor. (Stylelint: `mud/focus-ring`)
 
 ## Tastatură

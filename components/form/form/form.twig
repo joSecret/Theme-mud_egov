@@ -11,6 +11,7 @@
   * - form_action (string|null) (default: null)
   *
   * Available Utility classes -> uc
+  * - form_title_level (integer) (default: 2): heading level of slot_title
   * - form_uc (array) (default: [''])
   *
   * Available attributes -> att
@@ -32,6 +33,7 @@
 
 {#- Create attributes -#}
 {% set form_att = form_att ?: create_attribute() %}
+{% set form_title_level = form_title_level|default(2) %}
 
 
 
@@ -52,10 +54,10 @@
 {#- Render component -#}
 <form{{ form_att.addClass(form_classes) }}>
   {%- if block('slot_title') is not empty -%}
-    <h2 class="form--title">
+    <h{{ form_title_level }} class="form--title">
       {%- block slot_title -%}
       {%- endblock -%}
-    </h2>
+    </h{{ form_title_level }}>
   {%- endif -%}
 
   {%- if block('slot_tabs') is not empty -%}

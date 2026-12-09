@@ -80,15 +80,15 @@
       <input
         class="input-field"
         type="{{ input_type }}"
-        {%- if input_id -%} id="{{ input_id }}"{%- endif -%}
-        {%- if input_name -%} name="{{ input_name }}"{%- endif -%}
-        {%- if input_value -%} value="{{ input_value }}"{%- endif -%}
-        {%- if input_placeholder -%} placeholder="{{ input_placeholder }}"{%- endif -%}
-        {%- if input_required -%} required aria-required="true"{%- endif -%}
+        {%- if input_id %} id="{{ input_id }}"{% endif %}
+        {%- if input_name %} name="{{ input_name }}"{% endif %}
+        {%- if input_value %} value="{{ input_value }}"{% endif %}
+        {%- if input_placeholder %} placeholder="{{ input_placeholder }}"{% endif %}
+        {%- if input_required %} required aria-required="true"{% endif %}
         {%- if input_disabled -%} disabled{%- endif -%}
         {%- if input_readonly -%} readonly{%- endif -%}
-        {%- if input_error -%} aria-invalid="true"{%- endif -%}
-        {%- if described_by is not empty -%} aria-describedby="{{ described_by|join(' ') }}"{%- endif -%}
+        {%- if input_error %} aria-invalid="true"{% endif %}
+        {%- if described_by is not empty %} aria-describedby="{{ described_by|join(' ') }}"{% endif %}
       >
     {%- endif -%}
 

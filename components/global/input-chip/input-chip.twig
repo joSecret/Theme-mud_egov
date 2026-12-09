@@ -48,8 +48,8 @@
 
   <div
     class="input-chip-field"
-    {%- if input_chip_disabled -%} aria-disabled="true"{%- endif -%}
-    {%- if input_chip_max -%} data-max="{{ input_chip_max ~ '' }}"{%- endif -%}
+    {%- if input_chip_disabled %} aria-disabled="true"{% endif %}
+    {%- if input_chip_max %} data-max="{{ input_chip_max ~ '' }}"{% endif %}
   >
     {#- Pre-populated chips -#}
     {%- for chip in input_chip_chips -%}
@@ -75,10 +75,10 @@
       type="text"
       id="{{ input_chip_id }}"
       class="input-chip-input"
-      {%- if input_chip_placeholder -%} placeholder="{{ input_chip_placeholder }}"{%- endif -%}
+      {%- if input_chip_placeholder %} placeholder="{{ input_chip_placeholder }}"{% endif %}
       {%- if input_chip_disabled -%} disabled{%- endif -%}
-      {%- if input_chip_required -%} required aria-required="true"{%- endif -%}
-      {%- if input_chip_invalid -%} aria-invalid="true"{%- endif -%}
+      {%- if input_chip_required %} required aria-required="true"{% endif %}
+      {%- if input_chip_invalid %} aria-invalid="true"{% endif %}
       autocomplete="off"
     >
 

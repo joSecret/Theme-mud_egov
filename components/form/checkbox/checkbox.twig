@@ -50,13 +50,13 @@
   <input
     class="checkbox-input"
     type="checkbox"
-    {%- if checkbox_id -%} id="{{ checkbox_id }}"{%- endif -%}
-    {%- if checkbox_name -%} name="{{ checkbox_name }}"{%- endif -%}
-    {%- if checkbox_value -%} value="{{ checkbox_value }}"{%- endif -%}
+    {%- if checkbox_id %} id="{{ checkbox_id }}"{% endif %}
+    {%- if checkbox_name %} name="{{ checkbox_name }}"{% endif %}
+    {%- if checkbox_value %} value="{{ checkbox_value }}"{% endif %}
     {%- if checkbox_checked -%} checked{%- endif -%}
-    {%- if checkbox_required -%} required aria-required="true"{%- endif -%}
+    {%- if checkbox_required %} required aria-required="true"{% endif %}
     {%- if checkbox_disabled -%} disabled{%- endif -%}
-    {%- if checkbox_error -%} aria-invalid="true"{%- endif -%}
+    {%- if checkbox_error %} aria-invalid="true"{% endif %}
   >
   {% endblock -%}
 

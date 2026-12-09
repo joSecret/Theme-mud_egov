@@ -2,8 +2,8 @@ $schema: https://git.drupalcode.org/project/drupal/-/raw/10.1.x/core/modules/sdc
 name: Cookie Banner
 status: stable
 group: Globals
-version: 1.1.0
-description: GDPR cookie consent banner anchored to the top or bottom of the viewport with accept, decline, and settings actions.
+version: 2.0.0
+description: GDPR cookie consent card with default and extended states, category toggles, Required badge and chevron toggle.
 
 # Props.
 props:
@@ -13,55 +13,148 @@ props:
     cookie_banner_title:
       type: ['string', 'null']
       title: Title
-      description: Banner heading text. Defaults to "Folosim cookie-uri".
+      description: Default-state heading.
       default: null
 
     cookie_banner_description:
       type: ['string', 'null']
       title: Description
-      description: Body copy explaining cookie usage. Defaults to Romanian disclosure text.
+      description: Default-state body copy.
       default: null
 
-    cookie_banner_accept_label:
+    cookie_banner_extended_title:
       type: ['string', 'null']
-      title: Accept Label
-      description: Label for the "Accept all" button. Defaults to "Accept toate".
+      title: Extended Title
+      description: Heading used when categories are visible.
       default: null
 
-    cookie_banner_decline_label:
+    cookie_banner_extended_description:
       type: ['string', 'null']
-      title: Decline Label
-      description: Label for the "Reject all" button. Defaults to "Refuză toate".
+      title: Extended Description
+      description: Body copy used when categories are visible.
       default: null
 
-    cookie_banner_settings_label:
+    cookie_banner_allow_all_label:
       type: ['string', 'null']
-      title: Settings Label
-      description: Label for the "Manage cookies" button. Defaults to "Personalizează".
+      title: Allow All Label
+      description: Primary action label — accept all cookies.
+      default: null
+
+    cookie_banner_allow_necessary_label:
+      type: ['string', 'null']
+      title: Allow Necessary Label
+      description: Secondary action label — accept only required cookies.
+      default: null
+
+    cookie_banner_manage_label:
+      type: ['string', 'null']
+      title: Manage Label
+      description: Tertiary action label — opens extended state.
+      default: null
+
+    cookie_banner_confirm_label:
+      type: ['string', 'null']
+      title: Confirm Label
+      description: Primary action label of the extended state.
+      default: null
+
+    cookie_banner_required_label:
+      type: ['string', 'null']
+      title: Required Label
+      description: Badge text next to required categories.
       default: null
 
     cookie_banner_policy_url:
       type: ['string', 'null']
-      title: Privacy Policy URL
-      description: Optional href for the inline privacy-policy link.
+      title: Policy URL
       default: null
 
     cookie_banner_policy_label:
       type: ['string', 'null']
-      title: Privacy Policy Label
-      description: Privacy policy link label. Defaults to "Politica de confidențialitate".
+      title: Policy Label
+      default: null
+
+    cookie_banner_categories:
+      type: array
+      title: Categories
+      description: Items shown in the extended state. Each item needs id, label, description; checked and required are booleans.
+      default: []
+      items:
+        type: object
+        properties:
+          id:
+            type: string
+          label:
+            type: string
+          description:
+            type: ['string', 'null']
+          checked:
+            type: boolean
+          required:
+            type: boolean
+
+    cookie_banner_accept_uc:
+      type: array
+      items:
+        type: string
+      title: Accept Button Utility Classes
+      description: Extra classes merged onto the "Allow all" button (used to attach integration-specific classes).
+      default: []
+
+    cookie_banner_necessary_uc:
+      type: array
+      items:
+        type: string
+      title: Necessary Button Utility Classes
+      default: []
+
+    cookie_banner_manage_uc:
+      type: array
+      items:
+        type: string
+      title: Manage Button Utility Classes
+      default: []
+
+    cookie_banner_confirm_uc:
+      type: array
+      items:
+        type: string
+      title: Confirm Button Utility Classes
+      default: []
+
+    cookie_banner_switch_input_uc:
+      type: array
+      items:
+        type: string
+      title: Category Switch Input Utility Classes
+      description: Extra classes merged onto each category <input> element.
+      default: []
+
+    cookie_banner_category_input_name:
+      type: ['string', 'null']
+      title: Category Input Name
+      description: Name attribute of each category <input>. Defaults to "cookie-category-{id}".
       default: null
 
     # component variations
     cookie_banner_position:
       type: ['string', 'null']
       title: Position
-      description: Edge the banner is anchored to.
       default: null
       enum:
         - null
         - bottom
         - top
+
+    cookie_banner_state:
+      type: ['string', 'null']
+      title: Initial State
+      description: Which state to render first. Toggled by chevron / manage button.
+      default: null
+      enum:
+        - null
+        - default
+        - extended
 
     # uc -> utility_classes
     cookie_banner_uc:
@@ -76,7 +169,6 @@ props:
       type: Drupal\Core\Template\Attribute
       title: Attributes
       default: null
-      description: A list of HTML attributes for the component.
 
 libraryOverrides:
   dependencies:

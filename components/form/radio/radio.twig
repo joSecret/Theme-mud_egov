@@ -47,13 +47,13 @@
   <input
     class="radio-input"
     type="radio"
-    {%- if radio_id -%} id="{{ radio_id }}"{%- endif -%}
-    {%- if radio_name -%} name="{{ radio_name }}"{%- endif -%}
-    {%- if radio_value -%} value="{{ radio_value }}"{%- endif -%}
+    {%- if radio_id %} id="{{ radio_id }}"{% endif %}
+    {%- if radio_name %} name="{{ radio_name }}"{% endif %}
+    {%- if radio_value %} value="{{ radio_value }}"{% endif %}
     {%- if radio_checked -%} checked{%- endif -%}
-    {%- if radio_required -%} required aria-required="true"{%- endif -%}
+    {%- if radio_required %} required aria-required="true"{% endif %}
     {%- if radio_disabled -%} disabled{%- endif -%}
-    {%- if radio_error -%} aria-invalid="true"{%- endif -%}
+    {%- if radio_error %} aria-invalid="true"{% endif %}
   >
   {% endblock -%}
 

@@ -786,9 +786,11 @@ egov_feedback:
         cookie_banner_position: bottom
         cookie_banner_title: 'Folosim cookie-uri'
         cookie_banner_description: 'Acest site folosește cookie-uri pentru funcționalitate de bază și statistici anonime.'
-        cookie_banner_accept_label: 'Accept toate'
-        cookie_banner_decline_label: 'Refuză toate'
-        cookie_banner_settings_label: 'Personalizează'
+        cookie_banner_policy_url: '#'
+        cookie_banner_policy_label: 'Politica de confidențialitate'
+        cookie_banner_categories:
+          - { id: 'necessary', label: 'Necesare', description: 'Fără ele site-ul nu funcționează.', checked: true, required: true }
+          - { id: 'analytics', label: 'Statistici', description: 'Ne ajută să înțelegem cum este folosit site-ul.' }
 
 egov_navigation:
   label: 'Navigare'

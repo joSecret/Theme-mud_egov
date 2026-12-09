@@ -26,7 +26,7 @@
   {% set accordion_item_att = accordion_item_att.setAttribute('open', true) %}
 {%- endif -%}
 
-<details{{ accordion_item_att.addClass(accordion_item_classes) }}{%- if accordion_item_name -%} name="{{ accordion_item_name }}"{%- endif -%}>
+<details{{ accordion_item_att.addClass(accordion_item_classes) }}{%- if accordion_item_name %} name="{{ accordion_item_name }}"{% endif %}>
   <summary>
     {%- if accordion_item_icon.0 -%}
       <span class="accordion-item__icon">

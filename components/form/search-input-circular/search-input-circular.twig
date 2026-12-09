@@ -31,7 +31,8 @@
 {% set search_input_circular_button_label = search_input_circular_button_label|default('Caută') %}
 
 {#- IDs for aria wiring -#}
-{% set label_id = search_input_circular_id ? 'label-' ~ search_input_circular_id : null %}
+{% set label_id = (search_input_circular_id and search_input_circular_label) ? 'label-' ~ search_input_circular_id : null %}
+{% set aria_label_fallback = search_input_circular_placeholder|default(search_input_circular_button_label) %}
 
 {#- Create attributes -#}
 {% set search_input_circular_att = search_input_circular_att ?: create_attribute() %}
@@ -51,8 +52,8 @@
   {%- if search_input_circular_label -%}
     <label
       class="search-circular-label"
-      {%- if search_input_circular_id -%} for="{{ search_input_circular_id }}"{%- endif -%}
-      {%- if label_id -%} id="{{ label_id }}"{%- endif -%}
+      {%- if search_input_circular_id %} for="{{ search_input_circular_id }}"{% endif %}
+      {%- if label_id %} id="{{ label_id }}"{% endif %}
     >
       {{- search_input_circular_label -}}
       {%- if search_input_circular_required -%}
@@ -71,13 +72,13 @@
     <input
       class="search-circular-field"
       type="search"
-      {%- if search_input_circular_id -%} id="{{ search_input_circular_id }}"{%- endif -%}
-      {%- if search_input_circular_name -%} name="{{ search_input_circular_name }}"{%- endif -%}
-      {%- if search_input_circular_value -%} value="{{ search_input_circular_value }}"{%- endif -%}
-      {%- if search_input_circular_placeholder -%} placeholder="{{ search_input_circular_placeholder }}"{%- endif -%}
-      {%- if search_input_circular_required -%} required aria-required="true"{%- endif -%}
-      {%- if search_input_circular_disabled -%} disabled aria-disabled="true"{%- endif -%}
-      {%- if label_id -%} aria-labelledby="{{ label_id }}"{%- endif -%}
+      {%- if search_input_circular_id %} id="{{ search_input_circular_id }}"{% endif %}
+      {%- if search_input_circular_name %} name="{{ search_input_circular_name }}"{% endif %}
+      {%- if search_input_circular_value %} value="{{ search_input_circular_value }}"{% endif %}
+      {%- if search_input_circular_placeholder %} placeholder="{{ search_input_circular_placeholder }}"{% endif %}
+      {%- if search_input_circular_required %} required aria-required="true"{% endif %}
+      {%- if search_input_circular_disabled %} disabled aria-disabled="true"{% endif %}
+      {%- if label_id %} aria-labelledby="{{ label_id }}"{% else %} aria-label="{{ aria_label_fallback }}"{% endif %}
       autocomplete="off"
     >
 
@@ -86,7 +87,7 @@
         class="search-circular-clear"
         type="button"
         aria-label="{{ 'Șterge'|t }}"
-        {%- if search_input_circular_disabled -%} disabled aria-disabled="true"{%- endif -%}
+        {%- if search_input_circular_disabled %} disabled aria-disabled="true"{% endif %}
       >
         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
@@ -99,7 +100,7 @@
         class="search-circular-button"
         type="submit"
         aria-label="{{ search_input_circular_button_label }}"
-        {%- if search_input_circular_disabled -%} disabled aria-disabled="true"{%- endif -%}
+        {%- if search_input_circular_disabled %} disabled aria-disabled="true"{% endif %}
       >
         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>

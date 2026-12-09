@@ -1,101 +1,166 @@
 {#-
 /**
  * @file
- * Template for a cookie-banner component.
- *
- * Props:
- * - cookie_banner_position: (string | null) default: null
- *    enum: null | bottom | top
- * - cookie_banner_title: (string | null) default: null
- * - cookie_banner_description: (string | null) default: null
- * - cookie_banner_accept_label: (string | null) default: null
- * - cookie_banner_decline_label: (string | null) default: null
- * - cookie_banner_settings_label: (string | null) default: null
- * - cookie_banner_policy_url: (string | null) default: null
- * - cookie_banner_policy_label: (string | null) default: null
- *
- * Utility classes: cookie_banner_uc
- * Attributes: cookie_banner_att
+ * Cookie Banner — default state (3 action buttons) + extended state (category toggles).
  */
 -#}
 
 {#- Defaults -#}
 {% set cookie_banner_position = cookie_banner_position|default('bottom') %}
+{% set cookie_banner_state = cookie_banner_state|default('default') %}
 {% set cookie_banner_title = cookie_banner_title|default('Folosim cookie-uri') %}
-{% set cookie_banner_description = cookie_banner_description|default('Acest site folosește cookie-uri pentru a asigura funcționalitatea de bază și performanța.') %}
-{% set cookie_banner_accept_label = cookie_banner_accept_label|default('Accept toate') %}
-{% set cookie_banner_decline_label = cookie_banner_decline_label|default('Refuză toate') %}
-{% set cookie_banner_settings_label = cookie_banner_settings_label|default('Personalizează') %}
-{% set cookie_banner_policy_url = cookie_banner_policy_url|default(null) %}
-{% set cookie_banner_policy_label = cookie_banner_policy_label|default('Politica de confidențialitate') %}
+{% set cookie_banner_description = cookie_banner_description|default('Acest site folosește cookie-uri obligatorii pentru funcționare și, cu acordul tău, cookie-uri pentru statistici și pentru a îmbunătăți experiența.') %}
+{% set cookie_banner_extended_title = cookie_banner_extended_title|default('Alege ce cookie-uri permiți') %}
+{% set cookie_banner_extended_description = cookie_banner_extended_description|default('Folosim cookie-uri pentru a asigura funcționalitatea de bază și, cu acordul tău, pentru a măsura utilizarea anonimă a site-ului.') %}
+{% set cookie_banner_allow_all_label = cookie_banner_allow_all_label|default('Permite toate') %}
+{% set cookie_banner_allow_necessary_label = cookie_banner_allow_necessary_label|default('Permite doar necesare') %}
+{% set cookie_banner_manage_label = cookie_banner_manage_label|default('Gestionează cookie-urile') %}
+{% set cookie_banner_confirm_label = cookie_banner_confirm_label|default('Confirmă alegerile') %}
+{% set cookie_banner_required_label = cookie_banner_required_label|default('Obligatoriu') %}
+{% set cookie_banner_categories = cookie_banner_categories ?? [] %}
+{% set cookie_banner_accept_uc = cookie_banner_accept_uc ?? [] %}
+{% set cookie_banner_necessary_uc = cookie_banner_necessary_uc ?? [] %}
+{% set cookie_banner_manage_uc = cookie_banner_manage_uc ?? [] %}
+{% set cookie_banner_confirm_uc = cookie_banner_confirm_uc ?? [] %}
+{% set cookie_banner_switch_input_uc = cookie_banner_switch_input_uc ?? [] %}
 
-{#- Create attributes -#}
 {% set cookie_banner_att = cookie_banner_att ?: create_attribute() %}
 
-{#- Component classes -#}
-{%
-  set classes = [
-    'cookie-banner',
-    'cookie-banner--' ~ cookie_banner_position,
-  ]|merge(cookie_banner_uc ?: [])
-%}
+{% set classes = [
+  'cookie-banner',
+  'cookie-banner--' ~ cookie_banner_position,
+  'cookie-banner--' ~ cookie_banner_state,
+]|merge(cookie_banner_uc ?? []) %}
 
-{#- Render -#}
 <div{{ cookie_banner_att.addClass(classes) }}
   role="dialog"
   aria-modal="false"
   aria-labelledby="cookie-banner-title"
   data-cookie-banner
+  data-cookie-banner-state="{{ cookie_banner_state }}"
 >
   <div class="cookie-banner__inner">
-    {#- Header -#}
+    {#- Header: title + close chevron (extended only) -#}
     <div class="cookie-banner__header">
-      <h2 class="cookie-banner__title" id="cookie-banner-title">
-        {{ cookie_banner_title }}
-      </h2>
+      <h4 class="cookie-banner__title" id="cookie-banner-title" data-cookie-banner-title>
+        <span data-cookie-banner-text="default">{{ cookie_banner_title }}</span>
+        <span data-cookie-banner-text="extended">{{ cookie_banner_extended_title }}</span>
+      </h4>
+
+      {% include 'mud_egov:button' with {
+        label: 'Închide detalii',
+        icon_position: 'only',
+        shape: 'circular',
+        size: 'sm',
+        icon: '<svg class="icon" width="16" height="16" viewBox="5 4 15 15" aria-hidden="true" focusable="false"><path fill-rule="evenodd" clip-rule="evenodd" d="M8.164 9.364a.9.9 0 011.272 0l3.293 3.292a.1.1 0 00.142 0l3.293-3.292a.9.9 0 011.272 1.272l-3.293 3.293a1.9 1.9 0 01-2.687 0l-3.292-3.293a.9.9 0 010-1.272z"/></svg>',
+        button_uc: ['cookie-banner__chevron'],
+        button_att: create_attribute({ 'data-cookie-banner-action': 'collapse' }),
+      } %}
     </div>
 
-    {#- Body -#}
+    {#- Body: description -#}
     <div class="cookie-banner__body">
-      <p class="cookie-banner__description">
-        {{ cookie_banner_description }}
+      <div class="cookie-banner__description">
+        <span data-cookie-banner-text="default">
+          {{- cookie_banner_description -}}
+        </span>
+
+        <span data-cookie-banner-text="extended">
+          {{- cookie_banner_extended_description -}}
+        </span>
 
         {%- if cookie_banner_policy_url -%}
-          <a
-            href="{{ cookie_banner_policy_url }}"
-            class="cookie-banner__policy-link"
-            target="_blank"
-            rel="noopener noreferrer"
-          >{{ cookie_banner_policy_label }}</a>.
+          <a href="{{ cookie_banner_policy_url }}" class="cookie-banner__policy-link" target="_blank" rel="noopener noreferrer">
+            {{ cookie_banner_policy_label|default('Politica de confidențialitate') }}
+          </a>
         {%- endif -%}
-      </p>
+      </div>
     </div>
 
-    {#- Footer — actions -#}
+    {#- Categories (extended state) -#}
+    {% if cookie_banner_categories|length %}
+      <div class="cookie-banner__categories" data-cookie-banner-categories>
+        {% for category in cookie_banner_categories %}
+          {% set cat_input_name = cookie_banner_category_input_name|default('cookie-category-' ~ category.id) %}
+
+          <div class="cookie-banner__category">
+            <div class="cookie-banner__category-row">
+              <div class="cookie-banner__category-head">
+                <span class="cookie-banner__category-label">{{ category.label }}</span>
+                {% if category.required %}
+                  {% include 'mud_egov:tag' with {
+                    tag_content: cookie_banner_required_label,
+                    tag_type: 'outlined',
+                    tag_color: 'brand',
+                    tag_size: 'sm',
+                  } %}
+                {% endif %}
+              </div>
+
+              {% include 'mud_egov:switch' with {
+                switch_name: cat_input_name,
+                switch_id: 'cookie-category-' ~ category.id,
+                switch_value: category.id,
+                switch_checked: category.checked ?? false,
+                switch_disabled: category.required ?? false,
+                switch_aria_label: category.label,
+                switch_input_uc: cookie_banner_switch_input_uc,
+              } %}
+            </div>
+
+            {% if category.description %}
+              <p class="cookie-banner__category-description">{{ category.description }}</p>
+            {% endif %}
+          </div>
+
+
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    {#- Footer: actions -#}
     <div class="cookie-banner__footer">
-      <button
-        type="button"
-        class="cookie-banner__btn cookie-banner__btn--settings"
-        data-cookie-banner-action="settings"
-      >
-        {{ cookie_banner_settings_label }}
-      </button>
+      {#- Default actions -#}
+      <div class="cookie-banner__actions cookie-banner__actions--default">
+        {% include 'mud_egov:button' with {
+          label: cookie_banner_manage_label,
+          variant: 'secondary',
+          appearance: 'outlined',
+          size: 'md',
+          button_uc: ['cookie-banner__btn', 'cookie-banner__btn--manage']|merge(cookie_banner_manage_uc),
+          button_att: create_attribute({ 'data-cookie-banner-action': 'manage' }),
+        } %}
 
-      <button
-        type="button"
-        class="cookie-banner__btn cookie-banner__btn--decline"
-        data-cookie-banner-action="decline"
-      >
-        {{ cookie_banner_decline_label }}
-      </button>
+        {% include 'mud_egov:button' with {
+          label: cookie_banner_allow_necessary_label,
+          variant: 'primary',
+          appearance: 'outlined',
+          size: 'md',
+          button_uc: ['cookie-banner__btn', 'cookie-banner__btn--necessary']|merge(cookie_banner_necessary_uc),
+          button_att: create_attribute({ 'data-cookie-banner-action': 'necessary' }),
+        } %}
 
-      <button
-        type="button"
-        class="cookie-banner__btn cookie-banner__btn--accept"
-        data-cookie-banner-action="accept"
-      >
-        {{ cookie_banner_accept_label }}
-      </button>
+        {% include 'mud_egov:button' with {
+          label: cookie_banner_allow_all_label,
+          variant: 'primary',
+          appearance: 'filled',
+          size: 'md',
+          button_uc: ['cookie-banner__btn', 'cookie-banner__btn--accept']|merge(cookie_banner_accept_uc),
+          button_att: create_attribute({ 'data-cookie-banner-action': 'accept' }),
+        } %}
+      </div>
+
+      {#- Extended actions -#}
+      <div class="cookie-banner__actions cookie-banner__actions--extended">
+        {% include 'mud_egov:button' with {
+          label: cookie_banner_confirm_label,
+          variant: 'primary',
+          appearance: 'filled',
+          size: 'md',
+          button_uc: ['cookie-banner__btn', 'cookie-banner__btn--confirm']|merge(cookie_banner_confirm_uc),
+          button_att: create_attribute({ 'data-cookie-banner-action': 'confirm' }),
+        } %}
+      </div>
     </div>
   </div>
 </div>

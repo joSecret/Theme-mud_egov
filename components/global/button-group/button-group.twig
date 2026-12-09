@@ -26,7 +26,7 @@
 <div
   {{ button_group_att.addClass(classes) }}
   role="group"
-  {%- if button_group_label -%} aria-label="{{ button_group_label }}"{%- endif -%}
+  {%- if button_group_label %} aria-label="{{ button_group_label }}"{% endif %}
 >
   {%- block slot_buttons -%}{% endblock -%}
 </div>

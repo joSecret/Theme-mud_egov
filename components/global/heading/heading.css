@@ -6,6 +6,7 @@
   --_heading_c: var(--heading_c, var(--color-text-base-default));
 
   color: var(--_heading_c);
+  text-wrap: balance;
 }
 
 /* Display overrides: mărimea vizuală independentă de nivelul semantic */

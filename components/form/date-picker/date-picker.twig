@@ -34,8 +34,8 @@
   data-date-picker
   data-mode="{{ date_picker_mode }}"
   data-locale="{{ date_picker_locale }}"
-  {%- if date_picker_min -%} data-min="{{ date_picker_min }}"{%- endif -%}
-  {%- if date_picker_max -%} data-max="{{ date_picker_max }}"{%- endif -%}
+  {%- if date_picker_min %} data-min="{{ date_picker_min }}"{% endif %}
+  {%- if date_picker_max %} data-max="{{ date_picker_max }}"{% endif %}
 >
   {%- if date_picker_label -%}
     <label class="date-picker-label" for="{{ date_picker_id }}">
@@ -51,10 +51,10 @@
       class="date-picker-input"
       placeholder="{{ date_picker_placeholder }}"
       value="{{ date_picker_value|default('') }}"
-      {%- if date_picker_name -%} name="{{ date_picker_name }}"{%- endif -%}
+      {%- if date_picker_name %} name="{{ date_picker_name }}"{% endif %}
       {%- if date_picker_disabled -%} disabled{%- endif -%}
-      {%- if date_picker_required -%} required aria-required="true"{%- endif -%}
-      {%- if date_picker_error -%} aria-invalid="true"{%- endif -%}
+      {%- if date_picker_required %} required aria-required="true"{% endif %}
+      {%- if date_picker_error %} aria-invalid="true"{% endif %}
       autocomplete="off"
       readonly
     >

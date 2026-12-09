@@ -9,6 +9,7 @@
   --_links-list_p: var(--links-list_p, 0);
   --_links-list_m: var(--links-list_m, 0);
   --_links-list_t-d: var(--links-list_t-d, none);
+  --_links-list_f-w: var(--links-list_f-w, var(--font-weight-medium));
 
   display: var(--_links-list_d);
   flex-direction: var(--_links-list_f-d);
@@ -16,6 +17,7 @@
   padding: var(--_links-list_p);
   margin: var(--_links-list_m);
   list-style: none;
+  font-weight: var(--_links-list_f-w);
 
   a {
     text-decoration: var(--_links-list_t-d);

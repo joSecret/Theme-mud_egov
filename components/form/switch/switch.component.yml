@@ -2,7 +2,7 @@ $schema: https://git.drupalcode.org/project/drupal/-/raw/10.1.x/core/modules/sdc
 name: Switch
 status: stable
 group: Forms
-version: 1.1.0
+version: 1.2.0
 description: Binary on/off toggle switch form element.
 
 # Props.
@@ -76,6 +76,20 @@ props:
         type: string
       title: Utility Classes
       default: []
+
+    switch_input_uc:
+      type: array
+      items:
+        type: string
+      title: Input Utility Classes
+      description: Extra classes applied to the inner <input> element.
+      default: []
+
+    switch_input_att:
+      type: Drupal\Core\Template\Attribute
+      title: Input Attributes
+      description: Extra attributes merged onto the inner <input> (e.g. data-* attributes read by external JS).
+      default: null
 
     # att -> attributes
     switch_att:

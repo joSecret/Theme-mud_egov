@@ -20,6 +20,8 @@
  * - switch_uc (array) (default: [])
  *
  * Available attributes -> att
+ * - switch_input_uc (array) (default: []): extra classes on the inner <input>
+ * - switch_input_att (Drupal\Core\Template\Attribute): extra attributes on the inner <input>
  * - switch_att (Drupal\Core\Template\Attribute)
  *
  * usage example: @see switch.md
@@ -52,11 +54,12 @@
 %}
 
 {#- Input attributes -#}
-{% set input_att = create_attribute() %}
+{% set input_att = switch_input_att ?: create_attribute() %}
+{% set input_classes = ['switch__native']|merge(switch_input_uc ?: []) %}
 {% set input_att = input_att
   .setAttribute('type', 'checkbox')
   .setAttribute('role', 'switch')
-  .setAttribute('class', 'switch__native')
+  .addClass(input_classes)
   .setAttribute('data-switch-input', '') %}
 
 {%- if switch_id -%}

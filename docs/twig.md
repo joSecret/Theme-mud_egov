@@ -44,6 +44,8 @@ Reguli:
 - `<prefix>_att` se creează cu `create_attribute()` dacă lipsește și se pune pe elementul rădăcină, cu toate clasele prin `addClass()`.
 - Clasele se construiesc într-o listă `<prefix>_classes`; o valoare `null` a unui prop nu adaugă nicio clasă (stilul implicit).
 - `<prefix>_uc` se adaugă la final cu `merge`.
+- O clasă implicită care se poate schimba (fundal, culoare) nu se scrie fix în listă: vine dintr-un prop cu valoare implicită, iar lista o construiește din valoare. De exemplu, `page_layout_top_bg` are implicit `light` și dă clasa `'bg-' ~ page_layout_top_bg`.
+- Un element interior care primește clase are lista lui, `<prefix>_<element>_classes`, și prop-ul lui pentru clase în plus, `<prefix>_<element>_uc` (implicit `[]`). Exemplu: `page_layout_top_classes` și `page_layout_top_uc`.
 - Valorile implicite ale props-urilor se pun cu `|default(...)`, la fel ca în `.component.yml`.
 - Fiecare slot are un `{% block %}` cu același nume.
 - Atributele ARIA se pun prin `setAttribute()` pe `<prefix>_att` când aparțin rădăcinii. Când aparțin unui element interior (de ex. `<progress>`, `<input>`), creezi pentru el un al doilea obiect cu `create_attribute()`:
@@ -70,6 +72,8 @@ Componentele se apelează din `templates/` cu `include`, după numele `mud_egov:
 ```
 
 - `only` oprește moștenirea variabilelor șablonului în componentă.
+- Ca să pui clase pe o regiune sau pe alt render array din Drupal, folosește filtrul `add_class` direct pe el, fără un div în plus: `{{ page.top_region|add_class(page_layout_top_classes) }}`. Filtrul scrie în `#attributes`, iar Drupal le adaugă la `attributes` din șablonul regiunii. Pune-l într-un `{% if page.top_region %}`, ca o regiune goală să nu afișeze nimic.
+- Componenta rămâne curată, fără cod pentru biblioteca de componente. Ce trebuie arătat acolo se pune în `<nume>.<story>.story.yml`: regiunile se trimit ca render arrays în prop-ul `page` (de ex. `page.top_region` cu `'#type': container`), iar componentele incluse se înlocuiesc prin sloturi. Fiecare bloc sau componentă devine un div cu chenar punctat și text înclinat („Block: …”, „Component: mud_egov:<nume>”), stilat inline în story. Exemplu: `page-layout.default.story.yml`.
 - Când trimiți `attributes` din Drupal, pune-le în `<prefix>_att`, ca modulele să-și păstreze clasele și atributele.
 - Cu slots folosești `embed`:
 

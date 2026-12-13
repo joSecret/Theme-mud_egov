@@ -1,0 +1,11 @@
+name: 'Iconițe'
+description: 'Iconița la dreapta (implicit), la stânga și doar iconiță (cu aria_label).'
+props:
+  label: 'Button'
+library_wrapper: |
+    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:var(--spacing-16);margin-block-end:var(--spacing-16)">
+      {% include 'mud_egov:button' with { label: 'Dreapta', variant: 'primary', appearance: 'filled', icon: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M13.3 5.3a1 1 0 0 1 1.4 0l6 6a1 1 0 0 1 0 1.4l-6 6a1 1 0 0 1-1.4-1.4l4.3-4.3H4a1 1 0 1 1 0-2h13.6l-4.3-4.3a1 1 0 0 1 0-1.4z"/></svg>' } only %}
+      {% include 'mud_egov:button' with { label: 'Stânga', variant: 'primary', appearance: 'filled', icon: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M13.3 5.3a1 1 0 0 1 1.4 0l6 6a1 1 0 0 1 0 1.4l-6 6a1 1 0 0 1-1.4-1.4l4.3-4.3H4a1 1 0 1 1 0-2h13.6l-4.3-4.3a1 1 0 0 1 0-1.4z"/></svg>', icon_position: 'left' } only %}
+      {% include 'mud_egov:button' with { label: 'Doar iconiță', aria_label: 'Înainte', variant: 'primary', appearance: 'filled', shape: 'circular', icon: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M13.3 5.3a1 1 0 0 1 1.4 0l6 6a1 1 0 0 1 0 1.4l-6 6a1 1 0 0 1-1.4-1.4l4.3-4.3H4a1 1 0 1 1 0-2h13.6l-4.3-4.3a1 1 0 0 1 0-1.4z"/></svg>', icon_position: 'only' } only %}
+      {% include 'mud_egov:button' with { label: 'Doar iconiță', aria_label: 'Înainte', variant: 'secondary', appearance: 'text', shape: 'circular', icon: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M13.3 5.3a1 1 0 0 1 1.4 0l6 6a1 1 0 0 1 0 1.4l-6 6a1 1 0 0 1-1.4-1.4l4.3-4.3H4a1 1 0 1 1 0-2h13.6l-4.3-4.3a1 1 0 0 1 0-1.4z"/></svg>', icon_position: 'only' } only %}
+    </div>

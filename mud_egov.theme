@@ -59,7 +59,10 @@ function mud_egov_theme_suggestions_alter(
               $suggestions[] = $hook . '__system_menu_block__region__' . $region;
             }
           }
-          if ($block->getThirdPartySetting('mud_egov', 'bare')) {
+          // „Bare” afișează doar conținutul; varianta Dropdown are nevoie de
+          // butonul și popover-ul din block.html.twig, deci are prioritate.
+          $is_dropdown = $block->getThirdPartySetting('mud_egov', 'component_variant') === 'global--dropdown';
+          if ($block->getThirdPartySetting('mud_egov', 'bare') && !$is_dropdown) {
             $suggestions[] = $hook . '__bare';
           }
         }

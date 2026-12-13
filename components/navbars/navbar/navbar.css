@@ -40,7 +40,7 @@
   --_navbar_mob_gap: var(--navbar_mob_gap, var(--spacing-8));
   --_navbar_main_bg: var(--navbar_main_bg, transparent);
   --_navbar_additional_b-c: var(--navbar_additional_b-c, var(--color-border-base-default));
-  --_navbar_additional_gap: var(--navbar_additional_gap, var(--spacing-4));
+  --_navbar_additional_gap: var(--navbar_additional_gap, var(--spacing-12));
   --_navbar_additional_m-b: var(--navbar_additional_m-b, var(--spacing-16));
   --_navbar_additional_p-b: var(--navbar_additional_p-b, var(--spacing-16));
   --_navbar_header_p: var(--navbar_header_p, var(--spacing-16));
@@ -105,6 +105,9 @@
   }
 
   .nav_additional {
+    /* stylelint-disable-next-line mud/private-vars -- override de context pentru meniul din bară */
+    --menu_gap: var(--_navbar_additional_gap);
+
     display: flex;
   }
 
@@ -121,6 +124,12 @@
   }
 
   @container body (768px < width) {
+    /* Panoul mega-meniului se poziționează față de bară (lățimea wrapper-ului):
+       niciun element dintre bară și panou nu rămâne poziționat. */
+    .w-main :has(.is-mega) {
+      position: static;
+    }
+
     --_navbar_g-t-c: var(--navbar_g-t-c, var(--_navbar_branding_w) 1fr);
     --_navbar_rows_h: var(--navbar_rows_h, auto);
     --_navbar_h: var(--navbar_h, 72px);
@@ -134,15 +143,17 @@
     }
 
     .nav_user {
-      padding-inline-start: 18px;
+      --_navbar_user_p-i-s: var(--navbar_user_p-i-s, var(--spacing-18));
+
+      padding-inline-start: var(--_navbar_user_p-i-s);
     }
 
     .region--nav-additional {
-      --_navbar_additional_gap: var(--navbar_additional_gap, var(--spacing-8));
-      --_navbar_additional_p-i: var(--navbar_additional_p-i, var(--spacing-2));
+      --_navbar_additional_gap: var(--navbar_additional_gap, var(--spacing-12));
+      --_navbar_additional_p-i-s: var(--navbar_additional_p-i-s, var(--spacing-16));
 
       gap: var(--_navbar_additional_gap);
-      padding-inline-start: var(--_navbar_additional_p-i);
+      padding-inline-start: var(--_navbar_additional_p-i-s);
     }
 
     .nav_mob {

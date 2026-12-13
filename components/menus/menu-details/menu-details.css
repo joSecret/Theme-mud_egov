@@ -262,6 +262,19 @@
   }
 }
 
+/* Mega-meniuri: pe mobil se vede acordeonul obișnuit, pe desktop doar panoul. */
+@container body (width <= 768px) {
+  .c--menu-details .is-mega > details > .menu-details_panel {
+    display: none;
+  }
+}
+
+@container body (768px < width) {
+  .c--menu-details .is-mega > details > ul {
+    display: none;
+  }
+}
+
 /* Mega-meniuri: panoul de sub un element de nivel 0 marcat .mega-grid-3, .mega-grid-4 sau .mega-tabs. */
 .c--menu-details .menu-details_panel {
   --_menu-details_heading_f-f: var(--menu-details_heading_f-f, var(--header-mega-menu-heading-font-family));

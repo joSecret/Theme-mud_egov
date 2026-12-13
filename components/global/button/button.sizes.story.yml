@@ -1,0 +1,10 @@
+name: 'Mărimi'
+description: 'sm, md (implicit), lg, în varianta primary filled.'
+props:
+  label: 'Button'
+library_wrapper: |
+    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:var(--spacing-16);margin-block-end:var(--spacing-16)">
+      {% for s in ['sm', null, 'lg'] %}
+        {% include 'mud_egov:button' with { label: (s ?: 'md'), variant: 'primary', appearance: 'filled', size: s } only %}
+      {% endfor %}
+    </div>

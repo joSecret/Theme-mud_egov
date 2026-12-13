@@ -5,11 +5,13 @@
   * Available variations:
   * - page_layout_main_container: ['boolean', 'null']|default(true)
   * - page_layout_padding_block: ['number', 'null']|default(null)
+  * - page_layout_top_bg: ['white', 'light', 'dark', 'brand']|default('light')
   *
   * Available variables:
   *
   * Available Utility classes -> uc
   * - page_layout_uc (array) (default: [''])
+  * - page_layout_top_uc (array) (default: [''])
   *
   * Available attributes -> att
   * - page_layout_att (Drupal\Core\Template\Attribute)
@@ -19,6 +21,7 @@
 
 {#- Set default value -#}
 {% set page_layout_main_container = page_layout_main_container|default(true) %}
+{% set page_layout_top_bg = page_layout_top_bg|default('light') %}
 
 {#- Create attributes -#}
 {% set page_layout_att = page_layout_att ?: create_attribute() %}
@@ -30,6 +33,13 @@
   ]|merge(page_layout_uc ?: [])
 %}
 
+{%
+  set page_layout_top_classes = [
+    'page-layout__top',
+    'bg-' ~ page_layout_top_bg,
+  ]|merge(page_layout_top_uc ?: [])
+%}
+
 {#- Change attributes -#}
 {%- if page_layout_padding_block -%}
   {% set page_layout_att = page_layout_att.setAttribute('style', '--_pl_main_p-b:' ~ page_layout_padding_block ~ 'px') %}
@@ -37,7 +47,9 @@
 
 {#- Render component -#}
 <div{{ page_layout_att.addClass(page_layout_classes)}}>
-  {{- page.top_region -}}
+  {%- if page.top_region -%}
+    {{- page.top_region|add_class(page_layout_top_classes) -}}
+  {%- endif -%}
 
   {% block slot_header -%}
     {% include "mud_egov:navbar" %}

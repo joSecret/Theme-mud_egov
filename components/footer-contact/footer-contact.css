@@ -25,6 +25,14 @@
   color: inherit;
 }
 
+.c--footer-contact__text {
+  color: inherit;
+
+  > :last-child {
+    margin-block-end: 0;
+  }
+}
+
 .c--footer-contact__menu {
   margin-block-start: var(--_footer-contact_menu_m-b);
   display: flex;

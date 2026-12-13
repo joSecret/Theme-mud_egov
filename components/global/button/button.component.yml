@@ -2,7 +2,7 @@ $schema: https://git.drupalcode.org/project/drupal/-/raw/10.1.x/core/modules/sdc
 name: Button
 status: stable
 group: Globals
-version: 2.0.0
+version: 2.1.0
 description: Button component aligned with MUD design system. Supports multiple variants, appearances, sizes, shapes and states.
 
 # Props.
@@ -90,7 +90,12 @@ props:
         - primary
         - secondary
         - strict
+        - success
         - destructive
+        - danger
+        - info
+        - light
+        - dark
 
     appearance:
       type: ['string', 'null']

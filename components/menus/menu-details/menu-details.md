@@ -1,7 +1,7 @@
 ---
 title: Menu Details
 group: Navigation
-version: 1.2.0
+version: 1.3.0
 css_prefix: menu-details
 ---
 
@@ -74,7 +74,7 @@ attributes:
 
 ### Pe mobil
 
-Rămâne acordeonul: elementul de nivel 0 se deschide ca acum. În Grid, grupurile apar unul sub altul, cu titlu și link-uri. În Taburi, fiecare buton deschide și închide panoul lui sub el.
+Pe mobil, un element cu mega-meniu arată exact ca unul fără: acordeonul obișnuit, în care grupurile (nivelul 1) se deschid și se închid, iar link-urile lor stau dedesubt, indentate. Pentru asta, componenta randează sub `<summary>` atât panoul (`.menu-details_panel`, vizibil doar pe desktop), cât și lista obișnuită (vizibilă doar pe mobil). CSS-ul ascunde cu `display: none` varianta care nu se folosește, deci cititoarele de ecran văd o singură listă.
 
 ### Exemplu de date
 

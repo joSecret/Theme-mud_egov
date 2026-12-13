@@ -1,0 +1,59 @@
+/**
+ * Stil: card (s--card)
+ *
+ * O suprafață simplă: fundal, padding, margine, colțuri rotunjite.
+ * Ce e înăuntru ține de componenta sau conținutul care folosește clasa.
+ *
+ * Clase care modifică (generale, refolosibile și la alte stiluri):
+ *   has-shadow  umbră
+ *   has-hover   reacționează la hover (umbră mai mare, ușor ridicat)
+ *
+ * <div class="s--card has-shadow has-hover">…</div>
+ *
+ * Prefix variabile: s-card (componenta components/card folosește deja `card`).
+ */
+
+.s--card {
+  --_s-card_bg: var(--s-card_bg, var(--color-background-base-default));
+  --_s-card_p: var(--s-card_p, var(--spacing-24));
+  --_s-card_m: var(--s-card_m, 0);
+  --_s-card_b-r: var(--s-card_b-r, var(--border-radius-8));
+  --_s-card_bs: var(--s-card_bs, none);
+
+  display: block;
+  margin: var(--_s-card_m);
+  padding: var(--_s-card_p);
+  background: var(--_s-card_bg);
+  border-radius: var(--_s-card_b-r);
+  box-shadow: var(--_s-card_bs);
+
+  &.has-shadow {
+    --_s-card_bs: var(--s-card_shadow_bs, var(--drop-shadow-200));
+  }
+
+  &.has-hover {
+    --_s-card_trn: var(--s-card_trn, box-shadow 0.2s, transform 0.2s);
+
+    transition: var(--_s-card_trn);
+
+    &:hover,
+    &:focus-within {
+      --_s-card_bs_h: var(--s-card_bs_h, var(--drop-shadow-400));
+      --_s-card_tr_h: var(--s-card_tr_h, translateY(calc(var(--spacing-2) * -1)));
+
+      box-shadow: var(--_s-card_bs_h);
+      transform: var(--_s-card_tr_h);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .s--card.has-hover {
+    transition: none;
+
+    &:hover,
+    &:focus-within {
+      transform: none;
+    }
+  }
+}

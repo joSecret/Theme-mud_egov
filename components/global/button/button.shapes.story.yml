@@ -1,0 +1,10 @@
+name: 'Forme'
+description: 'none, rectangular, circular și forma implicită.'
+props:
+  label: 'Button'
+library_wrapper: |
+    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:var(--spacing-16);margin-block-end:var(--spacing-16)">
+      {% for s in [null, 'none', 'rectangular', 'circular'] %}
+        {% include 'mud_egov:button' with { label: (s ?: 'implicit'), variant: 'primary', appearance: 'filled', shape: s } only %}
+      {% endfor %}
+    </div>

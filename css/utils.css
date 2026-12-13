@@ -1,7 +1,6 @@
 @import "utils/accessibility.css";
 @import "utils/wrapper.css";
 @import "utils/grid.css";
-@import "utils/background.css";
 @import "utils/button.css";
 @import "utils/content.css";
 @import "utils/flow.css";
@@ -27,7 +26,7 @@
 .sidebar-menu__parent-title {
   color: var(--color-text-base-tertiary);
   display: flex;
-  padding-block: 32px 12px;
+  padding-block: 0px 12px;
   padding-inline: 24px;
 }
 

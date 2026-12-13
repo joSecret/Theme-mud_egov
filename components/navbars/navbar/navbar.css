@@ -105,6 +105,7 @@
   }
 
   .nav_additional {
+    /* stylelint-disable-next-line mud/private-vars -- override de context pentru meniul din bară */
     --menu_gap: var(--_navbar_additional_gap);
 
     display: flex;
@@ -142,14 +143,17 @@
     }
 
     .nav_user {
-      padding-inline-start: 18px;
+      --_navbar_user_p-i-s: var(--navbar_user_p-i-s, var(--spacing-18));
+
+      padding-inline-start: var(--_navbar_user_p-i-s);
     }
 
     .region--nav-additional {
       --_navbar_additional_gap: var(--navbar_additional_gap, var(--spacing-12));
+      --_navbar_additional_p-i-s: var(--navbar_additional_p-i-s, var(--spacing-16));
 
       gap: var(--_navbar_additional_gap);
-      padding-inline-start: var(--_navbar_additional_p-i-s, var(--spacing-16));
+      padding-inline-start: var(--_navbar_additional_p-i-s);
     }
 
     .nav_mob {

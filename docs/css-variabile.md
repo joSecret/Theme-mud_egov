@@ -77,7 +77,8 @@ Greșit: `--_progress-bar-fill_bg` (elementul lipit de prefix cu cratimă). Core
 | `b` | border | `b-c` | border-color |
 | `b-w` | border-width | `b-r` | border-radius |
 | `p` / `p-b` / `p-i` | padding / -block / -inline | `m` / `m-b` / `m-i` | margin / -block / -inline |
-| `m-b-e` | margin-block-end | `gap` | gap |
+| `p-i-s` | padding-inline-start | `m-b-e` | margin-block-end |
+| `gap` | gap | | |
 | `f-f` / `f-s` / `f-w` | font-family / -size / -weight | `l-h` | line-height |
 | `w` / `h` | width / height | `m-w` / `mx-w` | min-width / max-width |
 | `bs` | box-shadow | `o` | opacity |

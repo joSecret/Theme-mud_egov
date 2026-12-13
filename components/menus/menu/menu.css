@@ -150,7 +150,7 @@
   /* Submeniuri strânse sub săgeată (menu_collapsible). */
   &.is-collapsible {
     --_menu_toggle_c: var(--menu_toggle_c, var(--color-text-base-secondary));
-    --_menu_toggle_s: var(--menu_toggle_s, var(--spacing-24));
+    --_menu_toggle_size: var(--menu_toggle_size, var(--spacing-24));
     --_menu_toggle_m-i: var(--menu_toggle_m-i, var(--spacing-16));
 
     li {
@@ -159,7 +159,7 @@
 
     /* Loc pentru săgeată, ca textul lung să nu intre sub ea. */
     li:has(> .menu__sub) > .is-item {
-      padding-inline-end: calc(var(--_menu_toggle_s) + 2 * var(--_menu_toggle_m-i));
+      padding-inline-end: calc(var(--_menu_toggle_size) + 2 * var(--_menu_toggle_m-i));
     }
   }
 
@@ -181,8 +181,8 @@
     }
 
     svg {
-      inline-size: var(--_menu_toggle_s);
-      block-size: var(--_menu_toggle_s);
+      inline-size: var(--_menu_toggle_size);
+      block-size: var(--_menu_toggle_size);
       transition: transform 0.2s ease;
     }
   }
@@ -195,7 +195,6 @@
     block-size: auto;
     padding-block: var(--_menu_link_p-b);
     padding-inline: var(--_menu_link_p-i);
-
     color: var(--_menu_link_c);
     border-radius: var(--_menu_link_b-r);
 
@@ -227,5 +226,11 @@
       background: transparent;
       box-shadow: none;
     }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sidebar-menu .menu__toggle svg {
+    transition: none;
   }
 }

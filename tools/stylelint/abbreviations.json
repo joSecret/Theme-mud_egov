@@ -46,6 +46,7 @@
     "p": "padding",
     "p-b": "padding-block",
     "p-i": "padding-inline",
+    "p-i-s": "padding-inline-start",
     "size": "inline-size și block-size împreună (pătrat)",
     "stroke": "stroke",
     "t-a": "text-align",

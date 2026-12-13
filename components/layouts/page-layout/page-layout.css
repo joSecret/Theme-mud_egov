@@ -16,13 +16,14 @@
   --_page-layout_top_m-h: var(--page-layout_top_m-h, var(--spacing-32));
   --_page-layout_top_f-s: var(--page-layout_top_f-s, var(--font-size-14));
   --_page-layout_top_gap: var(--page-layout_top_gap, var(--spacing-16));
+  --_page-layout_top_w: var(--page-layout_top_w, var(--wrapper_w));
 
   min-height: var(--_page-layout_top_m-h);
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--_page-layout_top_gap);
-  padding-inline: calc((100% - var(--wrapper_w)) / 2);
+  padding-inline: calc((100% - var(--_page-layout_top_w)) / 2);
   font-size: var(--_page-layout_top_f-s);
 
   @container body (width <= 768px) {

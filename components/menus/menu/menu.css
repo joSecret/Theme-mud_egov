@@ -142,6 +142,7 @@
     --_menu_link_c_s: var(--_menu_link_trail_c);
 
     background: var(--_menu_link_trail_bg);
+
     /* Bara e umbră interioară, nu border: nu ocupă loc, deci textul nu se mută. */
     box-shadow: inset var(--_menu_link_trail_b-w) 0 0 var(--_menu_link_trail_b-c);
   }
@@ -194,7 +195,7 @@
     block-size: auto;
     padding-block: var(--_menu_link_p-b);
     padding-inline: var(--_menu_link_p-i);
-    /* Fundalul și bara din traseul activ vin din .is-link_active-trail. */
+
     color: var(--_menu_link_c);
     border-radius: var(--_menu_link_b-r);
 

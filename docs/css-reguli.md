@@ -115,6 +115,8 @@ Când o regulă trebuie să câștige, crește specificitatea sau suprascrie o v
 
 - Doar minuscule, fără camelCase. (Stylelint: `selector-class-pattern`)
 - Clasa de bază e numele componentei sau prefixul ei (`badge`, `progress-bar`).
+- Prefixul de tip cu `--` se pune **doar pe clasa principală** (rădăcina) și spune ce este: `c--` = componentă (`c--page-layout`, `c--header`), `s--` = stil (`s--card`, vezi secțiunea 8).
+- Elementele interne și clasele care modifică nu mai repetă prefixul: `page-layout__top`, nu `c--page-layout__top`.
 - Elementele interne: `<bază>__<element>` (`progress-bar__track`, `progress-bar__label`), fără să copieze adâncimea DOM-ului (`menu__link`, nu `menu__item__link`).
 - Clasele de variantă și mărime se construiesc din props în Twig: `<bază>-<valoare>` (`badge-brand`, `badge-lg`).
 - Stările vin din HTML nativ și ARIA (`:disabled`, `[aria-expanded='true']`, `[open]`) sau din clase `is-*` (`is-selected`, `is-loading`).
@@ -126,6 +128,33 @@ Când o regulă trebuie să câștige, crește specificitatea sau suprascrie o v
 - Proprietăți logice: `inline-size`, `block-size`, `padding-inline`, `margin-block-end`.
 - Focus doar pe `:focus-visible`, nu pe `:focus`. (Stylelint: `mud/focus-ring`)
 - Orice `transition` sau `animation` are alternativă în `@media (prefers-reduced-motion: reduce)` în același fișier. (Stylelint: `mud/reduced-motion`)
+
+## 8. Stiluri (`s--`)
+
+Un stil e un aspect care se obține **doar cu o clasă** pe HTML: fără Twig, fără props. Îl poate folosi orice componentă (pune clasa pe rădăcina ei) și îl poate pune editorul în CKEditor.
+
+- Stau în folderul `styles/` din rădăcina temei, câte un fișier pe stil: `styles/card.css` → `s--card`.
+- Un fișier poate ține și un **grup de stiluri înrudite**, cu aceeași formă și alte valori: `styles/bg.css` → `bg-white`, `bg-light`, `bg-dark`, `bg-brand`. Fiecare bloc e complet de sine stătător, ca un stil nou din grup să se facă prin copierea unui bloc. Prefixul variabilelor e al grupului: `s-bg`.
+- **Excepții fără `s--`:** unele stiluri păstrează numele vechi, fără prefix, pentru că sunt deja folosite în tot site-ul: fundalurile `bg-*`. Excepția se scrie într-un comentariu la începutul fișierului și se trece aici.
+- Fiecare fișier (stil sau grup) are librăria lui (`mud_egov/s-card`). Excepție: `styles/bg.css` se încarcă global, în `global-styling` și în CKEditor, pentru că fundalurile se folosesc peste tot.
+- Se încarcă prin librării, nu din componente.
+- Clasa de bază e `s--<nume>`. Prefixul variabilelor e `s-<nume>` (`--_s-card_bg`, public `--s-card_bg`), ca să nu se ciocnească cu o componentă cu același nume.
+- Clasele care modifică sunt **generale**, refolosibile pe mai multe stiluri, fără prefix:
+  - `has-*` = trăsătură fixă: `has-shadow` (umbră), `has-hover` (reacționează la hover).
+  - `is-*` rămâne pentru stări care se schimbă (`is-active`, `is-open`).
+- Fiecare stil citește modificatorii în fișierul lui: `.s--card { &.has-shadow { … } }`.
+- **Stilurile de context** (fundalurile `bg-*`) schimbă aspectul componentelor dinăuntru doar prin variabilele lor publice, toate scrise în fișierul stilului. Componentele nu știu nimic de fundal. Valoarea vine dintr-o priză goală `--bg-<nume>--<variabila>`, ca un site s-o poată schimba:
+
+  ```css
+  .bg-dark {
+    --breadcrumb_c: var(--bg-dark--breadcrumb_c, var(--color-text-base-inverse-default));
+  }
+  ```
+- Ce e înăuntru (titlu, imagine, link) nu ține de stil, ci de componenta sau conținutul care îl folosește. Cardul, de exemplu, e doar suprafața: fundal, padding, margin, colțuri, plus umbră și hover prin `has-shadow` / `has-hover`.
+
+```html
+<div class="s--card has-shadow has-hover">…</div>
+```
 
 ## Verificare
 

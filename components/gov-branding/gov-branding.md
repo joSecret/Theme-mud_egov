@@ -1,7 +1,7 @@
 ---
 title: Government Branding
 group: Layout
-version: 1.1.0
+version: 1.2.0
 css_prefix: gov-branding
 ---
 
@@ -22,7 +22,8 @@ Government seal and the name "Guvernul Republicii Moldova", as a link to gov.md 
 | Variable | Default | Description |
 |---|---|---|
 | `--gov-branding_gap` | `--spacing-8` | Gap between seal and name. |
-| `--gov-branding_f-s` | `--font-size-14` | Name font size. |
+| `--gov-branding_f-s` | `--font-size-12` | Name font size. |
+| `--gov-branding_f-w` | `--font-weight-medium` | Name font weight. |
 | `--gov-branding_icon_c` | `--color-icon-brand-default` | Seal color. |
 
 ## Example

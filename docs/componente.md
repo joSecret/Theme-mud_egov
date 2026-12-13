@@ -155,7 +155,7 @@
 | `mud_egov:content` | stable | 1.1.0 | `content` | da | Content area on the page grid with an optional sidebar. On large screens the sidebar sits in the left columns; on small screens it becomes an off-canvas panel opened with a button. |
 | `mud_egov:date_range` | stable | 1.0.0 | — | — | [component description] |
 | `mud_egov:footer` | stable | 1.1.1 | `footer` | — | Site footer with navigation grid, logos section, and bottom bar including copyright and social links. |
-| `mud_egov:footer-contact` | stable | 1.1.0 | `footer-contact` | — | Footer contact block with logo, phone, email, address and a menu slot. |
+| `mud_egov:footer-contact` | stable | 1.3.0 | `footer-contact` | — | Footer contact block with logo, phone, email, address, a rich text slot and a menu slot. |
 | `mud_egov:footer-copyright` | stable | 1.1.0 | `footer-copyright` | — | Footer copyright notice: copyright sign, year and text. |
 | `mud_egov:gov-branding` | stable | 1.1.0 | `gov-branding` | — | Government seal and name, linking to gov.md. |
 | `mud_egov:grid` | stable | 1.2.0 | `grid` | — | A grid is a flexible layout system that allows you to create complex, responsive designs. It is based on the CSS Grid Layout Module, which provides a powerful and intuitive way to create grid-based layouts. The grid component provides a set of options for configuring the grid, including the number of columns, the minimum width of the grid cells, and the spacing between the grid cells. The grid component also includes support for responsive design, allowing you to create layouts that adapt to different screen sizes. |
@@ -168,7 +168,7 @@
 | Componentă | Status | Versiune | Prefix CSS | JS | Descriere |
 |---|---|---|---|---|---|
 | `mud_egov:breadcrumb` | stable | 1.1.0 | `breadcrumb` | — | Breadcrumb: traseul paginii curente în ierarhia site-ului, ca listă ordonată într-un element de navigare, cu separator între elemente și ultimul element evidențiat. |
-| `mud_egov:menu` | stable | 1.2.0 | `menu` | — | Listă de legături de navigare, orizontală sau verticală, construită din arborele de meniu Drupal (items cu title, url, in_active_trail, below). |
+| `mud_egov:menu` | stable | 1.4.0 | `menu` | — | Listă de legături de navigare, orizontală sau verticală, construită din arborele de meniu Drupal (items cu title, url, in_active_trail, below). |
 | `mud_egov:menu-details` | stable | 1.2.0 | `menu-details` | da | Meniu principal cu sub-meniuri pe elementul nativ <details>: acordeon pe mobil, bară orizontală cu panouri derulante pe desktop și mega-meniuri Grid / Taburi alese prin clase pe elementul de nivel 0. |
 | `mud_egov:menu-dropdown` | stable | 1.1.0 | `menu-dropdown` | — | Dropdown/context menu with keyboard navigation, ARIA roles, and outside-click dismiss. |
 | `mud_egov:nav-scroll` | stable | 1.1.0 | `nav-scroll` | da | Listă de navigare cu derulare orizontală, butoane înainte/înapoi, snap la elemente și centrarea automată a elementului activ (clasa .active sau radio bifat). |
@@ -285,7 +285,7 @@
 - `mud_egov:content` (`components/layouts/content`): props `content_layout_type`, `content_uc`, `content_sidebar_uc`, `content_main_uc`, `content_att`, `content_sidebar_att`, `content_main_att`; slots `cls_addons`, `sidebar`, `content`
 - `mud_egov:date_range` (`components/date_range`): props `date_range_delimiter`, `date_range_remove_wrapper`, `date_range_start`, `date_range_end`, `date_range_uc`, `date_range_att`; slots `slot_content`
 - `mud_egov:footer` (`components/footer`): props `footer_copyright_text`, `footer_uc`, `footer_att`; slots `slot_footer_left`, `slot_footer`, `slot_footer_right`, `slot_footer_middle`, `slot_footer_bottom`
-- `mud_egov:footer-contact` (`components/footer-contact`): props `footer_contact_logo_src`, `footer_contact_logo_alt`, `footer_contact_logo_url`, `footer_contact_phone`, `footer_contact_email`, `footer_contact_address`, `footer_contact_uc`, `footer_contact_att`; slots `menu`
+- `mud_egov:footer-contact` (`components/footer-contact`): props `footer_contact_logo_src`, `footer_contact_logo_alt`, `footer_contact_logo_url`, `footer_contact_logo_label`, `footer_contact_phone`, `footer_contact_email`, `footer_contact_address`, `footer_contact_uc`, `footer_contact_att`; slots `text`, `menu`
 - `mud_egov:footer-copyright` (`components/footer-copyright`): props `footer_copyright_year`, `footer_copyright_text`, `footer_copyright_uc`, `footer_copyright_att`; slots —
 - `mud_egov:gov-branding` (`components/gov-branding`): props `gov_branding_uc`, `gov_branding_att`; slots —
 - `mud_egov:grid` (`components/grid`): props `grid_col`, `grid_min_width`, `grid_gap`, `grid_content`, `grid_uc`, `grid_att`; slots `slot_content`
@@ -293,7 +293,7 @@
 - `mud_egov:media_text_section` (`components/media_text_section`): props `mediaText_title_tag`, `mediaText_title`, `mediaText_media`, `mediaText_text`, `mediaText_uc`, `mediaText_title_uc`, `mediaText_media_uc`, `mediaText_text_uc`, `mediaText_att`, `mediaText_title_att`, `mediaText_media_att`, `mediaText_text_att`; slots `slot_title`, `slot_media`, `slot_text`
 - `mud_egov:page-layout` (`components/layouts/page-layout`): props `page_layout_main_container`, `page_layout_padding_block`, `page_layout_uc`, `page_layout_att`; slots `slot_header`, `slot_main`, `slot_footer`
 - `mud_egov:breadcrumb` (`components/breadcrumb`): props `breadcrumb_hide_icons`, `breadcrumb_tag`, `breadcrumb_title`, `breadcrumb_items`, `breadcrumb_uc`, `breadcrumb_list_uc`, `breadcrumb_item_uc`, `breadcrumb_att`, `breadcrumb_list_att`; slots `breadcrumb_content`
-- `mud_egov:menu` (`components/menus/menu`): props `menu_variant`, `menu_tag_nav`, `menu_items`, `menu_uc`, `menu_att`; slots —
+- `mud_egov:menu` (`components/menus/menu`): props `menu_variant`, `menu_tag_nav`, `menu_collapsible`, `menu_items`, `menu_uc`, `menu_att`; slots —
 - `mud_egov:menu-details` (`components/menus/menu-details`): props `menu_details_items`, `menu_details_uc`, `menu_details_att`; slots —
 - `mud_egov:menu-dropdown` (`components/menus/menu-dropdown`): props `menu_dropdown_items`, `menu_dropdown_trigger_label`, `menu_dropdown_type`, `menu_dropdown_position`, `menu_dropdown_open`, `menu_dropdown_uc`, `menu_dropdown_att`; slots `slot_trigger`
 - `mud_egov:nav-scroll` (`components/nav-scroll`): props `nav_scroll_navigation`, `nav_scroll_uc`, `nav_scroll_att`; slots `slot_content`, `slot_btn_prev`, `slot_btn_next`

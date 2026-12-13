@@ -9,7 +9,7 @@
   --_breadcrumb_m-b: var(--breadcrumb_m-b, var(--spacing-12));
 
   --_breadcrumb_ol_gap: var(--breadcrumb_ol_gap, var(--spacing-8));
-  --_breadcrumb_ol_m: var(--breadcrumb_ol_m, var(--spacing-0) var(--spacing-0) var(--spacing-12));
+  --_breadcrumb_ol_m: var(--breadcrumb_ol_m, var(--spacing-0));
   --_breadcrumb_ol_p: var(--breadcrumb_ol_p, var(--spacing-0));
 
   --_breadcrumb_li_m-i: var(--breadcrumb_li_m-i, var(--spacing-8));

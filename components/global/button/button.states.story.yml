@@ -1,0 +1,13 @@
+name: 'Stări'
+description: 'Normal, disabled și loading, în cele trei aspecte.'
+props:
+  label: 'Button'
+library_wrapper: |
+    {% for a in ['filled', 'outlined', 'text'] %}
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:var(--spacing-16);margin-block-end:var(--spacing-16)">
+        <span style="min-width:110px;font-size:var(--font-size-14);color:var(--color-text-base-secondary)">{{ a }}</span>
+        {% include 'mud_egov:button' with { label: 'Normal', variant: 'primary', appearance: a } only %}
+        {% include 'mud_egov:button' with { label: 'Disabled', variant: 'primary', appearance: a, disabled: true } only %}
+        {% include 'mud_egov:button' with { label: 'Loading', variant: 'primary', appearance: a, loading: true } only %}
+      </div>
+    {% endfor %}

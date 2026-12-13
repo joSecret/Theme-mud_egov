@@ -18,4 +18,11 @@ global-styling:
       css/reboot.css: { minified: false }
       css/type.css: { minified: false }
       css/utils.css: { minified: false }
+      styles/bg.css: { minified: false }
       css/drupal.css: { minified: false }
+
+# Stiluri (styles/), câte o librărie pe stil. Vezi docs/css-reguli.md §8.
+s-card:
+  css:
+    component:
+      styles/card.css: { minified: false }

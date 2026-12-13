@@ -1,0 +1,61 @@
+/**
+ * Grup de stiluri: fundaluri (bg-*)
+ *
+ * Un fundal e un CONTEXT: pune culoarea de fond și schimbă, prin variabilele
+ * publice, culorile componentelor dinăuntru (link, meniu, breadcrumb...).
+ * Componentele nu știu nimic de fundal; citesc doar variabilele lor publice.
+ *
+ * Fiecare bloc e complet de sine stătător: pentru un fundal nou copiezi un
+ * bloc, îi schimbi numele și valorile.
+ *
+ * Prizele `--bg-<nume>--<variabila-componentei>` sunt goale în temă: un site
+ * le poate seta ca să schimbe aspectul pe un fundal fără să atingă tema.
+ *
+ * EXCEPȚIE: clasele NU au prefixul s-- (bg-dark, nu s--bg-dark). Sunt folosite
+ * deja în tot site-ul și le păstrăm ca să nu schimbăm markup-ul peste tot.
+ * Prefixul variabilelor rămâne s-bg.
+ *
+ * <section class="bg-dark">…</section>
+ */
+
+.bg-white {
+  --_s-bg_bg: var(--s-bg-white_bg, var(--menu-panel-background));
+
+  background: var(--_s-bg_bg);
+}
+
+.bg-light {
+  --_s-bg_bg: var(--s-bg-light_bg, var(--color-background-base-secondary));
+
+  --link_c: var(--bg-light--link_c, var(--link-strict-label-default));
+  --link_c_h: var(--bg-light--link_c_h, var(--link-strict-label-hover));
+  --link_c_a: var(--bg-light--link_c_a, var(--link-strict-label-active));
+  --c-menu_link_c: var(--bg-light--c-menu_link_c, var(--link-strict-label-default));
+  --c-menu_link_c_h: var(--bg-light--c-menu_link_c_h, var(--link-strict-label-hover));
+
+  background: var(--_s-bg_bg);
+}
+
+.bg-dark {
+  --_s-bg_bg: var(--s-bg-dark_bg, var(--color-background-base-inverse-default));
+  --_s-bg_c: var(--s-bg-dark_c, var(--color-text-base-inverse-default));
+
+  --link_c: var(--bg-dark--link_c, var(--link-white-label-default));
+  --link_c_h: var(--bg-dark--link_c_h, var(--link-white-label-hover));
+  --link_c_a: var(--bg-dark--link_c_a, var(--link-white-label-active));
+  --c-menu_link_c: var(--bg-dark--c-menu_link_c, var(--link-white-label-default));
+  --c-menu_link_c_h: var(--bg-dark--c-menu_link_c_h, var(--link-white-label-hover));
+  --breadcrumb_c: var(--bg-dark--breadcrumb_c, var(--color-text-base-inverse-default));
+  --breadcrumb_link_c: var(--bg-dark--breadcrumb_link_c, var(--link-white-label-default));
+  --breadcrumb_sep_c: var(--bg-dark--breadcrumb_sep_c, var(--color-text-base-inverse-default));
+  --breadcrumb_last_c: var(--bg-dark--breadcrumb_last_c, var(--color-text-base-inverse-default));
+
+  background: var(--_s-bg_bg);
+  color: var(--_s-bg_c);
+}
+
+.bg-brand {
+  --_s-bg_bg: var(--s-bg-brand_bg, var(--color-background-brand-default));
+
+  background: var(--_s-bg_bg);
+}

@@ -1,0 +1,13 @@
+name: 'Variante × aspecte'
+description: 'Fiecare variantă (rând) în cele trei aspecte: filled, outlined, text. Primul rând e fără variantă (implicit).'
+props:
+  label: 'Button'
+library_wrapper: |
+    {% for v in ['', 'primary', 'secondary', 'success', 'destructive', 'danger', 'info', 'light', 'dark'] %}
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:var(--spacing-16);margin-block-end:var(--spacing-16)">
+        <span style="min-width:110px;font-size:var(--font-size-14);color:var(--color-text-base-secondary)">{{ v ?: 'implicit' }}</span>
+        {% for a in [null, 'filled', 'outlined', 'text'] %}
+          {% include 'mud_egov:button' with { label: (a ?: 'fără aspect'), variant: (v ?: null), appearance: a } only %}
+        {% endfor %}
+      </div>
+    {% endfor %}

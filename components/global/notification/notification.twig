@@ -83,13 +83,13 @@
           <ul class="notification-list">
             {%- for message in messages -%}
               <li class="notification-list-item">
-                {{- message -}}
+                {{- message | raw -}}
               </li>
             {%- endfor -%}
           </ul>
         {%- else -%}
           <span class="notification-message">
-            {{- messages|first -}}
+            {{- messages|first|raw -}}
           </span>
         {%- endif -%}
       {%- endif -%}

@@ -78,7 +78,7 @@
     }
   }
 
-  span.is-item {
+  span.is-item:not(.button) {
     display: var(--_menu_link_d);
     color: var(--_menu_nolink_c);
     border-radius: var(--_menu_link_b-r);
@@ -86,7 +86,8 @@
     padding-inline: var(--_menu_link_p-i);
   }
 
-  a {
+  /* Link-urile cu clasa .button (din menu_link_attributes) păstrează stilul butonului. */
+  a:not(.button) {
     /* stylelint-disable-next-line mud/private-vars -- linkul din meniu primește culoarea meniului */
     --link_c: var(--_menu_link_c);
 
@@ -128,6 +129,7 @@
   --_menu_link_p-i: var(--menu_link_p-i, var(--spacing-24) var(--spacing-16));
   --_menu_link_trail_bg: var(--menu_link_trail_bg, var(--color-background-brand-secondary));
   --_menu_link_trail_b-c: var(--menu_link_trail_b-c, var(--color-text-brand-default));
+  --_menu_link_trail_b-w: var(--menu_link_trail_b-w, 3px);
   --_menu_link_trail_c: var(--menu_link_trail_c, var(--color-text-brand-default));
 
   /* Submeniu: mai mic și indentat. */
@@ -140,7 +142,74 @@
     --_menu_link_c_s: var(--_menu_link_trail_c);
 
     background: var(--_menu_link_trail_bg);
-    border-inline-start: 3px solid var(--_menu_link_trail_b-c);
+    /* Bara e umbră interioară, nu border: nu ocupă loc, deci textul nu se mută. */
+    box-shadow: inset var(--_menu_link_trail_b-w) 0 0 var(--_menu_link_trail_b-c);
+  }
+
+  /* Submeniuri strânse sub săgeată (menu_collapsible). */
+  &.is-collapsible {
+    --_menu_toggle_c: var(--menu_toggle_c, var(--color-text-base-secondary));
+    --_menu_toggle_s: var(--menu_toggle_s, var(--spacing-24));
+    --_menu_toggle_m-i: var(--menu_toggle_m-i, var(--spacing-16));
+
+    li {
+      position: relative;
+    }
+
+    /* Loc pentru săgeată, ca textul lung să nu intre sub ea. */
+    li:has(> .menu__sub) > .is-item {
+      padding-inline-end: calc(var(--_menu_toggle_s) + 2 * var(--_menu_toggle_m-i));
+    }
+  }
+
+  .menu__toggle {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-end: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    block-size: calc(1lh + 2 * var(--_menu_link_p-b));
+    padding-inline: var(--_menu_toggle_m-i);
+    color: var(--_menu_toggle_c);
+    list-style: none;
+    cursor: pointer;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    svg {
+      inline-size: var(--_menu_toggle_s);
+      block-size: var(--_menu_toggle_s);
+      transition: transform 0.2s ease;
+    }
+  }
+
+  /* Item fără link: tot rândul e butonul, cu săgeata la capăt. */
+  .menu__toggle.is-full {
+    position: static;
+    justify-content: space-between;
+    gap: var(--_menu_toggle_m-i);
+    block-size: auto;
+    padding-block: var(--_menu_link_p-b);
+    padding-inline: var(--_menu_link_p-i);
+    /* Fundalul și bara din traseul activ vin din .is-link_active-trail. */
+    color: var(--_menu_link_c);
+    border-radius: var(--_menu_link_b-r);
+
+    &:hover {
+      --_menu_link_c: var(--_menu_link_c_h);
+    }
+
+    svg {
+      flex-shrink: 0;
+      color: var(--_menu_toggle_c);
+    }
+  }
+
+  .menu__sub[open] > .menu__toggle svg {
+    transform: rotate(180deg);
   }
 
   ul {
@@ -155,7 +224,7 @@
       --_menu_link_c_s: var(--menu_link_c_s, var(--color-text-brand-default));
 
       background: transparent;
-      border-inline-start: 0;
+      box-shadow: none;
     }
   }
 }

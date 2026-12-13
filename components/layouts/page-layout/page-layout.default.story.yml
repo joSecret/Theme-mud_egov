@@ -1,0 +1,46 @@
+name: Default
+description: 'Structura paginii cu indicii în locul regiunilor și al componentelor incluse.'
+
+# Indiciile (chenar punctat) există doar în acest story, nu în componentă.
+props:
+  page:
+    top_region:
+      '#type': container
+      gov_branding:
+        '#type': html_tag
+        '#tag': div
+        '#value': 'Block: Government Branding'
+        '#attributes':
+          style: 'padding: var(--spacing-8) var(--spacing-16); outline: var(--border-width-1) dashed var(--color-border-base-strong); outline-offset: -1px; color: var(--color-text-base-secondary); font-style: italic;'
+      language_switcher:
+        '#type': html_tag
+        '#tag': div
+        '#value': 'Block: Language switcher'
+        '#attributes':
+          style: 'padding: var(--spacing-8) var(--spacing-16); outline: var(--border-width-1) dashed var(--color-border-base-strong); outline-offset: -1px; color: var(--color-text-base-secondary); font-style: italic;'
+    bottom_fixed:
+      '#type': html_tag
+      '#tag': div
+      '#value': 'Region: Bottom fixed (notifications)'
+      '#attributes':
+        style: 'padding: var(--spacing-8) var(--spacing-16); outline: var(--border-width-1) dashed var(--color-border-base-strong); outline-offset: -1px; color: var(--color-text-base-secondary); font-style: italic;'
+
+slots:
+  slot_header:
+    type: html_tag
+    tag: div
+    value: 'Component: mud_egov:navbar'
+    attributes:
+      style: 'padding: var(--spacing-8) var(--spacing-16); outline: var(--border-width-1) dashed var(--color-border-base-strong); outline-offset: -1px; color: var(--color-text-base-secondary); font-style: italic;'
+  slot_main:
+    type: html_tag
+    tag: div
+    value: 'Component: mud_egov:section-main-sidebar'
+    attributes:
+      style: 'padding: var(--spacing-8) var(--spacing-16); outline: var(--border-width-1) dashed var(--color-border-base-strong); outline-offset: -1px; color: var(--color-text-base-secondary); font-style: italic; flex-grow: 1;'
+  slot_footer:
+    type: html_tag
+    tag: div
+    value: 'Component: mud_egov:footer'
+    attributes:
+      style: 'padding: var(--spacing-8) var(--spacing-16); outline: var(--border-width-1) dashed var(--color-border-base-strong); outline-offset: -1px; color: var(--color-text-base-secondary); font-style: italic;'

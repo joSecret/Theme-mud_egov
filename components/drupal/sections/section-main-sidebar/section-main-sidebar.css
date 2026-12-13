@@ -36,18 +36,20 @@
 }
 
 .c--sms_sidebar_left {
+  --_sms_left_p-b: var(--sms_left_p-b, var(--spacing-16));
   --_sms_left_b-w: var(--sms_left_b-w, var(--border-width-1));
   --_sms_left_b-c: var(--sms_left_b-c, var(--color-border-base-default));
   --_sms_left_b-r: var(--sms_left_b-r, var(--border-radius-16));
   --_sms_left_inset: var(--sms_left_inset, calc(var(--navbar_desktop_heigh) + var(--_sms_p-b)));
 
+  overflow: hidden;
+  position: sticky;
+  padding-block: var(--_sms_left_p-b);
   display: var(--_sms_left_d);
   border: var(--_sms_left_b-w) solid var(--_sms_left_b-c);
   border-radius: var(--_sms_left_b-r);
   align-self: flex-start;
-  position: sticky;
   inset-block-start: var(--_sms_left_inset);
-  overflow: hidden;
 }
 
 .block-page-title-block h1 {

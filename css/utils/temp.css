@@ -1,18 +1,3 @@
-.region--top-region {
-  min-height: 32px;
-  align-content: center;
-  font-size: var(--font-size-14);
-
-  & > .wrapper {
-    display: flex;
-    justify-content: space-between;
-  }
-
-  @container body (width <= 768px) {
-    display: none;
-  }
-}
-
 .region--content {
   container-type: inline-size;
 }
